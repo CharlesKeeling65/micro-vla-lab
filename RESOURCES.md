@@ -13,7 +13,8 @@
 | 自己运行 seqGRU | 按 [README](README.md) 建立环境。`scripts/doctor.py` 只检查当前机器。软件模拟器仍需可用的 EGL。四个套件分别有 10 个任务。正式闭环完整评测见[第 04 章](docs/04-lab.md) |
 | 8 查询训练与 Big BC | `bash scripts/bootstrap.sh --all`，随后 `source env.sh`。下载示范用 `python scripts/fetch_data.py --shards 0`，再运行 `python scripts/index_data.py`。原始示范约 10.23 GB，另留缓存、索引、模型与结果空间 |
 | 想复核预先算好的统计 | [四套件汇总](examples/full/summary.json) · [裁剪配对](examples/analysis/seqcrop.csv) · [冻结实验](examples/analysis/frozen.csv) · [SO-101 比较](examples/analysis/fruit.csv) · [接触试验](examples/contact/summary.json) · [图块实验](examples/attention/scores.csv) |
-| 练习册 | [分格版](notebooks/practice.ipynb)从源码生成，不含已保存输出。第 1 节读取公开仿真快照，其后依次需要 seqGRU、一个 Spatial 示范分片和[第 11 章](docs/11-jepa-results.md)的迁移实验结果。按标题从所需单元开始，先执行环境单元 |
+| 零显卡练习 | [基础篇](notebooks/basics.ipynb)可在安装了 NumPy 和 Matplotlib 的 Python 内核中逐格执行。先下载整个仓库，仿真 NPZ 与两张 CSV 均随仓库提供。也可在根目录执行 `python notebooks/basics.py`。不需要模型下载。 |
+| 进阶练习册 | [分格版](notebooks/practice.ipynb)从源码生成，不含已保存输出。第 1 节读取公开仿真快照，其后依次需要 seqGRU、一个 Spatial 示范分片和[第 11 章](docs/11-jepa-results.md)的迁移实验结果。按标题从所需单元开始，先执行环境单元 |
 | 便携模型和 ONNX | 仓库不附带权重。按[第 09 章](docs/09-deployment.md)生成。本地生成的 `.onnx`、`.npz`、`.pt`、`.zip` 不应当作为源文件推送。复算 424 次规划需先生成 40 段 Big BC 仿真轨迹。少量尝试可用 `python scripts/export_edge.py --out runs/edge/demo --traces examples/pilot --samples 5` |
 | SO-101 打印、ESP32 | 由[上游 CAD](https://github.com/TheRobotStudio/SO-ARM100/tree/141aea7bcac2744d92998e30268c413202a56f96/STL/SO101)生成。用[第 15 章](docs/15-contact.md)的训练和 C 导出步骤在本地生成模型头文件与模拟输入，生成前不能直接编译。没有电机接口 |
 | 真实水果示范、V-JEPA | 先按[第 11 章](docs/11-jepa-results.md)准备示范和冻结缓存，再读[第 16 章](docs/16-video.md)。这里提供汇总数字，未转发实物拍摄图像、特征或模型参数 |
@@ -26,6 +27,6 @@
 - 原论文见 [OpenReview](https://openreview.net/forum?id=hpx4c5nDsy) 与[作者主页](https://ngseo.kim/)。课程独立分析和实现，未附论文及第三方 PDF。文献索引包括预印本，不能当作同行评审或产品交付证明。
 - 学习画面来自本项目运行的 [LIBERO](https://github.com/Lifelong-Robot-Learning/LIBERO/tree/8f1084e3132a39270c3a13ebe37270a43ece2a01)、[robosuite](https://github.com/ARISE-Initiative/robosuite)、[MuJoCo](https://github.com/google-deepmind/mujoco) 与 [SO-ARM100](https://github.com/TheRobotStudio/SO-ARM100/tree/141aea7bcac2744d92998e30268c413202a56f96) 仿真。[LIBERO 上游许可](notices/LIBERO.txt) · [SO-ARM100 上游许可](notices/SO-ARM100.txt)。这里不分发仿真器代码或 CAD。本课程保留建模条件、相机位置和控制接口的区别。
 - [模型修订与文件摘要](sources/weights.lock.json)、[官方 V-JEPA 2.1 源码](https://github.com/facebookresearch/vjepa2/tree/204698b45b3712590f06245fbfba32d3be539812)、[LIBERO 演示](https://huggingface.co/datasets/openvla/modified_libero_rlds)、[SO-101 水果](https://huggingface.co/datasets/aaronsu11/so101_fruit)。各项目及数据依各自条款获取与使用，尤其要单独核查商业使用与再分发范围。
-- 页面脚本没有外部统计、表单、登录或远程计算。主题和阅读进度使用浏览器本地存储。站点托管由 GitHub Pages 提供，浏览器获取页面和站内资源会访问托管服务。另见 [GitHub 隐私声明](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)。离线打开本地文件无需访问托管服务，主动打开文献等站外链接会访问相应提供方。
+- 页面脚本没有外部统计、表单、登录或远程计算。主题、各章最近一次自测选项和阅读进度使用浏览器本地存储。站点托管由 GitHub Pages 提供，浏览器获取页面和站内资源会访问托管服务。另见 [GitHub 隐私声明](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)。离线打开本地文件无需访问托管服务，主动打开文献等站外链接会访问相应提供方。
 
 学习代码及教学内容未额外授予统一开源许可证。第三方材料保留原有权利。研究结论只涉及各自的实验协议。

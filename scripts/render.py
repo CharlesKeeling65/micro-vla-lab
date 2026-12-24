@@ -42,6 +42,7 @@ def generate(root, data):
         text = re.sub(r'(href|src)="([^"]+)"', clean, text)
         text = text.replace('<table>', '<div class="table-scroll"><table>').replace('</table>', '</table></div>')
         entry['content'] = text.replace('<pre>', '<div class="snippet"><button class="copy" type="button">复制</button><pre>').replace('</pre>', '</pre></div>')
+    data['quiz'] = json.loads((root / 'course/questions.json').read_text())
     data['papers'] = json.loads((root / 'references/catalog.json').read_text())
     raw = json.dumps(data, ensure_ascii=False, separators=(',', ':'), allow_nan=False).replace('<', '\\u003c')
     page = (root / 'course/template.html').read_text().replace('@@STYLE@@', (root / 'course/course.css').read_text())

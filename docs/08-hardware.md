@@ -114,7 +114,7 @@ python hardware/fruit_train.py --out runs/fruit --replay 193
 
 从固定桌面选取“将指定颜色的软积木放到浅盘”。先试 2 个颜色 × 4 个位置 × 5 次重复，共 40 条，用于检查相机和对齐。保持两种物体都在视野内，左右位置对换，正确和干扰物尽量相似。训练和评测各用自己的位置或采集日。再决定是否补到每个条件 15–25 次。这里的数量是试验预算，不保证任何成功率。
 
-每条记录至少含 `episode_id, session_id, frame_id, monotonic_time, front_time, wrist_time, state_time, command_time, state[6], action[6], instruction, calibration_id, success`。视频与数值保留原始时间，重采样脚本另存。若前置相机慢了 100 ms，在 30 Hz 下相当于三个标签错位。训练和执行要使用同一关节顺序、同一零位定义、同一开合语义和同一延迟补偿。训练时只使用控制时刻之前已到达的信息。
+每条记录至少含 `episode_id, session_id, frame_id, monotonic_time, front_time, wrist_time, state_time, command_time, state[6], action[6], instruction, calibration_id, success`。视频与数值保留原始时间，重采样脚本另存。若前置相机慢了 100 ms，在 30 Hz 下相当于三个标签错位。可以先看[把摄像头和关节读数分别延迟的回放](19-motion.md)。训练和执行要使用同一关节顺序、同一零位定义、同一开合语义和同一延迟补偿。训练时只使用控制时刻之前已到达的信息。
 
 ### 决策建议
 

@@ -29,7 +29,9 @@ python -m pytest -q
 
 ### 逐格学一遍
 
-[练习册](../notebooks/practice.ipynb)有 15 个代码单元，已经在项目 Python 上从头执行。看中间特征形状、重新跑 CPU 前向、给示范尾部加掩码、训练最小动作头、计算对比损失，以及重算真实关节示范与特征预测误差。公开版不附带输出。打开后选择 `.venv/bin/python`，按 Shift + Enter 逐格运行。
+[零显卡练习](../notebooks/basics.ipynb)有 14 个代码单元。用随课程提供的 NPZ 和 CSV，重建 80 步控制量，手算查询、掩码损失和时间对比，再从 18,000 行记录重算 JEPA 式辅助预测的净增益。只安装 NumPy 和 Matplotlib 也可以在项目根目录执行 `python notebooks/basics.py`，逐次关闭图窗继续运行。
+
+[模型实操](../notebooks/practice.ipynb)有 15 个代码单元，已经在项目 Python 上从头执行。看中间特征形状、重新跑 CPU 前向、给示范尾部加掩码、训练最小动作头、计算对比损失，以及重算真实关节示范与特征预测误差。公开版不附带输出。打开后选择 `.venv/bin/python`，按 Shift + Enter 逐格运行。
 
 [按小节准备练习册资源](../RESOURCES.md)，或直接运行 `python scripts/first_steps.py`。公开版练习册由分格源码重建，输出留空。
 

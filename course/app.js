@@ -5,7 +5,7 @@ const pages=Object.keys(db.docs).sort();
 const interact=[
   ['home','开始学习','⌂'],['replay','拆解动作块','▶'],...(db.attention?[['attention','查询与遮挡','▧']]:[]),['results','40 个任务','▥'],
   ['train','训练与部署','↗'],['jepa','JEPA 对照','◈'],...(db.budget && db.motion?[['video','视频与关节历史','◫']]:[]),
-  ...(db.branches?[['branches','四种未来','⑷']]:[]),...(db.contact?[['contact','抓放与标定','◎']]:[]),...(db.roles?[['roles','两句换颜色','⇄']]:[]),['industry','工位测算','∑'],['papers','检索文献','⌕']
+  ...(db.branches?[['branches','四种未来','⑷']]:[]),...(db.contact?[['contact','抓放与标定','◎']]:[]),...(db.roles?[['roles','两句换颜色','⇄']]:[]),['industry','工位测算','∑'],['papers','检索文献','⌕'],['quiz','逐章自测','?']
 ];
 const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pct=(a,b,d=1)=>(100*a/b).toFixed(d)+'%';
@@ -70,7 +70,7 @@ function lesson(id){
   $('main').innerHTML=`<div class="line meta"><span>课程　/　${id}　/　${doc.title}</span><div><a href="#${lab}">${interact.find(t=>t[0]===lab)[1]} ↗</a>　<a href="${doc.file}" target="_blank">Markdown ↗</a></div></div>
    <article class="article">${doc.content}</article>
    <div class="lessonNav row">${prev?`<a class="btn" href="#read-${prev}">← ${db.docs[prev].title}</a>`:'<a class="btn" href="#home">← 课程首页</a>'}
-   <button id="complete"></button>${next?`<a class="btn prime" href="#read-${next}">${db.docs[next].title} →</a>`:'<a class="btn prime" href="#home">返回首页 →</a>'}</div>`;
+   <a class="btn" href="#quiz-${id}">本章自测 ↗</a><button id="complete"></button>${next?`<a class="btn prime" href="#read-${next}">${db.docs[next].title} →</a>`:'<a class="btn prime" href="#home">返回首页 →</a>'}</div>`;
   function mark(){let b=$('complete');b.textContent=read.has(id)?'已学完 ✓ · 撤销':'标记本章已学完';b.setAttribute('aria-pressed',read.has(id));}
   mark();$('complete').onclick=()=>{if(read.has(id))read.delete(id);else read.add(id);save('chapters',Array.from(read));mark();menu();};
   document.querySelectorAll('.copy').forEach(btn=>btn.onclick=async()=>{
@@ -587,7 +587,9 @@ function contact(){
 
 function route(){
   let id=location.hash.slice(1)||'home';
-  const screens={home,replay,results,train,jepa,industry,papers,...(db.budget && db.motion?{video}:{}),...(db.branches?{branches}:{}),...(db.contact?{contact}:{}),...(db.roles?{roles}:{}),...(db.attention?{attention}:{})};
+  const quizId=id.startsWith('quiz-')?id.slice(5):'';
+  if(pages.includes(quizId))id='quiz';
+  const screens={home,replay,results,train,jepa,industry,papers,quiz:()=>quiz(quizId),...(db.budget && db.motion?{video}:{}),...(db.branches?{branches}:{}),...(db.contact?{contact}:{}),...(db.roles?{roles}:{}),...(db.attention?{attention}:{})};
   let lessonId=id.startsWith('read-')?id.slice(5):'';
   if(!pages.includes(lessonId)&&!Object.hasOwn(screens,id)){id='home';lessonId=''}
   current=id;
@@ -831,7 +833,7 @@ function video(){
       <p class="small">示范记录为 30 Hz。以此作假设，扣掉双摄编码的 p95。尚未扣除视频读取、预处理、跨设备传输、动作头和执行通信。</p>
       <div class="table-scroll"><table><thead><tr><th>表征</th><th>编码 p95 / ms</th><th>剩余 / ms</th><th>够编码吗</th></tr></thead><tbody id="timesV"></tbody></table></div>
       <p id="clockV" class="small"></p>${chapter('09','部署前还需要测什么')}　<a href="#train">看策略计时 ↗</a></section>
-      <p class="small">同一批 40 条验证轨迹多次用于探索，包含三类目标。离线误差、特征预测与真正完成抓放是不同指标。</p><div id="historyV"></div>`;
+      <p class="small">同一批 40 条验证轨迹多次用于探索，包含三类目标。离线误差、特征预测与真正完成抓放是不同指标。</p><div id="delayV"></div><div id="historyV"></div>`;
   function tableV(){
     const n=$('budgetV').value,q=b.groups[n],stats=q.methods;
     const [a,c]=$('pairV').value.split('_vs_'),compare=b.contrasts[n][$('pairV').value].action;
@@ -870,6 +872,7 @@ function video(){
   $('modeV').onchange=$('metricV').onchange=motionV;
   $('encoderV').onchange=$('gapV').onchange=clockV;
   tableV();motionV();clockV();
+  if(db.delay)delayLab();
   if(db.history)historyLab();
 }
 
@@ -909,4 +912,125 @@ function historyLab(){
   }
   $('histSeedV').onchange=$('histTaskV').onchange=$('histPairV').onchange=review;
   review();
+}
+
+function quiz(start){
+  const rows=db.quiz,keys=rows.map(v=>v.unit);
+  let answers=get('quiz',{});
+  if(!answers||typeof answers!=='object'||Array.isArray(answers))answers={};
+  answers=Object.fromEntries(keys.filter(k=>Number.isInteger(answers[k])&&answers[k]>=0&&answers[k]<3).map(k=>[k,answers[k]]));
+  const tried=q=>Object.hasOwn(answers,q.unit);
+  const right=q=>answers[q.unit]===q.correct;
+  const wrong=q=>tried(q)&&!right(q);
+  const label=q=>tried(q)?(right(q)?'已答对':'待复习'):'未做';
+  const first=rows.find(q=>!tried(q))||rows.find(wrong)||rows[0];
+  let i=keys.includes(start)?keys.indexOf(start):rows.indexOf(first);
+  $('main').innerHTML=header('学习反馈　/　每章一题','能用自己的话解释吗？','先作答，再读解析。随时回到本章核对证据。每章仅在此浏览器记住最后一次选择。')+`
+    <div class="twocol quizLayout">
+      <section class="panel" id="unitQ" aria-labelledby="titleQ">
+        <p id="tagQ" class="overline"></p>
+        <h2 id="titleQ" tabindex="-1"></h2>
+        <div id="choicesQ" role="group" aria-labelledby="titleQ"></div>
+        <div id="feedbackQ" aria-live="polite" aria-atomic="true"></div>
+        <div class="row"><button id="nextQ" class="prime">下一题 →</button><span id="reviewQ"></span></div>
+      </section>
+      <section class="panel indexQ" aria-labelledby="totalsQ">
+        <h3 id="totalsQ"></h3><progress id="progressQ" value="0" max="${rows.length}" aria-label="已答对章节"></progress>
+        <p id="legendQ" class="small"></p><div id="gridQ"></div>
+        <div class="row"><button id="weakQ">重做错题</button><button id="clearQ">清空记录</button></div>
+        <div class="note compact" hidden id="confirmQ">清除本套题的选择？阅读进度会保留。
+          <div class="row"><button id="cancelQ">保留</button><button id="yesQ">确认清空</button></div>
+        </div>
+      </section>
+    </div>`;
+  const abc='ABC';
+  function mark(){
+    const q=rows[i],value=answers[q.unit],ok=rows.filter(right).length;
+    $('totalsQ').textContent=`答对 ${ok} / ${rows.length} 题`;
+    $('progressQ').value=ok;
+    $('legendQ').textContent=`✓ 已答对　·　! 待复习 ${rows.filter(wrong).length}　·　未做 ${rows.filter(q=>!tried(q)).length}`;
+    $('gridQ').innerHTML=rows.map((item,j)=>`<button data-index="${j}" class="${right(item)?'correct':wrong(item)?'incorrect':''}" ${i===j?'aria-current="step"':''}
+      aria-label="${item.unit} ${e(db.docs[item.unit].title)}，${label(item)}" title="${e(db.docs[item.unit].title)}">${item.unit}<span aria-hidden="true">${right(item)?'✓':wrong(item)?'!':''}</span></button>`).join('');
+    $('weakQ').disabled=!rows.some(wrong);
+    $('clearQ').disabled=!rows.some(tried);
+    $('nextQ').textContent=ok===rows.length?'完成自测，返回首页 →':!rows.some(q=>!tried(q))?'复习错题 →':'下一题 →';
+    $('choicesQ').querySelectorAll('button').forEach((b,j)=>{
+      b.setAttribute('aria-pressed',value===j);
+      b.className=value===j?(right(q)?'correct':'incorrect'):'';
+      b.querySelector('span').textContent=value===j?(right(q)?'✓':'×'):abc[j];
+    });
+    $('feedbackQ').innerHTML=tried(q)?`<div class="note compact ${right(q)?'':'reviewQ'}"><strong>${right(q)?'答对了':`再想一步，选项 ${abc[q.correct]} 更合适`}</strong><p>${e(q.explain)}</p></div>`:'';
+  }
+  function show(focus=false,hide=false){
+    const q=rows[i];
+    $('tagQ').textContent=`${q.unit}　/　${db.docs[q.unit].title}`;
+    $('titleQ').textContent=q.question;
+    $('reviewQ').innerHTML=chapter(q.unit,'重读本章');
+    $('choicesQ').innerHTML=q.options.map((a,j)=>`<button data-answer="${j}"><span aria-hidden="true">${abc[j]}</span>${e(a)}</button>`).join('');
+    $('confirmQ').hidden=true;
+    mark();
+    if(hide){
+      $('feedbackQ').innerHTML='';
+      $('choicesQ').querySelectorAll('button').forEach((b,j)=>{
+        b.className='';b.setAttribute('aria-pressed','false');b.querySelector('span').textContent=abc[j];
+      });
+    }
+    if(focus)$('titleQ').focus();
+  }
+  function change(j,hide=false){
+    i=j;
+    try{history.replaceState(null,'','#quiz-'+rows[i].unit)}catch{}
+    show(true,hide);
+  }
+  $('gridQ').onclick=ev=>{
+    const b=ev.target.closest('button[data-index]');
+    if(b)change(+b.dataset.index);
+  };
+  $('choicesQ').onclick=ev=>{
+    const b=ev.target.closest('button[data-answer]');
+    if(!b)return;
+    answers[rows[i].unit]=+b.dataset.answer;
+    save('quiz',answers);mark();
+  };
+  const after=condition=>rows.slice(i+1).concat(rows.slice(0,i+1)).find(condition);
+  $('weakQ').onclick=()=>change(rows.indexOf(after(wrong)),true);
+  $('nextQ').onclick=()=>{
+    const next=after(q=>!tried(q))||after(wrong);
+    if(!next){location.hash='home';return}
+    change(rows.indexOf(next),wrong(next));
+  };
+  $('clearQ').onclick=()=>{$('confirmQ').hidden=false;$('cancelQ').focus()};
+  $('cancelQ').onclick=()=>{$('confirmQ').hidden=true;$('clearQ').focus()};
+  $('yesQ').onclick=()=>{answers={};save('quiz',answers);change(0)};
+  show();
+}
+
+function delayLab(){
+  const data=db.delay;
+  const kinds=[['blind','无图'],['theia','Theia'],['image224','V-JEPA 单图'],['clip224','V-JEPA 四帧']];
+  const choices=kinds.flatMap(([key,title])=>[[key,title],[key+'_q',title+'＋关节历史']]);
+  const labels=[['fresh','输入新鲜'],['front','只延迟前置'],['wrist','只延迟腕部'],['both','延迟双摄'],['state','只延迟关节'],['all','全部延迟'],['skip','全延迟，跳行']];
+  $('delayV').innerHTML=`<section class="panel"><div class="overline">03 B　/　让一路观测滞后</div>
+    <h3>哪一路输入不能慢？</h3>
+    <p>在 40 条 SO‑101 示范里用旧读数替换当前观测。试试将腕部画面换旧，再看无图策略会不会变化。固定 160 条训练示范，三次训练，${fmt(data.eligible)} 个相同的验证锚点。只看前 4 行命令。</p>
+    <div class="row toolbar">${controls('表征与状态','sensorV',choices,'clip224_q')}
+      ${controls('滞后帧数','lateV',data.delays.map(k=>[k,k+' 帧']),8)}</div>
+    <div class="table-scroll"><table><thead><tr><th>输入</th><th>z-MAE ↓</th><th>相对新鲜值的差</th><th>差的 95% 区间</th></tr></thead><tbody id="delayedV"></tbody></table></div>
+    <p class="small">正值表示误差增加。区间按训练种子和同一水果的整条示范配对重抽。滞后关节还会改变相对位移的起算点。</p>
+    <div class="note compact" id="skipV" aria-live="polite"></div>
+    ${chapter('19','复查如何截取动作')}　<a href="examples/analysis/sensor_delay.csv">逐种子数据 ↓</a></section>`;
+  const interval=ci=>'['+ci.map(v=>signed(v,5)).join(', ')+']';
+  function change(){
+    const d=+$('lateV').value,group=data.groups[$('sensorV').value];
+    $('delayedV').innerHTML=labels.map(([key,title])=>{
+      const v=group[key==='fresh'?key:key+'_'+d];
+      return `<tr><th>${title}</th><td>${v.mean.toFixed(5)}</td><td>${key==='fresh'?'参照':signed(v.vs_fresh.change,5)}</td><td>${key==='fresh'?'—':interval(v.vs_fresh.ci)}</td></tr>`;
+    }).join('');
+    const old=group['skip_'+d].vs_old;
+    $('skipV').innerHTML=`<strong>${d} 帧约为 ${(1000*d/data.fps).toFixed(1)} ms</strong>
+    <p>假设第 60 帧收到第 ${60-d} 帧观察生成的动作。仍用当时的关节位置。跳过前 ${d} 行后，取编号 ${d} 至 ${d+3} 对照当前 4 行真实命令，误差较从头读变化 ${signed(old.change,5)}，区间 ${interval(old.ci)}。</p>
+    <p>这是对录像人为加的滞后。实物跳行可能略过关键接触或退出动作。本项不验证可执行性。</p>`;
+  }
+  change();
+  $('sensorV').onchange=$('lateV').onchange=change;
 }

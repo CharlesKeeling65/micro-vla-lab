@@ -4,6 +4,7 @@ import argparse
 import csv
 import itertools
 import json
+import re
 
 ROOT=Path(__file__).resolve().parents[1]
 SUITES=('spatial','object','goal','ten')
@@ -73,6 +74,75 @@ def audit(folder,kind):
     return len(data)
 
 
+def training(folder):
+    """Recount the newest complete, audited checkpoint series, including duplicate starts."""
+    files=list(folder.glob('training_??????.json'))
+    final=folder/'training.json'
+    if not files and not final.exists():
+        return None
+    path=final if final.is_file() else max(files)
+    meta=json.loads(path.read_text(encoding='utf-8'))
+    end=meta['through']
+    assert end in (1500,*range(5000,40001,5000)) and meta['planned']==400000
+    assert (path==final and end==40000) or path.stem==f'training_{end:06d}'
+    expected=[1500,*range(5000,end+1,5000)]
+    assert set(meta['curve'])=={f'{step:06d}' for step in expected}
+    groups={}
+    for step in expected:
+        for kind in (['sparse','full'] if step in (25000,35000,40000) else ['sparse']):
+            groups[(step,kind)]={}
+    with path.with_suffix('.csv').open(encoding='utf-8',newline='') as f:
+        for r in csv.DictReader(f):
+            step,kind=int(r['step']),r['render']
+            key=(r['suite'],int(r['task']),int(r['episode']))
+            gate=groups[(step,kind)]
+            assert key not in gate and r['success'] in {'0','1'}
+            sig=tuple(r[k] for k in FINGERPRINTS)
+            assert all(re.fullmatch('[a-f0-9]{64}',x) for x in sig)
+            steps,queries=int(r['steps']),int(r['queries'])
+            assert 1<=steps<=600 and (r['success']=='1' or steps==600)
+            assert queries==(steps+15)//16
+            gate[key]=(int(r['success']),sig,steps,queries)
+    previous={}
+    total=0
+    for (step,kind),items in groups.items():
+        n=50 if kind=='full' else 5
+        assert set(items)==set(itertools.product(SUITES,range(10),range(n)))
+        ck=f'{step:06d}'
+        result=meta['curve'][ck]
+        assert result['step']==step
+        group=result[kind]
+        count=[sum(items[(s,t,i)][0] for i in range(n)) for s in SUITES for t in range(10)]
+        assert group['by_task']==count and sum(count)==group['wins']
+        assert group['by_suite']==[sum(count[j:j+10]) for j in range(0,40,10)]
+        assert group['n']==40*n and sum(r[2] for r in items.values())==group['steps']
+        assert sum(r[3] for r in items.values())==group['queries']
+        total+=len(items)
+        if step>=25000:
+            link={'sparse':'checkpoints/s'+ck,'full':{25000:'local25',35000:'local_final',40000:'local40'}.get(step)}[kind]
+            small=json.loads((folder.parent/link/'summary.json').read_text(encoding='utf-8'))
+            assert small['protocol']['checkpoint_sha256']==result['sha256']
+            assert small['overall']['successes']==group['wins']
+            assert small['complete_2000']==(kind=='full')
+        pairs=[]
+        if kind in previous:
+            older=previous[kind]
+            pairs.append((f'{kind}{older:06d}_to_{kind}{ck}',groups[(older,kind)]))
+        if kind=='full':
+            pairs.append((f'sparse_to_full_{ck}',groups[(step,'sparse')]))
+        for label,other in pairs:
+            paired=meta['pairs'][label]
+            union={('a',*i):v[:2] for i,v in other.items()}
+            union.update({('b',*i):items[i][:2] for i in other})
+            for target,stat in zip(('by_id','identical_initial'),compare(union,'a','b')):
+                assert all(paired[target][k]==v for k,v in stat.items())
+            assert paired['matching']=={name:sum(items[i][1][j]==v[1][j] for i,v in other.items())
+                                        for j,name in enumerate(FINGERPRINTS)}
+        previous[kind]=step
+    assert total==meta['record_count'] and meta['anchors']==128*end
+    return end,total
+
+
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     default=ROOT/('examples' if (ROOT/'examples').is_dir() else 'runs')/'analysis'
@@ -82,3 +152,6 @@ if __name__=='__main__':
         p.error('Do not disable integrity checks')
     count=sum(audit(args.folder,kind) for kind in ('history','extended'))
     print('复算通过，记录条数',count,'含 1,800 条原冻结试验记录。')
+    result=training(args.folder)
+    if result:
+        print('8 查询独立训练到',result[0],'步的评测已核对，共',result[1],'条记录，含重复起点。')
