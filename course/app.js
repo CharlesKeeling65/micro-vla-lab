@@ -4,7 +4,7 @@ const db=JSON.parse($('data').textContent);
 const pages=Object.keys(db.docs).sort();
 const interact=[
   ['home','开始学习','⌂'],['replay','拆解动作块','▶'],...(db.attention?[['attention','查询与遮挡','▧']]:[]),['results','40 个任务','▥'],
-  ['train','训练与部署','↗'],['jepa','JEPA 对照','◈'],
+  ['train','训练与部署','↗'],['jepa','JEPA 对照','◈'],...(db.budget && db.motion?[['video','视频与关节历史','◫']]:[]),
   ...(db.branches?[['branches','四种未来','⑷']]:[]),...(db.contact?[['contact','抓放与标定','◎']]:[]),...(db.roles?[['roles','两句换颜色','⇄']]:[]),['industry','工位测算','∑'],['papers','检索文献','⌕']
 ];
 const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -30,7 +30,7 @@ document.addEventListener('keydown',ev=>{if(ev.key==='Escape')toggleMenu(false)}
 $('sidebar').onclick=ev=>{if(ev.target.closest('a'))toggleMenu(false)};
 function menu(){
   let nav=(id,title,icon,done=false)=>`<a href="#${id}" ${current===id?'aria-current="page"':''}><span>${icon}</span>${title}${done?'<b aria-label="已读">✓</b>':''}</a>`;
-  let labels={'00':'入门与方法','04':'复现与研究','08':'硬件与部署','10':'预测与应用','13':'对照研究与扩展'};
+  let labels={'00':'入门与方法','04':'复现与研究','08':'硬件与部署','10':'预测与应用','13':'对照研究与扩展','19':'从录像到闭环'};
   $('sidebar').innerHTML=`<div class="navgroup">实验台</div>${interact.map(a=>nav(...a)).join('')}
    <div class="progress"><span>学习进度</span><strong>${read.size} / ${pages.length}</strong><progress max="${pages.length}" value="${read.size}" aria-label="已读章节"></progress></div>
    ${pages.map(k=>(labels[k]?`<div class="navgroup">${labels[k]}</div>`:'')+nav('read-'+k,db.docs[k].title,k,read.has(k))).join('')}
@@ -66,7 +66,7 @@ function home(){
 function lesson(id){
   const doc=db.docs[id],i=pages.indexOf(id);
   const prev=pages[i-1],next=pages[i+1];
-  const lab=['replay','replay','papers','results','train','results','papers','jepa','industry','train','jepa','jepa','industry','jepa','branches','contact','jepa','roles','attention'][+id];
+  const lab=['replay','replay','papers','results','train','results','papers','jepa','industry','train','jepa','jepa','industry','jepa','branches','contact','video','roles','attention','video','video'][+id];
   $('main').innerHTML=`<div class="line meta"><span>课程　/　${id}　/　${doc.title}</span><div><a href="#${lab}">${interact.find(t=>t[0]===lab)[1]} ↗</a>　<a href="${doc.file}" target="_blank">Markdown ↗</a></div></div>
    <article class="article">${doc.content}</article>
    <div class="lessonNav row">${prev?`<a class="btn" href="#read-${prev}">← ${db.docs[prev].title}</a>`:'<a class="btn" href="#home">← 课程首页</a>'}
@@ -306,6 +306,8 @@ function jepa(){
      <p>这里是预测目标的标准化误差。复制当前没有学过任何动力学。用专家动作评估的模型可以看到演示中真实发生的操作，换成策略动作后仍以演示结局评分，只能测试预测器对输入的敏感性。</p>
      ${chapter('10','为什么需要复制基线')}　<a href="examples/analysis/fruit_forecast.json">核对原始统计 ↗</a></section>
    <div id="liberoJepa"></div>
+   <div id="expandedJepa"></div>
+   ${db.motion && db.budget?`<aside class="note"><strong>视频教师能换成廉价的关节历史吗？</strong><p>换到相同的动作头，控制示范数、历史帧、视频分辨率与蒸馏目标。观察一条没有相机的基线为何值得保留。</p><a href="#video">比较 126 次离线训练 ↗</a></aside>`:''}
    ${db.branches?`<aside class="note"><strong>如果那一步改向呢？</strong><p>我们在同一个仿真起点实际执行了四种动作，再让预测器辨认各自的结果。你可以逐列检查它在哪里犯错。</p><a href="#branches">看四种未来 ↗</a></aside>`:''}`;
   let highlight=-1;
   const colors=['#11786e','#c06214','#6262bd','#af426d','#348fbb'];
@@ -537,7 +539,7 @@ function contact(){
 
 function route(){
   let id=location.hash.slice(1)||'home';
-  const screens={home,replay,results,train,jepa,industry,papers,...(db.branches?{branches}:{}),...(db.contact?{contact}:{}),...(db.roles?{roles}:{}),...(db.attention?{attention}:{})};
+  const screens={home,replay,results,train,jepa,industry,papers,...(db.budget && db.motion?{video}:{}),...(db.branches?{branches}:{}),...(db.contact?{contact}:{}),...(db.roles?{roles}:{}),...(db.attention?{attention}:{})};
   let lessonId=id.startsWith('read-')?id.slice(5):'';
   if(!pages.includes(lessonId)&&!Object.hasOwn(screens,id)){id='home';lessonId=''}
   current=id;
@@ -742,4 +744,121 @@ function attention(){
   $('moveA').onclick=()=>{selected=top(delta)[0];draw()};
   $('opacityA').oninput=draw;
   observe();
+}
+
+function video(){
+  const b=db.budget,h=db.motion;
+  const keys={blind:'不看图像',theia:'Theia 单帧',history:'Theia 历史',image224:'单图 224',clip224:'视频 224',repeat224:'重复帧 224',image384:'单图 384',clip384:'视频 384',distill:'蒸馏学生',shuffle:'教师错配'};
+  const pairLabels=[
+    ['clip224_vs_repeat224','真实四帧与重复当前帧'],['clip224_vs_image224','四帧与单图 · 224'],
+    ['clip384_vs_clip224','四帧 · 384 与 224'],['distill_vs_theia','蒸馏学生与单帧 Theia'],
+    ['distill_vs_shuffle','正确教师与错配教师'],['history_vs_theia','Theia 历史与当前帧'],
+    ['clip224_vs_history','V-JEPA 与 Theia 的四帧']];
+  const modes=['blind','theia','image224','clip224'];
+  const metricLabels=[['correct','所有有效动作'],['episode','每条轨迹等权'],['first','动作块第 1 行'],['last','动作块第 16 行'],
+   ['steps_1_4','第 1–4 行'],['steps_5_8','第 5–8 行'],['steps_9_16','第 9–16 行'],['gripper.pos','仅夹爪'],
+   ['banana','香蕉'],['apple','苹果'],['orange','橙子'],['wrong_image','错图'],['wrong_text','错指令']];
+  const solution=(x,part)=>x[part].mean.toFixed(5);
+  const digit=x=>x.toFixed(5);
+  const meter=(x,high,warm=false)=>`<div class="meter"><i style="width:${100*x/high}%;background:var(--${warm?'orange':'teal'})"></i></div>`;
+  $('main').innerHTML=header('SO‑101　/　真实示范离线实验','一张照片够用吗？','把同一次运动交给视频编码器，再试试只增加关节历史。切换示范数量，看哪一种变化值得继续做闭环验证。')
+    +`<div class="row toolbar">${controls('训练示范', 'budgetV', [['16','16 条 · 少量'],['40','40 条 · 中等'],['160','160 条 · 完整']], '160')}
+      ${controls('对照问题','pairV',pairLabels,pairLabels[0][0])}</div>
+    <section class="panel"><div class="overline">01　/　同一把尺子</div><h3 id="titleV"></h3>
+      <p class="small" id="whoV"></p><div id="deltaV" aria-live="polite"></div><div id="barV"></div>
+      <p class="small">条形从 0 起，越短越好。每条动作等权，统一按 160 条训练示范的各关节标准差计分。绿色标示选中的方案，橙色是对照。视频指 V-JEPA 2.1 的四帧输入，Theia 历史也有四帧，但每帧做全局平均。</p>
+      ${chapter('16','实验设计与小数据讨论')}　<a href="examples/analysis/video_budget.csv">90 次读数 ↓</a></section>
+    <section class="panel"><div class="overline">02　/　18 个差值</div>
+      <div class="line"><h3>把最近 0.4 秒的关节变化也给它</h3>${controls('评分条件','metricV',metricLabels,'correct')}</div>
+      <p id="headV"></p><div class="table-scroll"><table><thead><tr><th>视觉</th><th>只有当前关节</th><th>再给历史</th><th>误差减少</th></tr></thead><tbody id="rowsV"></tbody></table></div>
+      <div id="lessonV" class="note compact"></div>
+      <div class="line"><h3>试着把运动历史错开</h3>${controls('固定模型','modeV',modes.map(k=>[k,keys[k]]),'blind')}</div>
+      <div id="brokenV"></div>
+      <p class="small">这里只改变验证输入，固定用全部有效动作。错开运动在同一验证轨迹中循环平移约半程，可能引用后面的时刻，禁止用作实际部署。打乱图像改变的是整对相机记录。</p>
+      ${chapter('19','复算历史与干预')}　<a href="examples/analysis/motion.csv">36 次新增训练及对照 ↓</a></section>
+    <section class="panel"><div class="overline">03　/　时间约束</div>
+      <div class="line"><h3>留给动作头和通信的时间</h3>
+       <div class="row">${controls('本机实测','encoderV',[['cpu','CPU'],['gpu','共享显卡']],'cpu')}
+       ${controls('重规划间隔','gapV',[1,4,8,16].map(x=>[x,x+' 步']),'4')}</div></div>
+      <p class="small">示范记录为 30 Hz。以此作假设，扣掉双摄编码的 p95。尚未扣除视频读取、预处理、跨设备传输、动作头和执行通信。</p>
+      <div class="table-scroll"><table><thead><tr><th>表征</th><th>编码 p95 / ms</th><th>剩余 / ms</th><th>够编码吗</th></tr></thead><tbody id="timesV"></tbody></table></div>
+      <p id="clockV" class="small"></p>${chapter('09','部署前还需要测什么')}　<a href="#train">看策略计时 ↗</a></section>
+      <p class="small">同一批 40 条验证轨迹多次用于探索，包含三类目标。离线误差、特征预测与真正完成抓放是不同指标。</p><div id="historyV"></div>`;
+  function tableV(){
+    const n=$('budgetV').value,q=b.groups[n],stats=q.methods;
+    const [a,c]=$('pairV').value.split('_vs_'),compare=b.contrasts[n][$('pairV').value].action;
+    const [low,high]=compare.bootstrap95;
+    $('titleV').textContent='用 '+n+' 条示范训练，'+keys[a]+' 相比 '+keys[c]+' 怎样？';
+    $('whoV').textContent=fmt(q.anchors)+' 个训练锚点 · '+fmt(q.valid_steps)+' 个有效动作时刻 · 每组 3 个种子 · 3,000 次更新';
+    $('deltaV').innerHTML=`<div class="note compact"><strong>误差减少量　${signed(compare.gain.mean,5)}</strong>　${compare.better_seeds} / 3 个种子受益<p>配对 95% 区间 [${signed(low,5)}, ${signed(high,5)}]。${low>0?'在这个比较中，所选方案的平均误差较低。':high<0?'这一档下，对照组平均误差较低。':'区间含零，现有结果难以判断哪组更好。'} 种子 7、19、53 的差值依次为 ${compare.gain.each.map(x=>signed(x,5)).join('　')}。</p></div>`;
+    const selected=[a,c,...Object.keys(keys).filter(k=>k!==a&&k!==c)];
+    $('barV').innerHTML=selected.map((k,i)=>`<div class="scatter ${i<2?'pickedV':''}"><span>${i===0?'① ':i===1?'② ':''}${keys[k]}</span>${meter(stats[k].fixed_z_mae.mean,.65,i===1)}<strong>${solution(stats[k],'fixed_z_mae')}</strong></div>`).join('');
+  }
+  function motionV(){
+    const n=$('budgetV').value,data=h.groups[n],metric=$('metricV').value;
+    $('headV').textContent='仍使用 '+n+' 条训练示范。两边都有三类任务编号、当前关节和相同的主动作头。读数越低越好。';
+    $('rowsV').innerHTML=modes.map(k=>{
+      const x=data[k][metric].mean,y=data[k+'_q'][metric].mean;
+      return `<tr><th>${keys[k]}</th><td>${digit(x)}</td><td>${digit(y)}</td><td>${signed(x-y,5)}</td></tr>`
+    }).join('');
+    const last=metric==='last'?'第 16 行只对尾部仍有完整动作块的锚点评分。':'';
+    $('lessonV').textContent=last+' 不看图像的策略也知道任务类别。示范者已经带着机械臂运动，短期预测可以靠惯性。工件位置与抓空都要另测，不能把这一列当成产线成功率。';
+    const r=data[$('modeV').value+'_q'];
+    const controls=[['correct','正常'],['no_change','假装没有位移'],['wrong_motion','错开运动'],['wrong_image','打乱图像'],['wrong_text','换错指令']];
+    const high=1.03*Math.max(...controls.map(([k])=>r[k].mean));
+    $('brokenV').innerHTML=controls.map(([k,title])=>`<div class="scatter"><span>${title}</span>${meter(r[k].mean,high,k==='wrong_motion')}<strong>${solution(r,k)}</strong></div>`).join('');
+  }
+  function clockV(){
+    const device=$('encoderV').value,deadline=1000*+$('gapV').value/30;
+    const data=device==='cpu'?db.video_cpu:db.video_gpu;
+    $('timesV').innerHTML=['image224','clip224','repeat224','image384','clip384'].map(k=>{
+      const p=data[k].p95_ms,gap=deadline-p;
+      return `<tr><th>${keys[k]}</th><td>${p.toFixed(2)}</td><td>${signed(gap,2)}</td><td>${gap<0?'已超时':'有余量'}</td></tr>`;
+    }).join('');
+    $('clockV').textContent='每次请求间隔约 '+deadline.toFixed(2)+' ms。比较受当时并行任务影响。即使有余量，也要测完整链路、高分位抖动和故障处理。';
+  }
+  $('budgetV').onchange=()=>{tableV();motionV()};
+  $('pairV').onchange=tableV;
+  $('modeV').onchange=$('metricV').onchange=motionV;
+  $('encoderV').onchange=$('gapV').onchange=clockV;
+  tableV();motionV();clockV();
+  if(db.history)historyLab();
+}
+
+function historyLab(){
+  const data=db.history;
+  const titles={blind:'无图',blind_q:'无图＋历史',theia:'双摄',theia_q:'双摄＋历史'};
+  const choices=[['all','全部任务'],...tags.map((v,i)=>['s'+i,v+' · 全部']),...data.tasks.map((v,i)=>[i,tags[Math.floor(i/10)].split(' ')[0]+' '+(i%10)+' · '+v.slice(0,9)+'…'])];
+  const comparisons=Object.entries(data.pairs).map(([k,v])=>[k,titles[v.left]+' → '+titles[v.right]]);
+  $('historyV').innerHTML=`<section class="panel">
+    <div class="overline">04　/　换到 LIBERO 模拟器</div><h3>动作猜得更准，结果也一定更好吗？</h3>
+    <p>另训练 12 个任务编号控制器。每次在自己的实际轨迹上计算历史，40 个任务各取 5 个起点。试试长程 2 号任务，再切换到目标 6 号。</p>
+    <div class="row toolbar">${controls('训练种子','histSeedV',[['all','全部 3 次'],...data.seeds.map(x=>[x,x])],'all')}
+    ${controls('闭环任务','histTaskV',choices,'all')}</div>
+    <p id="histTextV" class="small"></p>
+    <div class="table-scroll"><table><thead><tr><th>输入</th><th>留出误差 ↓</th><th>执行成功 ↑</th><th>成功率 ↑</th></tr></thead><tbody id="outcomesV"></tbody></table></div>
+    <p class="small">误差始终使用选中种子的全体验证轨迹。任务选择只改变闭环计数。使用 8 维状态与 24 个差值，各条件都已知任务编号。</p>
+    <div class="line"><h3>合并全部任务和种子</h3>${controls('对照方向','histPairV',comparisons,'theia_q_minus_theia')}</div>
+    <div class="note compact" id="matchedV" aria-live="polite"></div>
+    <p class="small">按共同训练种子和套件内任务重抽。区间覆盖零时，避免据此判定普遍优劣。这里的两个分数都不能替代对实体机械臂的检查。</p>
+    ${chapter('20','2,400 次模拟的设计与复算')}　<a href="examples/analysis/history.csv">下载逐回合计数 ↓</a>
+  </section>`;
+  function review(){
+    const seed=$('histSeedV').value,t=$('histTaskV').value;
+    const seeds=seed==='all'?[0,1,2]:[data.seeds.indexOf(+seed)];
+    const tasks=data.tasks.map((_,i)=>i).filter(i=>t==='all'||t==='s'+Math.floor(i/10)||t===String(i));
+    $('histTextV').textContent=tasks.length===1?data.tasks[tasks[0]]:'统计 '+tasks.length+' 个任务，每个种子各 '+tasks.length*5+' 回合。';
+    const n=seeds.length*tasks.length*5;
+    $('outcomesV').innerHTML=Object.entries(titles).map(([key,label])=>{
+      const group=data.groups[key];
+      const loss=seeds.reduce((a,s)=>a+group.offline[s].z_mae,0)/seeds.length;
+      const wins=seeds.reduce((a,s)=>a+tasks.reduce((v,i)=>v+group.count[s][i],0),0);
+      return `<tr><th>${label}</th><td>${loss.toFixed(5)}</td><td>${wins} / ${n}</td><td>${pct(wins,n,2)}</td></tr>`;
+    }).join('');
+    const q=data.pairs[$('histPairV').value],r=q.matched;
+    $('matchedV').innerHTML=`<strong>从${titles[q.left]}到${titles[q.right]}，成功率变化 ${signed(r.delta*100)} 个百分点</strong>
+     <p>${r.n} 对初始条件匹配。${r.both_win} 对都成功，${r.both_fail} 对都失败，${r.a_only} 对失去成功，${r.b_only} 对变为成功。95% 描述区间为 [${r.bootstrap95.map(x=>signed(x*100)).join(', ')}] 个百分点。</p>`;
+  }
+  $('histSeedV').onchange=$('histTaskV').onchange=$('histPairV').onchange=review;
+  review();
 }
