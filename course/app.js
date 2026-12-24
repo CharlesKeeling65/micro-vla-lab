@@ -1,0 +1,745 @@
+'use strict';
+const $=id=>document.getElementById(id);
+const db=JSON.parse($('data').textContent);
+const pages=Object.keys(db.docs).sort();
+const interact=[
+  ['home','开始学习','⌂'],['replay','拆解动作块','▶'],...(db.attention?[['attention','查询与遮挡','▧']]:[]),['results','40 个任务','▥'],
+  ['train','训练与部署','↗'],['jepa','JEPA 对照','◈'],
+  ...(db.branches?[['branches','四种未来','⑷']]:[]),...(db.contact?[['contact','抓放与标定','◎']]:[]),...(db.roles?[['roles','两句换颜色','⇄']]:[]),['industry','工位测算','∑'],['papers','检索文献','⌕']
+];
+const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pct=(a,b,d=1)=>(100*a/b).toFixed(d)+'%';
+const fmt=(v,d=0)=>Number(v).toLocaleString('zh-CN',{maximumFractionDigits:d});
+const signed=(v,d=2)=>(v>0?'+':'')+v.toFixed(d);
+const tags=['空间 · Spatial','对象 · Object','目标 · Goal','长程 · 10'];
+const options=(list,selected)=>list.map(([x,y])=>`<option value="${e(x)}"${String(x)===String(selected)?' selected':''}>${e(y)}</option>`).join('');
+const chapter=(id,text)=>db.docs[id]?`<a href="#read-${id}">${text||db.docs[id].title} ↗</a>`:'';
+const header=(top,title,sub)=>`<section class="intro"><div class="overline">${top}</div><h1>${title}</h1><p class="lead">${sub}</p></section>`;
+const controls=(label,id,values,selected)=>`<label>${label}<select id="${id}">${options(values,selected)}</select></label>`;
+function get(key,defaultValue) {try{return JSON.parse(localStorage.getItem('micro-vla-lab.v1.'+key))??defaultValue;}catch{return defaultValue}}
+function save(key,v){try{localStorage.setItem('micro-vla-lab.v1.'+key,JSON.stringify(v));}catch{}}
+let read=new Set(get('chapters',[]).filter(k=>pages.includes(k)));
+let current='';
+function color(v){document.documentElement.dataset.mode=v;$('theme').textContent=v==='night'?'☼':'◐';$('theme').setAttribute('aria-pressed',v==='night');}
+color(get('theme','light'));
+$('theme').onclick=()=>{let x=document.documentElement.dataset.mode==='night'?'light':'night';color(x);save('theme',x)};
+function toggleMenu(v){$('sidebar').classList.toggle('shown',v);$('veil').hidden=!v;$('menu').setAttribute('aria-expanded',v)}
+$('menu').onclick=()=>toggleMenu(!$('sidebar').classList.contains('shown'));
+$('veil').onclick=()=>toggleMenu(false);
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape')toggleMenu(false)});
+$('sidebar').onclick=ev=>{if(ev.target.closest('a'))toggleMenu(false)};
+function menu(){
+  let nav=(id,title,icon,done=false)=>`<a href="#${id}" ${current===id?'aria-current="page"':''}><span>${icon}</span>${title}${done?'<b aria-label="已读">✓</b>':''}</a>`;
+  let labels={'00':'入门与方法','04':'复现与研究','08':'硬件与部署','10':'预测与应用','13':'对照研究与扩展'};
+  $('sidebar').innerHTML=`<div class="navgroup">实验台</div>${interact.map(a=>nav(...a)).join('')}
+   <div class="progress"><span>学习进度</span><strong>${read.size} / ${pages.length}</strong><progress max="${pages.length}" value="${read.size}" aria-label="已读章节"></progress></div>
+   ${pages.map(k=>(labels[k]?`<div class="navgroup">${labels[k]}</div>`:'')+nav('read-'+k,db.docs[k].title,k,read.has(k))).join('')}
+   <p class="small">进度仅保存在本浏览器<br>本地实验 · 2026.12</p>`;
+  let now=$('sidebar').querySelector('a[aria-current]');
+  if(now&&now.offsetTop+60>$('sidebar').clientHeight)$('sidebar').scrollTop=now.offsetTop-180;
+}
+function home(){
+  const next=pages.find(k=>!read.has(k))||'00';
+  const topics=[
+    ['01 / 第一个小时','从桌上的黑碗学控制','对齐语言、两路图像和 7 个控制量。把第 42 步的指令与夹爪动作对起来。','replay','打开动作回放'],
+    ['02 / 论文与复现','为什么 12.4M 能做抓取','读图 2，拆解共享视觉、FiLM 与动作块。用同一批任务比较两套公开权重。','results','比较任务结果'],
+    ['03 / 研究与实验','预测得准，动作会更好吗','看 5 个种子、8 组方法在真实机械臂示范上的误差，先尝试推翻自己的判断。','jepa','进入 JEPA 实验'],
+    ['04 / 从仿真到桌面','把第一只小臂装起来','选择打印件、电机与相机，检查量规、供电和限位。动作头需要按真实关节重训。','read-08','查阅物料与装配']
+  ];
+  $('main').innerHTML=`<section class="hero">
+   <div class="hello"><div class="overline">MICROVLA　/　入门实验课</div>
+     <h1>机械臂怎样<br>听懂一句话<span>？</span></h1>
+     <p>从 4 秒钟的黑碗抓取开始，看懂微型视觉语言动作模型，自己训练一个能在仿真里行动的策略。</p>
+     <div class="row"><a class="btn prime" href="#read-${next}">${read.size&&read.size<pages.length?'继续学习 · '+next:'从第一小时开始'} →</a>
+     <a class="btn" href="#replay">▶ 动作回放</a></div></div>
+   <a class="photo" href="#replay" aria-label="进入双摄回放"><img alt="LIBERO 实测中第三次重规划时的外部与腕部画面" src="${db.clips[0].frames[2]}"><div class="camlabels"><span>桌面相机</span><span>腕部相机</span></div>
+   <div class="film"><span>▶</span>　LIBERO / 仿真录像　<span>80 步 · 20 Hz</span></div></a></section>
+   <div class="strip">
+   ${[[pages.length,'章课程'],[db.papers.length,'项文献与资源'],[db.results.models.length*2000,'个回合 · 完整评测'],[fmt(db.train.at(-1)[0]),'步 · 本机训练记录']].map(([v,l])=>`<div><strong>${typeof v==='number'?fmt(v):v}</strong>${l}</div>`).join('')}
+   </div>
+   <div class="line"><h2>从哪里开始</h2>${chapter('02','八周路线与两周进阶')}</div>
+   <div class="cards">${topics.filter(x=>!x[3].startsWith('read-')||db.docs[x[3].slice(5)]).map(([k,t,d,id,c])=>`<a class="card" href="#${id}"><span class="overline">${k}</span><h3>${t}</h3><p>${d}</p><b>${c} ↗</b></a>`).join('')}</div>
+   <aside class="note"><strong>先认清数字的归属</strong><p>四页原文给出 90.2%。本机使用作者后续发布的 seqGRU，在外部机位裁剪下完成 1,880 / 2,000。独立的 8 查询训练沿用 400,000 步的学习率计划，目前页面记录到 ${fmt(db.train.at(-1)[0])} 步。三个对象的权重、结构或协议有差异。</p>${chapter('03','核对原文')}　${chapter('05','查看实测口径')}　<a href="#train">看训练曲线 ↗</a></aside>
+   <div class="line"><h2>课程目录</h2><a href="#papers">按主题读论文 ↗</a></div>
+   <div class="chapterlist">${pages.map(k=>`<a href="#read-${k}"><span>${k}</span>${db.docs[k].title}<b>${read.has(k)?'✓':'›'}</b></a>`).join('')}</div>`;
+}
+function lesson(id){
+  const doc=db.docs[id],i=pages.indexOf(id);
+  const prev=pages[i-1],next=pages[i+1];
+  const lab=['replay','replay','papers','results','train','results','papers','jepa','industry','train','jepa','jepa','industry','jepa','branches','contact','jepa','roles','attention'][+id];
+  $('main').innerHTML=`<div class="line meta"><span>课程　/　${id}　/　${doc.title}</span><div><a href="#${lab}">${interact.find(t=>t[0]===lab)[1]} ↗</a>　<a href="${doc.file}" target="_blank">Markdown ↗</a></div></div>
+   <article class="article">${doc.content}</article>
+   <div class="lessonNav row">${prev?`<a class="btn" href="#read-${prev}">← ${db.docs[prev].title}</a>`:'<a class="btn" href="#home">← 课程首页</a>'}
+   <button id="complete"></button>${next?`<a class="btn prime" href="#read-${next}">${db.docs[next].title} →</a>`:'<a class="btn prime" href="#home">返回首页 →</a>'}</div>`;
+  function mark(){let b=$('complete');b.textContent=read.has(id)?'已学完 ✓ · 撤销':'标记本章已学完';b.setAttribute('aria-pressed',read.has(id));}
+  mark();$('complete').onclick=()=>{if(read.has(id))read.delete(id);else read.add(id);save('chapters',Array.from(read));mark();menu();};
+  document.querySelectorAll('.copy').forEach(btn=>btn.onclick=async()=>{
+    const text=btn.nextElementSibling.textContent;
+    try{await navigator.clipboard.writeText(text);btn.textContent='已复制'}catch{
+      const range=document.createRange();range.selectNodeContents(btn.nextElementSibling);
+      window.getSelection().removeAllRanges();window.getSelection().addRange(range);btn.textContent='已选中，请复制';
+    }
+    setTimeout(()=>btn.textContent='复制',2000);
+  });
+  for(let a of document.querySelectorAll('article a[href^="http"],article a[href$=".mp4"],article a[href*=".pdf"]')){
+    a.target='_blank';a.rel='noopener noreferrer';
+  }
+  const hs=Array.from(document.querySelectorAll('article h2'));
+  if(hs.length>=3){
+    const contents=document.createElement('details');contents.className='toc';
+    contents.innerHTML=`<summary>本章小节 · ${hs.length}</summary>`;
+    hs.forEach(h=>{let b=document.createElement('button');b.textContent=h.textContent;b.onclick=()=>h.scrollIntoView({block:'start'});contents.appendChild(b)});
+    document.querySelector('article h1')?.after(contents);
+  }
+}
+
+function replay(){
+  $('main').innerHTML=header('实验 01　/　LIBERO · seqGRU','拆解一个动作块','拖动时间轴，比较当前画面和最近一次策略观测。点击矩阵中已执行的行，可以回到动作发出前。')+
+  `<div class="row toolbar">${controls('任务录像','clip',db.clips.map((c,i)=>[i,c.title]),0)}
+  <div id="clipInfo"></div><button id="event">跳到 t = 42</button></div>
+  <p id="prompt" lang="en"></p>
+  <div class="twocol trace">
+    <section>
+      <div class="viewer">
+        <video id="movie" playsinline muted preload="auto" aria-label="双摄仿真记录，使用下方按键播放"></video>
+        <img id="fallback" alt="视频解码不可用，显示本动作块起点的原始双摄观测" hidden>
+        <div class="camlabels"><span>桌面相机</span><span>腕部相机</span></div>
+      </div>
+      <div id="stamp" class="line small"></div>
+      <label for="scrub" class="sr">仿真动作序号</label><input type="range" id="scrub" min="0" value="0">
+      <div class="row play">
+        <button id="play" class="prime">▶ 播放</button>
+        <button id="prev" aria-label="上一个动作">−1</button>
+        <button id="next" aria-label="下一个动作">+1</button>
+        <button id="replan">下一块 ›</button>
+        <select aria-label="播放速度" id="speed">${options([[.25,'¼ 倍'],[.5,'½ 倍'],[1,'原速'],[1.5,'1.5 倍']],.5)}</select>
+      </div>
+      <div class="note compact" id="sent"></div>
+      <details class="fold" id="lastpic"><summary>最近一次规划时看到的原图</summary>
+      <img id="still" alt="当前动作块第一步的未裁剪原始图像">
+      <div id="lag" class="small"></div></details>
+      <div id="hint" class="small"></div>
+    </section>
+    <section>
+       <div class="line" id="block"></div>
+       <div id="matrix" aria-label="模型原始动作值"></div>
+       <div class="scale"><span>−1 负向</span><i></i><span>0</span><i></i><span>+1 正向</span></div>
+       <p class="small">前三列为平移，后三列为旋转，G 为夹爪。这里显示反标准化后的原值，颜色在 ±1 饱和。灰色斜线标记已经终止、没有送出的行。</p>
+    </section>
+  </div>
+  <aside class="note"><strong>一次推理，一段动作</strong><p>相机每步都能提供画面。这里的策略每隔 16 步才使用一次新观测，控制频率为仿真 20 Hz。视频每帧对应动作发出前的场景，最后还保留了一帧结束状态。矩阵、指令和状态来自同目录的 NPZ，显示时做了舍入。</p><div id="sources"></div></aside>`;
+  let idx=0,clip,frame=-1,chunk=-1,usingStill=false,callback;
+  const vid=$('movie');
+  const cellColor=n=>`color-mix(in srgb,var(--${n>=0?'positive':'negative'}) ${Math.round(6+Math.min(Math.abs(n),1)*55)}%,var(--panel))`;
+  const labels=['X','Y','Z','Rx','Ry','Rz','G'];
+  function render(t){
+    t=Math.min(clip.n,Math.max(0,t));
+    if(frame===t)return;
+    frame=t;$('scrub').value=t;
+    let end=t===clip.n, q=Math.floor(Math.min(t,clip.n-1)/16),r=t%16, start=q*16;
+    $('stamp').innerHTML=`<b>t = ${t} / ${clip.n}</b><span>${(t/20).toFixed(2)} s · ${usingStill?'静态观测':end?'终帧':'仿真时间'}</span>`;
+    $('prev').disabled=t===0;$('next').disabled=end;$('replan').disabled=end;
+    if(chunk!==q){
+      chunk=q;
+      $('matrix').innerHTML=`<div class="heat head"><b>#</b>${labels.map(l=>'<b>'+l+'</b>').join('')}</div>`+
+      clip.pred[q].map((row,i)=>{
+        const off=start+i>=clip.n;
+        return `<button class="heat${off?' unused':''}" ${off?'disabled':''} data-t="${start+i}" title="t = ${start+i}${off?' · 未执行':''}">
+        <b>${String(i+1).padStart(2,0)}</b>${row.map((v,d)=>`<span style="background:${cellColor(v)}" title="${labels[d]} ${v.toFixed(6)}">${v.toFixed(2)}</span>`).join('')}</button>`;
+      }).join('');
+      $('still').src=clip.frames[q];$('fallback').src=clip.frames[q];
+    }
+    for(let button of $('matrix').querySelectorAll('button'))button.classList.toggle('selected',Number(button.dataset.t)===t&&!end);
+    $('block').innerHTML=`<b>第 ${q+1} / ${clip.pred.length} 块</b><span class="tag">${end?'已终止':`执行第 ${r+1} 行`}</span>`;
+    $('lag').textContent=`这两张图取自 t = ${start}，距当前 ${(t-start)*50} ms。送进模型前，左图中心保留 90% 边长，右图保留全幅。`;
+    if(end){
+      $('sent').innerHTML=`<strong>${clip.success?'环境判定成功':'已到动作上限，未达标'}</strong><p>最后一帧不再发送动作。末块未执行 ${clip.pred.length*16-clip.n} 行。</p>`;
+    }else{
+      const a=clip.sent[t],v=clip.pred[q][r][6],s=clip.state[t];
+      $('sent').innerHTML=`<div class="line"><strong>发给仿真器 · ${a[6]>0?'闭合':'打开'}夹爪</strong><span class="small">G ${signed(v,4)} → ${signed(a[6],0)}</span></div>
+       <div class="numbers">${a.map((v,i)=>`<div>${labels[i]}<b>${v.toFixed(3)}</b></div>`).join('')}</div>
+       <div class="small">${r===0?'本步重新看图。':`沿用 ${r*50} ms 前的观测。`}${start+16<clip.n?`下一次重规划在 t = ${start+16}。`:'本回合内不会再重规划。'}</div>
+       <div class="small">当前末端位置 (m)　${s.slice(0,3).map(v=>v.toFixed(3)).join('　')}</div>`;
+    }
+  }
+  function pause(){vid.pause();$('play').textContent='▶ 播放'}
+  function seek(t){pause();t=Math.min(clip.n,Math.max(0,t));render(t);if(!usingStill&&vid.readyState>=1)vid.currentTime=(t+.1)/20;}
+  function begin(){
+    const update=(_,meta)=>{
+      if(!vid.isConnected||vid.paused||vid.ended)return;
+      render(Math.floor((meta?.mediaTime??vid.currentTime)*20+1e-4));
+      callback=vid.requestVideoFrameCallback?vid.requestVideoFrameCallback(update):requestAnimationFrame(update);
+    };
+    if(callback!==undefined){
+      if(vid.cancelVideoFrameCallback)vid.cancelVideoFrameCallback(callback);else cancelAnimationFrame(callback);
+    }
+    $('play').textContent='Ⅱ 暂停';update();
+  }
+  function loadClip(value){
+    pause();idx=Number(value);clip=db.clips[idx];frame=-1;chunk=-1;usingStill=false;
+    $('clipInfo').innerHTML=`<span class="tag ${clip.success?'':'warn'}">${clip.success?'成功':'未完成'}</span>　${clip.n} 步 · ${clip.pred.length} 次规划`;
+    $('prompt').textContent=clip.text;
+    $('scrub').max=clip.n;
+    $('hint').textContent=clip.hint;
+    $('event').textContent=idx===0?'跳到 t = 42':idx>3?'切换成功与失败':'第一次夹爪切换';
+    $('event').disabled=idx<=3&&!clip.sent.some((v,i)=>i>0&&v[6]!==clip.sent[i-1][6]);
+    $('sources').innerHTML=`<a href="${clip.video}">录像 ↗</a>　<a href="examples/${clip.name}.npz" download>数值 NPZ ↓</a>　${chapter('00','跟着算一次')}　${chapter('05','抽屉案例')}`;
+    vid.hidden=false;$('fallback').hidden=true;$('play').disabled=false;
+    vid.poster=clip.frames[0];vid.src=clip.video;vid.defaultPlaybackRate=Number($('speed').value);vid.load();render(0);
+  }
+  vid.onerror=()=>{usingStill=true;vid.hidden=true;$('fallback').hidden=false;$('play').disabled=true;
+    $('hint').textContent='本浏览器无法解码 H.264。当前画面仅在重规划时更新，逐行动作仍可阅读。 '+clip.hint;let t=frame;frame=-1;render(t);};
+  vid.onloadedmetadata=()=>{vid.playbackRate=Number($('speed').value);if(frame>0)vid.currentTime=(frame+.1)/20};
+  vid.onplaying=begin;
+  vid.onended=()=>{pause();render(clip.n)};
+  vid.onpause=()=>{$('play').textContent='▶ 播放'};
+  $('play').onclick=()=>{if(!vid.paused)pause();else{if(frame===clip.n)seek(0);vid.play().catch(err=>{if(err.name!=='AbortError')$('hint').textContent=err.message})}};
+  vid.onclick=()=>$('play').click();
+  $('prev').onclick=()=>seek(frame-1);$('next').onclick=()=>seek(frame+1);
+  $('replan').onclick=()=>seek((chunk+1)*16);
+  $('speed').onchange=()=>vid.playbackRate=Number($('speed').value);
+  $('scrub').oninput=ev=>seek(Number(ev.target.value));
+  $('clip').onchange=ev=>loadClip(ev.target.value);
+  $('matrix').onclick=ev=>{const t=ev.target.closest('button')?.dataset.t;if(t)seek(+t)};
+  $('event').onclick=()=>{
+    if(idx<=3)seek(clip.sent.findIndex((v,i)=>i>0&&v[6]!==clip.sent[i-1][6]));
+    else{let t=frame;$('clip').value=idx===4?'5':'4';loadClip($('clip').value);seek(t);}
+  };
+  loadClip(0);
+}
+
+function results(){
+  let models=db.results.models,mopts=models.map((r,i)=>[i,r.title]);
+  $('main').innerHTML=header('实验 02　/　闭环成功率','同一任务，换一种设置','每组 4 套件 × 10 任务 × 50 个初态。先比较同一个模型的外部相机裁剪与全图，再看长程任务。')+
+  `<div class="row toolbar">${controls('参照 A','modelA',mopts,0)}${controls('比较 B','modelB',mopts,1)}${controls('按任务查看','suite',[['all','全部 40 项'],...tags.map((t,i)=>[i,t])],'all')}</div>
+   <div class="strip" id="totals"></div><div class="line"><div class="key"><i></i>A　<i></i>B</div>
+   <span class="small">条长为成功数，满格 50 次 · 差值 B − A</span></div>
+   <div id="tasks"></div>
+   <aside class="note">相同编号有助于比较，两个仿真过程仍可能因为重置或数值细节不同而分叉。切换不同权重时，模型规模、训练步数、融合结构等也会变化。不能把得分差额归因于某一个因素。<p>${chapter('05','检查配对差异和初始状态')}　${chapter('03','核对论文原表')}</p></aside>`;
+  function update(){
+    const a=models[+$('modelA').value],b=models[+$('modelB').value],s=$('suite').value;
+    const ids=db.results.names.map((_,i)=>i).filter(i=>s==='all'||Math.floor(i/10)===Number(s));
+    const sum=m=>ids.reduce((x,i)=>x+m.wins[i],0);
+    const A=sum(a),B=sum(b),n=50*ids.length;
+    $('totals').innerHTML=`<div><strong>${pct(A,n,2)}</strong>A · ${A} / ${n}</div><div><strong>${pct(B,n,2)}</strong>B · ${B} / ${n}</div><div><strong>${signed((B-A)*100/n)}</strong>相差百分点</div><div><strong>${ids.filter(i=>b.wins[i]>a.wins[i]).length} / ${ids.length}</strong>B 得分更高的任务</div>`;
+    $('tasks').innerHTML=ids.map(i=>{
+      const sa=a.wins[i],sb=b.wins[i],label=`${Math.floor(i/10)}-${i%10}`;
+      const suite=i%10===0?`<h3>${tags[i/10]}</h3>`:'';
+      return suite+`<div class="task"><span class="tnum">${String(i%10).padStart(2,0)}</span>
+        <span lang="en">${e(db.results.names[i])}</span>
+        <div class="paired" aria-label="任务 ${label}，A 成功 ${sa} 次，B 成功 ${sb} 次"><div style="--w:${sa*2}%"><b>${sa}</b></div><div style="--w:${sb*2}%"><b>${sb}</b></div></div>
+        <strong class="${sb>sa?'good':sb<sa?'bad':''}">${signed(sb-sa,0)}</strong></div>`;
+    }).join('');
+  }
+  ['modelA','modelB','suite'].forEach(k=>$(k).onchange=update);update();
+}
+function train(){
+  let data=db.train;
+  $('main').innerHTML=header('实验 03　/　训练与部署','快到能纠偏吗？','先看 8 查询策略的训练日志。再换到作者后续 seqGRU，检验更小的文件对实际动作有什么影响。')+
+  `<div class="panel"><div class="line"><h3>全主干训练 · 128 个锚点 / 步</h3>
+  ${controls('纵轴','metric',[[1,'动作 L1'],[2,'时间对比 InfoNCE'],[3,'融合层学习率'],[4,'峰值显存 MiB'],[5,'平均锚点 / 秒']],1)}</div>
+  <div id="curve"></div>
+  <label for="cursor" class="sr">训练采样点</label>
+  <input type="range" min="0" max="${data.length-1}" value="${data.length-1}" id="cursor">
+  <div id="point" class="line"></div><p class="small">横轴是累计更新步数，滑块按实际日志点移动。重启后显存峰值和吞吐率按进程重新统计。这里使用全部示范，日志区间内的训练损失不能替代独立验证或任务成功率。</p>
+  <a href="examples/atc_b128/metrics.jsonl">训练指标节选 ↗</a>　${chapter('04','训练方法')}</div>
+  <div class="line"><h2>训练多久才会做任务？</h2>${chapter('05','核对测量口径')}</div>
+  <p>每个检查点固定 40 个任务，每个任务前 5 个起点。跳过策略读不到的中间画面。点步数可打开对应汇总。每套件分母 50，合计分母 200。</p>
+  <div class="table-scroll"><table id="history"><thead><tr><th>训练步数</th><th>空间</th><th>对象</th><th>目标</th><th>长程</th><th>合计</th><th>成功率</th></tr></thead>
+  <tbody>${db.checkpoints.map(d=>`<tr><td><a href="${d.url}">${fmt(d.step)}</a></td>${d.suites.map(w=>`<td>${w}</td>`).join('')}<td>${d.wins}</td><td><strong>${pct(d.wins,200)}</strong></td></tr>`).join('')}</tbody></table></div>
+  <h2>量化后仍能完成任务吗？</h2>
+  <p>同一个 seqGRU，先用 424 个观测检查动作符号，再让每个版本在仿真里独立走 200 局。图文件大小不含指令缓存和运行时。</p>
+  <div class="table-scroll"><table><thead><tr><th>计算方式</th><th>ONNX · MB</th><th>相对 PyTorch 的夹爪翻转 / 6,784</th><th>成功 / 200</th></tr></thead>
+  <tbody>${db.edge.map((d,i)=>`<tr><td>${['FP32','仅动作头 INT8','W8 存储，FP32 还原','全图动态 INT8¹'][i]}</td><td>${(d.size/1e6).toFixed(2)}</td><td>${d.flips}</td><td>${d.wins} · ${pct(d.wins,200)}</td></tr>`).join('')}</tbody></table></div>
+  <p class="small">¹ 动态版处理适用的常量权重矩阵乘。其他算子仍可能使用浮点。各设置复用任务和起点，3 次成功差不构成稳定提升的证据。</p>
+  <div class="panel"><h3>重规划的代价</h3>
+    <div class="row toolbar">${controls('每块执行步数 K','k',[[1,'1'],[2,'2'],[4,'4'],[8,'8'],[16,'16']],16)}
+    <label>控制频率 Hz<input id="hz" type="number" min="1" max="1000" value="20"></label>
+    <label>假设全链路 p95 · ms<input id="lat" type="number" min="0" max="60000" value="85"></label></div>
+    <div id="budget" class="note compact"></div>
+    <p class="small">每 K 步一组的匀速消费预算，假设流水线能并发取图和执行命令。同步停等、队列里的旧动作和最坏延迟另算。此处只做算术估计。</p>
+    ${chapter('09','端侧评测与时延边界')}　${chapter('05','改变 K 的闭环结果')}</div>`;
+  function curve(){
+    const j=+$('metric').value,i=+$('cursor').value,point=data[i],last=data.at(-1)[0];
+    const max=Math.max(...data.map(r=>r[j]))*1.05||1,digits=[0,4,4,8,0,1][j];
+    const x=a=>100+a[0]/last*635,y=a=>242-215*a[j]/max;
+    const path=data.map(r=>x(r).toFixed(2)+','+y(r).toFixed(2)).join(' ');
+    $('curve').innerHTML=`<svg viewBox="0 0 760 285" role="img" aria-label="训练日志曲线，横轴为更新步数">
+     ${[0,.25,.5,.75,1].map(a=>`<line x1="100" x2="735" y1="${242-a*215}" y2="${242-a*215}" stroke="var(--rule)"/><text x="88" y="${247-a*215}" text-anchor="end">${(max*a).toFixed(j===3?6:Math.min(2,digits))}</text>
+       <text x="${100+635*a}" y="270" text-anchor="middle">${fmt(last*a)}</text>`).join('')}
+     <polyline points="${path}" fill="none" stroke="var(--teal)" stroke-width="2.6" stroke-linejoin="round"/>
+     <line x1="${x(point)}" x2="${x(point)}" y1="27" y2="242" stroke="var(--orange)" stroke-dasharray="5 3"/>
+     <circle cx="${x(point)}" cy="${y(point)}" r="6" fill="var(--orange)"/></svg>`;
+    $('point').innerHTML=`<b>第 ${fmt(point[0])} 步</b><strong>${$('metric').selectedOptions[0].textContent}　${point[j].toFixed(digits)}</strong>`;
+  }
+  $('metric').onchange=curve;$('cursor').oninput=curve;curve();
+  $('curve').onclick=ev=>{
+    const box=$('curve').getBoundingClientRect(),a=((ev.clientX-box.left)*760/box.width-100)/635*data.at(-1)[0];
+    let i=data.reduce((k,v,j)=>Math.abs(v[0]-a)<Math.abs(data[k][0]-a)?j:k,0);$('cursor').value=i;curve();
+  };
+  function budget(){
+    if(!valid(['hz','lat'])){$('budget').textContent='请检查输入范围。';return}
+    const k=+$('k').value,h=+$('hz').value,lag=+$('lat').value;
+    const ms=k*1000/h;
+    $('budget').innerHTML=`<strong>每 ${fmt(ms,2)} ms 需要一组动作 · 每秒 ${fmt(h/k,3)} 组</strong>
+    <p>p95 ${ms>=lag?'剩余':'超出'} ${fmt(Math.abs(ms-lag),2)} ms。走满 80 步约需 ${Math.ceil(80/k)} 次推理。若在一次观察后立刻发生扰动，最多要等近 ${fmt(ms,2)} ms 才轮到新观察，随后还要计算。</p>`;
+  }
+  ['k','hz','lat'].forEach(k=>$(k).oninput=budget);budget();
+}
+function valid(ids){return ids.every(k=>$(k).value!==''&&$(k).checkValidity()&&Number.isFinite(+$(k).value))}
+
+const methods={
+  bc:'动作监督 BC', temporal:'时间对比', jepa:'预测未来', jepa_ac:'动作条件预测',static:'重建当前',
+  shuffled:'打乱未来',jepa_res:'预测变化量',jepa_ac_res:'动作条件变化量'
+};
+function jepa(){
+  const metrics=[['vla','动作误差 · 按有效步'],['macro','动作误差 · 每集等权'],['first','块内首步'],['last','块内末步'],['banana','香蕉'],['apple','苹果'],['orange','橙子'],['wrong_text','换错文字'],['wrong_image','换错画面']];
+  $('main').innerHTML=header('实验 04　/　表征学习','预测改善能传到动作吗？','先在 SO‑101 的双摄水果示范上，把 5 个种子并排放。再看 8 步后的视觉特征预测，是否优于复制当前帧。')+
+   `<section class="panel"><div class="line"><h3>动作误差 ↓</h3>${controls('衡量方式','fruitMetric',metrics,'vla')}</div>
+     <p class="small">每点代表一次训练，同色代表同一随机种子。选择一个种子可以跨行追踪。纵线标记当前指标下的 BC 均值。横轴局部放大。</p>
+     <div class="row" id="seeds"></div>
+     <div id="points"></div><p class="small" id="pointNote"></p>
+     <p>数据为 160 条训练和 40 条验证轨迹。误差按关节训练集标准差归一化，越小越好。不能换算成真机抓取成功率。</p>
+     ${chapter('11','统计方法与逐关节误差')}　<a href="examples/analysis/fruit.csv">下载明细 ↓</a></section>
+   <section class="panel"><div class="line"><h3>未来视觉特征 L1 ↓</h3>${controls('对比视角','camera',[['average','双摄平均'],['front','正面相机'],['wrist','腕部相机']],'average')}</div>
+     <div id="forecast"></div>
+     <p>这里是预测目标的标准化误差。复制当前没有学过任何动力学。用专家动作评估的模型可以看到演示中真实发生的操作，换成策略动作后仍以演示结局评分，只能测试预测器对输入的敏感性。</p>
+     ${chapter('10','为什么需要复制基线')}　<a href="examples/analysis/fruit_forecast.json">核对原始统计 ↗</a></section>
+   <div id="liberoJepa"></div>
+   ${db.branches?`<aside class="note"><strong>如果那一步改向呢？</strong><p>我们在同一个仿真起点实际执行了四种动作，再让预测器辨认各自的结果。你可以逐列检查它在哪里犯错。</p><a href="#branches">看四种未来 ↗</a></aside>`:''}`;
+  let highlight=-1;
+  const colors=['#11786e','#c06214','#6262bd','#af426d','#348fbb'];
+  function draw(){
+    $('seeds').innerHTML=[-1,0,1,2,3,4].map(j=>`<button data-j="${j}" aria-pressed="${j===highlight}">${j===-1?'全部':`<i style="background:${colors[j]}"></i>${db.seeds[j]}`}</button>`).join('');
+    const m=$('fruitMetric').value,data=Object.entries(db.fruit).map(([id,v])=>[id,v[m]]);
+    const x=data.flatMap(([,s])=>s.each);
+    const pad=(Math.max(...x)-Math.min(...x))*.075||.01;
+    const lo=Math.min(...x)-pad,hi=Math.max(...x)+pad;
+    const pos=a=>(100*(a-lo)/(hi-lo)).toFixed(3)+'%';
+    const bc=db.fruit.bc[m].mean;
+    $('points').innerHTML=`<div class="scatter axis"><b>训练条件</b><div><span>${lo.toFixed(3)}</span><span>${hi.toFixed(3)}</span></div><b>${highlight===-1?'均值':'种子 '+db.seeds[highlight]}</b></div>`+data.map(([id,s])=>`<div class="scatter">
+      <span title="${id}">${methods[id]}</span><div class="track" style="--bc:${pos(bc)}">${s.each.map((a,j)=>`<i class="dot" style="background:${colors[j]};left:${pos(a)};top:${20+j*15}%;opacity:${highlight===-1||j===highlight?1:.15}" title="种子 ${db.seeds[j]} · ${a.toFixed(6)}"></i>`).join('')}</div>
+      <strong>${(highlight===-1?s.mean:s.each[highlight]).toFixed(5)}</strong></div>`).join('');
+    $('pointNote').textContent='BC 五种子均值 '+bc.toFixed(5)+'。'+(m==='macro'?'每集等权会改变长轨迹的影响。':m.startsWith('wrong')?'换错一项后仍然和原示范动作比较。':'选中单个种子后右侧显示该次结果，纵线保持不动。');
+  }
+  $('seeds').onclick=ev=>{let b=ev.target.closest('button');if(b){highlight=+b.dataset.j;draw()}};
+  $('fruitMetric').onchange=draw;draw();
+  function forecast(){
+    const a=db.forecast.jepa_ac.means,b=db.forecast.jepa_ac_res.means,c=$('camera').value;
+    const list=[['复制当前',a.copy[c]],['直接预测 · 专家',a.expert[c]],['直接预测 · 策略',a.policy[c]],['变化量 · 专家',b.expert[c]],['变化量 · 策略',b.policy[c]],['变化量 · 跨集动作',b.other_episode[c]]];
+    const hi=Math.max(...list.map(r=>r[1]))*1.03;
+    $('forecast').innerHTML=list.map(([label,v],i)=>`<div class="scatter"><span>${label}</span><div class="meter"><i style="width:${100*v/hi}%;background:var(--${i===0?'orange':'teal'})"></i></div><strong>${v.toFixed(5)}</strong></div>`).join('');
+  }
+  $('camera').onchange=forecast;forecast();
+  if(db.frozen){
+    $('liberoJepa').innerHTML=`<section class="panel"><h3>换成 LIBERO，直接测任务完成</h3><p>同一冻结主干，另训练 3 个种子，每种子 200 局。横轴从 0 到 100%。</p>
+    ${Object.entries(db.frozen).map(([k,v])=>`<div class="scatter"><span>${methods[k]}</span><div class="meter"><i style="width:${v.rate*100}%"></i></div><strong>${pct(v.rate,1,2)}</strong></div>`).join('')}
+    <p>不同本体、不同数据，不能和水果误差直接比较。分种子与配对区间见 ${chapter('13')}。</p></section>`;
+  }
+}
+function industry(){
+  const inputs=fields=>fields.map(([name,id,x,max=1e12])=>`<label>${name}<input type="number" id="${id}" min="0" max="${max}" value="${x}" step="any" required></label>`).join('');
+  const roi=[['年处理件数','qty',100000],['改造前通过率 %','before',96,100],['改造后通过率 %','after',97,100],['每次返工成本 ¥','cost',18],['一次性投入 ¥','capex',36000],['新增年运维 ¥','op',9000]];
+  const test=[['日检件数','count',10000],['真实缺陷率 %','prior',.2,100],['缺陷召回率 %','recall',95,100],['良品误报率 %','fpr',1,100]];
+  $('main').innerHTML=header('实验 05　/　工业应用','一条产线值得改造吗？','所有初值都是教学假设。试着把通过率从 97% 降到 96.5%，再把良品误报率从 1% 降到 0.1%。')+
+   `<form id="calc"><section class="panel"><h3>局部技能 · 节省返工</h3><div class="inputs">${inputs(roi)}</div>
+    <div class="note compact" id="return" aria-live="polite"></div>
+    <p class="small">年净节省 = 年件数 × 通过率差 × 返工成本 − 年运维。简单回收期 = 投入 ÷ 年净节省。尚未计入停线、资本成本、折旧、瓶颈、损耗和安全改造。</p></section>
+    <section class="panel"><h3>自动复核 · 缺陷稀少时的误报</h3><div class="inputs">${inputs(test)}</div>
+    <div class="note compact" id="screen" aria-live="polite"></div>
+    <p class="small">按预期件数计算，小数只表示长期平均。召回率以缺陷件为分母，误报率以良品为分母。固定阈值下的查准率需要知道两者和现场缺陷率，单看 AUROC 不够。</p></section>
+    <div class="row"><button type="reset">恢复初值</button>${chapter('12','核对工业实例与验收指标')}　${chapter('07','设计验证试验')}</div></form>`;
+  const field=rows=>rows.map(r=>+$(r[1]).value);
+  function update(){
+    let [q,a,b,c,i,m]=field(roi),save=q*(b-a)/100*c-m;
+    if(!valid(roi.map(r=>r[1])))$('return').textContent='请检查范围，百分数应介于 0 与 100 之间。';
+    else $('return').innerHTML=`<div class="line"><strong>年净节省 ¥${fmt(save,2)}</strong><b>${save>0?'简单回收期约 '+fmt(i/save,2)+' 年':'无法靠返工节省回本'}</b></div>
+    <p>每年减少返工 ${fmt(q*(b-a)/100,2)} 件。${q*c>0?'仅抵消每年新增运维就需要提升 '+fmt(m/(q*c)*100,3)+' 个百分点。':'请检查年产量和返工成本是否有意义。'}</p>`;
+    let [n,p,r,f]=field(test),d=n*p/100,h=d*r/100,z=(n-d)*f/100;
+    if(!valid(test.map(r=>r[1])))$('screen').textContent='请检查范围，百分数应介于 0 与 100 之间。';
+    else $('screen').innerHTML=`<div class="line"><strong>预计拦下 ${fmt(h+z,2)} 件 / 日</strong><b>查准率 ${h+z?pct(h,h+z):'无拦截，未定义'}</b></div>
+      <p>其中真缺陷 ${fmt(h,2)} 件，误拦良品 ${fmt(z,2)} 件。还会漏检约 ${fmt(d-h,2)} 件缺陷品。</p>`;
+  }
+  $('calc').onsubmit=ev=>ev.preventDefault();$('calc').oninput=update;$('calc').onreset=()=>setTimeout(update,0);update();
+}
+
+function papers(){
+  const values=(key,title,desc=false)=>{
+    let list=[...new Set(db.papers.map(r=>key==='year'?r.published.slice(0,4):r[key]))];
+    if(desc)list.sort().reverse();
+    return [['',title],...list.map(k=>[k,k])];
+  };
+  $('main').innerHTML=header('资料库　/　检索至 2026.12.24','带着问题读论文','从主文四页出发，向前找基础方法，向后看小模型、预测学习和工厂试验。年份按首次公开，网页链接需联网。')+
+    `<div class="row exports">${chapter('06','第一次只读十二篇')}
+     <a href="references/microvla.bib" download>BibTeX ↓</a>
+     <a href="references/microvla.ris" download>RIS ↓</a>
+     <a href="references/reading.csv" download>CSV ↓</a></div>
+     <div class="row toolbar lookup"><label>检索<input type="search" id="search" placeholder="标题、作者、问题、编号"></label>
+     ${controls('主题','topic',values('topic','所有主题'))}
+     ${controls('层次','level',values('level','所有层次'))}
+     ${controls('年份','year',values('year','所有年份',true))}</div>
+     <div class="line small"><span id="counter" role="status"></span><button id="clear">清空筛选</button></div>
+     <div id="entries"></div>`;
+  function update(){
+    let q=$('search').value.trim().toLowerCase().split(/\s+/),t=$('topic').value,v=$('level').value,y=$('year').value;
+    let rows=db.papers.filter(r=>(!t||r.topic===t)&&(!v||r.level===v)&&(!y||r.published.startsWith(y))&&q.every(w=>[r.short,r.title,r.topic,r.guide,r.version,r.id,r.authors.join(' '),r.citation_id].join(' ').toLowerCase().includes(w)));
+    $('counter').textContent=`${rows.length} / ${db.papers.length} 项`;
+    $('entries').innerHTML=rows.map(r=>`<section class="entry">
+      <div class="line small"><span>${e(r.topic)}　·　${e(r.level)}　·　${e(r.published)}</span><span>${e(r.version)}</span></div>
+      <h3><a href="${e(r.url)}" target="_blank" rel="noopener noreferrer">${e(r.short)} ↗</a>${r.id==='MicroVLA'?'　<a class="small" href="https://openreview.net/forum?id=hpx4c5nDsy">论文条目 ↗</a>':''}</h3>
+      <div lang="en">${e(r.title)}</div>
+      <div class="small">${e(r.authors.slice(0,4).join(', '))}${r.authors.length>4?' 等':''}</div><p>${e(r.guide)}</p>
+    </section>`).join('')||'<p>没有匹配结果，请减少关键词或清空筛选。</p>';
+  }
+  const ids=['search','topic','level','year'];ids.forEach(id=>$(id).oninput=update);
+  $('clear').onclick=()=>{ids.forEach(k=>$(k).value='');update()};update();
+}
+function branches(){
+  const {info,cases,costs}=db.branches;
+  const methodsB={jepa_ac_res:'动作条件 · 预测变化量',jepa_ac:'动作条件 · 预测未来',jepa_res:'不看动作 · 预测变化量',jepa:'不看动作 · 预测未来',xyz_mean:'线性 · XYZ 均值',mean:'线性 · 七维均值',sequence:'线性 · 八步展开',copy:'复制当前'};
+  const outcomes=['原动作','XY +90°','XY −90°','平移归零'];
+  const views=['双摄平均','只计外部','只计腕部'];
+  const images=(which,label)=>`<figure class="branchView"><figcaption>${label}</figcaption><img id="${which}" alt="${label}中的外部和腕部原图" width="512" height="256"></figure>`;
+  $('main').innerHTML=header('模拟干预　/　JEPA','同一幅图，四种未来','先看 t = 16 的双摄画面。我们在相同起点实际运行了四种动作，每种 8 步。给预测器看起点和动作，能找出哪种动作导致了指定的结局吗？')+
+   `<div class="row toolbar">
+    ${controls('已对齐的起点','caseId',cases.map((v,i)=>[i,(i+1)+' · '+v.key]),0)}
+    ${controls('训练目标','methodB',Object.entries(methodsB),'jepa_ac_res')}
+    ${controls('训练种子','seedB',info.seeds.map((v,i)=>[i,v]),0)}</div>
+    <div class="line"><strong id="branchPrompt"></strong><a id="rawB">本例动作与代价 ↗</a></div>
+    <div class="twocol">${images('startB','同一起点　·　t = 16')}${images('endB','选定结局　·　t = 24')}</div>
+    <p class="small">每对画面左边为桌面，右边为腕部。图像全部来自仿真。模型只预测特征向量。结局图只用于打分。</p>
+    <div class="row toolbar">
+    ${controls('要识别的结局','goalB',outcomes.map((v,i)=>[i,v]),0)}
+    ${controls('比较哪些特征','viewB',views.map((v,i)=>[i,v]),0)}
+    <button id="errorB">找一次误判</button><button id="nextB">下一个起点 →</button></div>
+    <div id="matchB" aria-live="polite"></div>
+    <div class="line"><h3>每列各选一次最小距离</h3><span class="small">行 = 动作预测　·　列 = 实际结局</span></div>
+    <div id="tableB" class="table-scroll"></div>
+    <p class="small">分数是标准化视觉特征的平均绝对差。✓ 标出该列的最低值，底色标出当前列。计算用未显示的完整精度。相差不超过 0.0000001 算并列，并列者均分 1 分。正确行位于对角线。</p>
+    <details><summary>查看这 8 步实际送出的平移分量</summary><div class="table-scroll" id="cmdB"></div>
+    <p class="small">保留旋转和夹爪输入。平移归零分支的 Z 也为零。这里是归一化指令，不能把它们当成米。</p></details>
+    <div class="line"><h2>所有有效起点的识别得分</h2>${chapter('14','读实验方法')}</div>
+    <div class="table-scroll" id="allB"></div>
+    <p>从 ${info.cases} 组中排除 ${info.excluded} 组起点不完全相同的记录，留下 ${info.included} 组、${info.comparable_targets} 个目标。每个网络用同一组任务训练 3 次。神经网络报告三次均值，线性层直接拟合一次，复制当前无需训练。</p>
+    <aside class="note"><strong>认出动作 ≠ 把任务做好</strong><p>给定真实终点照片和候选动作能减小问题难度。即便模型只关注机器人手臂，也可能得到高分。成功拿到指定物体、放对位置还要看闭环测试。</p><a href="#jepa">回到 JEPA 对照 ↗</a>　<a href="examples/analysis/branches.csv">逐个结局的距离 ↗</a></aside>`;
+  const cost=(id)=>{
+    const a=costs[$('methodB').value];
+    const b=a[a.length===1?0:+$('seedB').value][id][+$('viewB').value];
+    return b.length===1?Array(4).fill(b[0]):b;
+  };
+  function winners(matrix,j){
+    const col=matrix.map(row=>row[j]);
+    const min=Math.min(...col);
+    return col.flatMap((x,i)=>x-min<=1.e-7?[i]:[]);
+  }
+  function refresh(){
+    const i=+$('caseId').value,entry=cases[i],goal=+$('goalB').value,m=$('methodB').value;
+    const root='docs/assets/branches/'+entry.key+'_';
+    $('startB').src=root+'0.png';
+    $('endB').src=root+(goal+1)+'.png';
+    $('branchPrompt').textContent=entry.text;
+    $('rawB').href='examples/branches/'+entry.key+'.json';
+    $('seedB').disabled=costs[m].length===1;
+    const mat=cost(i),best=outcomes.map((_,j)=>winners(mat,j)),win=best[goal];
+    const credit=win.includes(goal)?1/win.length:0;
+    const meaning=win.length>1?'并列 · '+win.length+' 个候选':(credit?'判对':'判错')+' · '+outcomes[win[0]];
+    const alert=credit===1?'':' warn';
+    $('matchB').innerHTML=`<p><span class="tag${alert}">${meaning}</span>　指定结局为 <strong>${outcomes[goal]}</strong>，本列得 ${+credit.toFixed(3)} 分。${win.length===4?'模型没有使用候选动作，因此四次预测完全一样。':''}</p>`;
+    $('tableB').innerHTML=`<table class="branchTable"><thead><tr><th>预测 ↓</th>${outcomes.map((v,j)=>`<th class="${j===goal?'currentB':''}">${v}</th>`).join('')}</tr></thead>
+    <tbody>${mat.map((row,k)=>`<tr><th scope="row">${outcomes[k]}</th>${row.map((x,j)=>`<td class="${j===goal?'currentB':''} ${k===j?'trueB':''}">${best[j].includes(k)?'✓ ':''}${x.toFixed(5)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+    $('cmdB').innerHTML=`<table><thead><tr><th>步</th>${outcomes.map(v=>`<th>${v} · XYZ</th>`).join('')}</tr></thead><tbody>${entry.translations[0].map((_,t)=>`<tr><th>${t+16}</th>${entry.translations.map(arm=>`<td>${arm[t].map(v=>signed(v,3)).join('　')}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+    $('errorB').disabled=['copy','jepa_res','jepa'].includes(m);
+    $('allB').innerHTML=`<table><thead><tr><th>方法</th>${views.map(v=>`<th>${v}</th>`).join('')}<th>双摄正确配对 L1 ↓</th></tr></thead>
+    <tbody>${Object.entries(methodsB).map(([key,title])=>`<tr><td>${m===key?'▸ ':''}${title}</td>${info.views.map(v=>`<td>${pct(info.groups[key][v].credit.mean,1,2)}</td>`).join('')}<td>${info.groups[key].both.correct.mean.toFixed(5)}</td></tr>`).join('')}</tbody></table>`;
+  }
+  for(const id of ['caseId','methodB','seedB','goalB','viewB'])$(id).onchange=refresh;
+  $('nextB').onclick=()=>{$('caseId').value=(+$('caseId').value+1)%cases.length;refresh()};
+  $('errorB').onclick=()=>{
+    for(let n=1;n<=4*cases.length;n++){
+      let pos=(+$('caseId').value*4+ +$('goalB').value+n)%(4*cases.length);
+      let i=Math.floor(pos/4),goal=pos%4;
+      if(!winners(cost(i),goal).includes(goal)){
+        $('caseId').value=i;$('goalB').value=goal;refresh();return;
+      }
+    }
+  };
+  refresh();
+}
+
+function contact(){
+  const {info,clips}=db.contact;
+  const modeNames={teacher:'真值坐标教师',student:'学生 · 固定相机',shift:'相机右移 15 mm',registered:'移位后校正',yaw:'方块旋转 20°',open:'夹爪保持张开'};
+  const clipNames={red:'选红色 · 原位',blue:'选蓝色 · 原位',shift:'选红色 · 移位',registered:'选红色 · 校正后',open:'选红色 · 不闭合'};
+  const phase={approach:'移到上方',descend:'下降',grasp:'闭合',lift:'抬起',transport:'搬运',lower:'放下',release:'松开',withdraw:'撤离'};
+  const names=Object.keys(clips);
+  $('main').innerHTML=header('SO‑101　/　接触实验','相机挪了 15 毫米，会发生什么？','看同一个场景，换指令或移动相机。学生只看一次顶视图，预测三个关节姿态。录像取自侧方，供你观察物体有没有跟着手指走。')+
+  `<div class="row toolbar">${controls('对照录像','pickClip',names.map(k=>[k,clipNames[k]||k]),'red')}<span class="tag" id="pickResult"></span></div>
+   <div class="twocol pickGrid">
+   <div><video id="pickMovie" controls playsinline muted preload="auto" aria-label="SO‑101 模拟抓放录像"></video>
+   <div class="line" id="pickStatus"></div>
+   <label for="pickFrame" class="sr">逐帧查看 SO‑101 运动</label>
+   <input type="range" id="pickFrame" min="0" max="229" value="0">
+   <div class="row play"><button id="pickBack">前一帧</button><button id="pickNext">后一帧</button><button id="pickLift">到抬起</button><button id="pickEnd">看结局</button></div>
+   <p class="small">25 帧 / 秒。高度按方块中心相对初始静止位置的变化计算。仿真物块自由移动，接近和开合时序固定。</p></div>
+   <section class="panel"><div class="overline">学生看到的输入</div>
+   <div class="row pickObs"><img id="pickRGB" width="160" height="160" alt="策略看到的初始顶视图"><strong id="pickText"></strong></div>
+   <div id="pickFeedback" aria-live="polite"></div></section></div>
+   <div class="line"><h2>改变一个条件，做 100 次</h2>${chapter('15','看关键姿态训练')}</div>
+   <p>50 个独立摆放，每个分别指定红、蓝。每一列都要求前面的环节已经完成。最后一列要求同一场景的两条指令都通过。</p>
+   <div class="table-scroll"><table id="pickTable"><thead><tr><th>条件</th><th>双侧接触</th><th>上升 40 mm</th><th>搬运</th><th>放稳</th><th>未扰动并成功</th><th>两色 / 50</th></tr></thead>
+   <tbody>${Object.entries(info.groups).map(([key,r])=>`<tr><td>${modeNames[key]}</td>${['grasp','lift','transport','place','success','paired_success'].map(v=>`<td>${r[v]}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+   <aside class="note"><strong>开环、固定工位、两条指令</strong><p>相机位置已知时，按物体顶面的投影把图移回约 6 个像素。实际相机还会出现姿态、光照和遮挡变化。这组结果属于 5,035 参数的仿真教学策略，不能移用到真机或 MicroVLA。</p>${chapter('08','低成本硬件')}　<a href="examples/contact/trials.json">查看分段记录 ↗</a></aside>`;
+  const video=$('pickMovie'),bar=$('pickFrame');
+  let clip;
+  function display(n){
+    if(!video.isConnected)return;
+    const t=Math.max(0,Math.min(clip.frames-1,n));
+    bar.value=t;
+    const h=clip.z_mm[t]-clip.z_mm[0],s=clip.stages_by_frame[t];
+    $('pickStatus').innerHTML=`<b>${phase[s]} · ${((t+1)/25).toFixed(2)} s</b><span>抬高 ${signed(h,1)} mm</span><span>钳口 ${clip.jaw[t].toFixed(3)} rad</span>`;
+  }
+  function seek(n){
+    video.pause();display(n);
+    if(video.readyState>=1)video.currentTime=(+bar.value+.1)/25;
+  }
+  function refresh(){
+    const key=$('pickClip').value;
+    clip=clips[key];
+    video.pause();
+    video.src='examples/contact/'+clip.file;
+    $('pickRGB').src='examples/contact/'+clip.mode+'-frame.png';
+    $('pickText').textContent=clip.text;
+    $('pickResult').className='tag'+(clip.success?'':' warn');
+    $('pickResult').textContent=clip.success?'完成放置':'未完成';
+    const msg={student:'固定机位，同样的画面能执行两条指令。',shift:'工位没有动。目标在图中向左偏移，策略按旧标定去抓。',registered:'已知相机平移，先在图中向右平移约 6 个像素再推理。',open:'轨迹仍在执行，钳口保持张开。'}[clip.mode];
+    $('pickFeedback').innerHTML=`<p>${msg||''}</p>
+      <p>闭合时${clip.grasp?'两侧都接触':'没有形成双侧接触'}，抬起段末方块上升 <strong>${clip.stages.lift.rise_mm.toFixed(1)} mm</strong>。撤离后到目标中心的水平距离为 <strong>${clip.release_error_mm.toFixed(1)} mm</strong>。</p>
+      <a href="examples/contact/${clip.file}">原录像 ↗</a>　<a href="examples/contact/${key}.npz">逐帧关节与物体记录 ↗</a>`;
+    display(0);
+  }
+  video.ontimeupdate=()=>display(Math.floor(video.currentTime*25+1.e-6));
+  video.onloadedmetadata=()=>{if(video.isConnected&&+bar.value)seek(+bar.value)};
+  let request=0;
+  function tick(){
+    display(Math.floor(video.currentTime*25+1.e-6));
+    if(!video.paused&&video.isConnected)request=requestAnimationFrame(tick);
+  }
+  video.onplay=()=>{cancelAnimationFrame(request);tick()};
+  video.onpause=()=>cancelAnimationFrame(request);
+  $('pickClip').onchange=refresh;
+  bar.oninput=()=>seek(+bar.value);
+  $('pickBack').onclick=()=>seek(+bar.value-1);
+  $('pickNext').onclick=()=>seek(+bar.value+1);
+  $('pickLift').onclick=()=>seek(clip.stages_by_frame.lastIndexOf('lift'));
+  $('pickEnd').onclick=()=>seek(clip.frames-1);
+  refresh();
+}
+
+function route(){
+  let id=location.hash.slice(1)||'home';
+  const screens={home,replay,results,train,jepa,industry,papers,...(db.branches?{branches}:{}),...(db.contact?{contact}:{}),...(db.roles?{roles}:{}),...(db.attention?{attention}:{})};
+  let lessonId=id.startsWith('read-')?id.slice(5):'';
+  if(!pages.includes(lessonId)&&!Object.hasOwn(screens,id)){id='home';lessonId=''}
+  current=id;
+  toggleMenu(false);menu();
+  document.querySelectorAll('#main video').forEach(v=>v.pause());
+  if(lessonId)lesson(lessonId);else screens[id]();
+  document.title=(lessonId?db.docs[lessonId].title:interact.find(r=>r[0]===id)[1])+' · MicroVLA 实验课';
+  $('main').focus({preventScroll:true});window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);route();
+
+function roles(){
+  const {main,extra,physics}=db.roles;
+  const sets=[['recombined','没见过的组合'],['familiar','原有组合'],['new_words','新措辞'],['extra','压力测试']];
+  const configs=[['mean','词均值 + MLP'],['single','GRU · 单语序'],['both','GRU · 两种语序'],['first','首个颜色'],['red','总选红块'],['oracle','给出正确标签']];
+  const label=['红块','蓝块'],files=['red','blue'];
+  $('main').innerHTML=header('指令实验　/　受控词序','同样的词，拿哪一块？','固定桌面、抓取网络和动作模板。只调换 red 和 blue，要求两句话都做对。再让“留下”这个子句排到前面，看看模型能不能跟着变。')+
+  `<section class="panel">
+    <div class="row toolbar">
+    ${controls('语言分支','readoutR',configs,'mean')}
+    ${controls('训练种子','seedR',[7,19,53].map(x=>[x,x]),7)}
+    ${controls('语料','setR',sets,'recombined')}
+    ${controls('模板','templateR',[[0,'第 1 组']],0)}
+    </div>
+    <div class="line">
+    <div class="row" id="orderR"><button value="0" aria-pressed="true">搬动在前</button><button value="1" aria-pressed="false">保留在前</button></div>
+    <label for="sceneR">摆放 <span id="numR"></span> <input id="sceneR" type="range" min="0" max="63" value="0"></label>
+    </div>
+    <div id="outputR" class="roleViews" aria-live="polite"></div>
+    <div class="note compact" id="explainR"></div>
+    <details><summary>展开看两句话的 POTION 词元编号</summary><div id="idsR"></div></details>
+  </section>
+  <div class="line"><h2>固定这组语料，换一个语言头</h2>${chapter('17','方法和反例')}</div>
+  <p id="denomR"></p><div id="summaryR" class="table-scroll"></div>
+  <aside class="note"><strong>相同的轨迹只算一次</strong><p>64 个摆放，各有两条真实模拟的运动。每条都按两个目标分别重跑、评分。语言头只在这两条轨迹中做选择。多换几句英语并没有增加物理样本。这个任务总要求移动一块，模型还没有学会在含糊指令下拒绝。</p>
+  <a href="examples/roles/study.json">语言结果 ↗</a>　<a href="examples/roles/physics.json">接触记录 ↗</a>　<a href="#contact">看完整抓放 ↗</a></aside>`;
+  let order=0;
+  const selectedId=key=>({mean:9,single:6,both:12,first:0,red:1,oracle:2})[key]+(['mean','single','both'].includes(key)?[7,19,53].indexOf(+$('seedR').value):0);
+  const ink=s=>e(s).replace(/\b(red|blue)\b/g,'<b class="word-$1">$1</b>');
+  function update(){
+    const group=$('setR').value, hard=group==='extra', idx=+$('templateR').value;
+    const scene=+$('sceneR').value;
+    const data=hard?extra:main;
+    const pool=data.phrases.filter(r=>r.group===group&&(!hard?r.order===order:true));
+    const pair=pool.slice(2*idx,2*idx+2);
+    const who=$('readoutR').value,model=data.models[selectedId(who)];
+    const photo=(f,alt)=>`<img width="160" height="160" src="docs/assets/roles/${String(scene).padStart(2,'0')}_${f}.png" alt="${alt}">`;
+    $('numR').textContent=(scene+1)+' / 64';
+    $('seedR').disabled=model.condition==='rule';
+    $('orderR').hidden=hard;
+    $('orderR').querySelectorAll('button').forEach(btn=>{btn.disabled=hard;btn.setAttribute('aria-pressed',+btn.value===order)});
+    const outcome=pair.map(r=>model.selected[r.id]);
+    let passed=0;
+    $('outputR').innerHTML=`<div><h3>开始 · 同一视角</h3>${photo('start','模拟器俯拍的两块积木和目标点')}<p class="small">深色圆点是目标。另一块需保持原位。</p></div>`+pair.map((r,i)=>{
+      const a=outcome[i],ok=hard?a===r.label:physics[scene][a][r.label];
+      passed+=Number(ok);
+      return `<div><h3>指令 ${i+1} · 要${label[r.label]}</h3>${photo(files[a],label[a]+'执行后的画面')}<p class="sentenceR" lang="en">${ink(r.text)}</p>
+      <span class="tag ${ok?'':'warn'}">选${label[a]} · ${ok?'正确':'错误'}</span></div>`
+    }).join('');
+    const hint=hard?'这一组在常规模板测试后补写，只给语言选择计分。所示结局复用已有轨迹。':who==='mean'?'词元编号的集合相同，先按编号排序再做均值，向量相同。换语言分支试试。':who==='single'||who==='first'?'两个颜色都出现在句子里。试着把保留条件放在前面，检查它是否只取第一个颜色。':who==='both'?'这个模型看过两种语序。切到压力测试第 2 组，观察否定词能不能改变它的选择。':'观察每条指令的目标与结果能否对上。';
+    $('explainR').innerHTML=`<strong id="countR">这两句做对了 ${passed} / 2</strong>　${hint}`;
+    $('idsR').innerHTML=pair.map((r,i)=>`<p>第 ${i+1} 句　<code>${r.ids.join(' ')}</code></p>`).join('')+`<p>按编号排序后完全相同。编号表示分词项，并非重要程度。实际按原顺序做浮点均值的最大坐标差约 ${(hard?extra.poolmax:main.raw_max).toExponential(2)}。</p>`;
+    $('denomR').textContent=hard?'压力测试共 8 对命令。每句话只考查一次颜色选择。':'下表覆盖本组两种语序和全部 64 个摆放。第 1 列只看文字分类，后面两列按同一桌面两句或四句全部完成来计数。';
+    $('summaryR').innerHTML=`<table><thead><tr><th>语言分支</th><th>选色</th><th>成对成功</th>${hard?'':'<th>四句全对</th>'}</tr></thead><tbody>`+configs.map(([k,name])=>{
+       const id=selectedId(k),r=hard?extra.models[id]:main.scores.find(z=>z.model_id===id&&z.group===group&&z.order===-1);
+       return `<tr class="${k===who?'activeR':''}"><td>${name}</td><td>${r.correct} / ${hard?16:r.commands}</td><td>${hard?r.paired:r.both_ok} / ${hard?8:r.pairs}</td>${hard?'':`<td>${r.four_ok} / ${r.fours}</td>`}</tr>`;
+    }).join('')+'</tbody></table>';
+  }
+  function changeSet(){
+    const g=$('setR').value,n=g==='familiar'?12:g==='extra'?8:4;
+    $('templateR').innerHTML=options(Array.from({length:n},(_,j)=>[j,'第 '+(j+1)+' 组']),0);
+    order=0;update();
+  }
+  $('setR').onchange=changeSet;
+  $('orderR').onclick=ev=>{if(ev.target.closest('button')){order=+ev.target.closest('button').value;update()}};
+  for(const k of ['templateR','seedR','readoutR'])$(k).onchange=update;
+  $('sceneR').oninput=update;changeSet();
+}
+
+function attention(){
+  const {items,report,step}=db.attention;
+  const names=items.map((s,i)=>[i,i<40?tags[Math.floor(i/10)].split(' · ')[0]+' '+(1+i%10):'黑碗 t = '+s.at]);
+  const directions=['平移 X','平移 Y','平移 Z','旋转 X','旋转 Y','旋转 Z','夹爪'];
+  const cams=['桌面','腕部'];
+  const figures=['权重','动作变化'];
+  const picks=[['all','8 个查询取平均'],...Array.from({length:8},(_,j)=>[j,'查询 '+(j+1)])];
+  const chart=(type,cam)=>`<figure><figcaption>${cams[cam]} · ${figures[type]}</figcaption>
+     <canvas class="patchPlot" id="plot${type}${cam}" tabindex="0" width="448" height="448"
+     aria-label="${cams[cam]}相机，${figures[type]}，可用方向键换图块"></canvas></figure>`;
+  $('main').innerHTML=header('网络内部　/　图 2','哪里会改变动作？','同一对输入，用两个问题看。模型把注意力分给了哪些图块？如果只改变一个图块，16 步动作会变多少？选中图中任意一格，两张图会同步定位。')+
+   `<div class="row toolbar">
+    ${controls('实测输入','frameA',names,42)}
+    ${controls('读取位置','layerA',[[0,'首次池化'],[1,'最后交叉注意力']],0)}
+    ${controls('查询','queryA',picks,'all')}
+    ${controls('输出对照','maskA',[[0,'遮住输入像素'],[1,'清零编码后向量']],0)}
+    </div>
+    <div class="line"><strong id="instructionA" lang="en"></strong><a id="sourceA">图块数据节选 ↗</a></div>
+    <section class="panel inspectA">
+      <div class="fourViews">${chart(0,0)}${chart(1,0)}${chart(0,1)}${chart(1,1)}</div>
+      <div class="line"><div class="row">
+       <button id="peakA">找最大权重</button><button id="moveA">找最大动作变化</button>
+       </div><label for="opacityA">叠加浓度<input type="range" min="0" max="100" value="86" id="opacityA"></label>
+      </div><p class="small">越亮数值越大。权重用青绿，动作变化用橙色。每种颜色在两路相机共 392 格内按最大值缩放，开平方增强较暗部分。滑到最左可查看原始模型输入。</p>
+      <div class="note compact" id="numbersA" aria-live="polite"></div>
+      <div class="line"><span id="classA"></span><a href="#read-18">算一次注意力 ↗</a></div>
+      <details><summary>看这一对画面上全部查询最偏好的区域</summary><div id="allA" class="table-scroll"></div></details>
+    </section>
+    <div class="line"><h2>从一个画面到 40 个任务</h2>${chapter('18','看实验设计')}</div>
+    <div class="twocol" id="aggregateA"></div>
+    <p id="summaryA"></p>
+    <aside class="note"><strong>注意力还不是动作解释</strong><p>模型输出经过两轮细化和五个残差块。单个权重只描述其中一次读入。图块变灰是人为异常输入，也不代表真实物体消失。这些记录只用于比较网络输出，未把受扰动作送给仿真器。</p>
+    <p>使用本机第 ${fmt(step)} 步 8 查询模型。前 40 项是每任务一个录像起点。最后 5 项对应黑碗演示的重规划时刻，单独展示。画面记录与本页打分模型来源不同。</p>
+    <a href="examples/attention/scores.csv">每帧排名数据 ↗</a>　<a href="#replay">对照黑碗动作回放 ↗</a></aside>`;
+  let data,weight,delta,selected=0,inputs=[],serial=0,lists;
+  const percent=x=>pct(x,1,3);
+  function top(arr,n=1){
+    return arr.map((v,i)=>[i,v]).sort((a,b)=>b[1]-a[1]).slice(0,n).map(p=>p[0]);
+  }
+  function point(j){
+    return cams[Math.floor(j/196)]+' 第 '+(1+Math.floor((j%196)/14))+' 行 '+(1+j%14)+' 列';
+  }
+  function pixels(a){
+    return [...a.slice(1,197),...a.slice(198)];
+  }
+  function draw(){
+    if(!data||!weight||inputs.length!==2)return;
+    const overlay=+$('opacityA').value/100;
+    [weight,delta].forEach((a,i)=>{
+      const max=Math.max(...a)||1;
+      for(const j of [0,1]){
+        const t=$('plot'+i+j),c=t.getContext('2d');
+        c.drawImage(inputs[j],0,0,448,448);
+        for(let k=0;k<196;k++){
+          const x=k%14*32,y=Math.floor(k/14)*32;
+          const value=Math.sqrt(a[j*196+k]/max);
+          c.fillStyle=`rgba(8,22,27,${overlay*.48})`;c.fillRect(x,y,32,32);
+          c.fillStyle=i?`rgba(255,153,48,${value*overlay})`:`rgba(22,249,195,${value*overlay})`;
+          c.fillRect(x,y,32,32);
+          c.strokeStyle=`rgba(255,255,255,${overlay*.13})`;c.lineWidth=1;c.strokeRect(x+.5,y+.5,31,31);
+        }
+        if(Math.floor(selected/196)===j){
+          const x=selected%14*32,y=Math.floor(selected%196/14)*32;
+          c.strokeStyle='#102825';c.lineWidth=6;c.strokeRect(x+3,y+3,26,26);
+          c.strokeStyle='white';c.lineWidth=3;c.strokeRect(x+3,y+3,26,26);
+        }
+      }
+    });
+    const m=+$('maskA').value,coord=data.axis[m][selected];
+    const x=data.base[coord],y=data.intervened[m][selected];
+    const rank=a=>1+a.filter(t=>t>a[selected]).length;
+    $('numbersA').innerHTML=`<strong>${point(selected)}</strong>　权重 ${percent(weight[selected])}，排第 ${rank(weight)}。遮挡效应 ${delta[selected].toFixed(5)}，排第 ${rank(delta)}。<br>
+       变化最大的是第 ${Math.floor(coord/7)+1} 步的${directions[coord%7]}，标准化值 ${x.toFixed(4)} → ${y.toFixed(4)}。反标准化后有 ${data.flips[m][selected]} / 16 个夹爪决策变号。`;
+  }
+  function recompute(){
+    const l=+$('layerA').value,m=+$('maskA').value,q=$('queryA').value;
+    lists=data.attention[l];
+    const a=q==='all'?lists[0].map((_,j)=>lists.reduce((s,v)=>s+v[j],0)/8):lists[+q];
+    weight=pixels(a);
+    delta=data.delta[m];
+    const left=top(weight,10),right=top(delta,10),match=left.filter(k=>right.includes(k)).length;
+    const leftMass=a.slice(0,197).reduce((u,v)=>u+v,0);
+    $('classA').textContent=`含 CLS，桌面 ${pct(leftMass,1)}，腕部 ${pct(1-leftMass,1)}。两个 CLS 合计 ${pct(a[0]+a[197],1)}。两种前十名单有 ${match} 个图块相同。`;
+    $('allA').innerHTML=`<table><thead><tr><th>查询</th><th>最大图块权重</th><th>所在位置</th><th>该处动作变化</th></tr></thead><tbody>${lists.map((r,j)=>{
+      const v=pixels(r),k=top(v)[0];return `<tr><td>${j+1}</td><td>${percent(v[k])}</td><td>${point(k)}</td><td>${delta[k].toFixed(5)}</td></tr>`
+    }).join('')}</tbody></table>`;
+    const summary=report[l?'last':'pool'][m?'token':'pixels'];
+    $('aggregateA').innerHTML=`<div class="panel"><h3>平均秩相关</h3><span class="scoreA">${signed(summary.both.spearman.mean,3)}</span><p>桌面 ${signed(summary.scene.spearman.mean,3)}　腕部 ${signed(summary.wrist.spearman.mean,3)}</p></div>
+       <div class="panel"><h3>前十图块的平均交集</h3><span class="scoreA">${summary.both.shared_top10.mean.toFixed(2)} / 10</span><p>两台相机合并排序，排除 CLS</p></div>`;
+    $('summaryA').textContent=`本段固定对 8 个查询取平均，再逐帧比较 392 个位置。当前选择${l?'最后交叉注意力':'首次池化'}，${m?'编码后向量清零':'输入像素替换为训练预处理均值'}。若两个排序完全相同，秩相关为 1。`;
+    draw();
+  }
+  function observe(){
+    const version=++serial;
+    inputs=[];
+    data=items[+$('frameA').value];
+    $('instructionA').textContent=data.text;
+    $('sourceA').href='examples/attention/'+data.name+'.json';
+    recompute();selected=top(weight)[0];
+    const raw=[0,1].map(i=>{
+      const img=new Image();
+      img.src='docs/assets/attention/'+data.name+'_'+i+'.png';return img;
+    });
+    Promise.all(raw.map(t=>t.decode())).then(()=>{if(version===serial&&$('plot00')){inputs=raw;draw()}})
+      .catch(()=>{if(version===serial&&$('numbersA'))$('numbersA').textContent='图像未能解码，请检查 docs/assets/attention 文件。'});
+  }
+  for(const i of [0,1])for(const j of [0,1]){
+    const el=$('plot'+i+j);
+    function focusPoint(ev){
+      const r=el.getBoundingClientRect(), index=u=>Math.max(0,Math.min(13,Math.floor(14*u)));
+      selected=196*j+14*index((ev.clientY-r.top)/r.height)+index((ev.clientX-r.left)/r.width);
+      draw();
+    }
+    el.onclick=focusPoint;
+    el.onkeydown=ev=>{
+      const v={ArrowLeft:-1,ArrowRight:1,ArrowUp:-14,ArrowDown:14}[ev.key];
+      if(v){ev.preventDefault();selected=j*196+Math.max(0,Math.min(195,selected%196+v));draw()}
+    };
+  }
+  $('frameA').onchange=observe;
+  for(const key of ['layerA','queryA','maskA'])$(key).onchange=recompute;
+  $('peakA').onclick=()=>{selected=top(weight)[0];draw()};
+  $('moveA').onclick=()=>{selected=top(delta)[0];draw()};
+  $('opacityA').oninput=draw;
+  observe();
+}

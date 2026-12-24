@@ -1,0 +1,167 @@
+{
+ "complete_2000": false,
+ "overall": {
+  "episodes": 8,
+  "successes": 8,
+  "success_rate": 1.0,
+  "wilson95": [
+   0.6755924316585924,
+   1.0
+  ],
+  "mean_steps": 149.25,
+  "steps": 1194,
+  "queries": 77
+ },
+ "per_suite": {
+  "spatial": {
+   "episodes": 2,
+   "successes": 2,
+   "success_rate": 1.0,
+   "wilson95": [
+    0.3423802239546494,
+    1.0
+   ],
+   "mean_steps": 79.5,
+   "steps": 159,
+   "queries": 10
+  },
+  "object": {
+   "episodes": 2,
+   "successes": 2,
+   "success_rate": 1.0,
+   "wilson95": [
+    0.3423802239546494,
+    1.0
+   ],
+   "mean_steps": 140,
+   "steps": 280,
+   "queries": 18
+  },
+  "goal": {
+   "episodes": 2,
+   "successes": 2,
+   "success_rate": 1.0,
+   "wilson95": [
+    0.3423802239546494,
+    1.0
+   ],
+   "mean_steps": 117.5,
+   "steps": 235,
+   "queries": 15
+  },
+  "ten": {
+   "episodes": 2,
+   "successes": 2,
+   "success_rate": 1.0,
+   "wilson95": [
+    0.3423802239546494,
+    1.0
+   ],
+   "mean_steps": 260,
+   "steps": 520,
+   "queries": 34
+  }
+ },
+ "per_task": [
+  {
+   "suite": "goal",
+   "task_index": 0,
+   "language": "open the middle drawer of the cabinet",
+   "episodes": 2,
+   "successes": 2,
+   "success_rate": 1.0,
+   "wilson95": [
+    0.3423802239546494,
+    1.0
+   ],
+   "mean_steps": 117.5,
+   "steps": 235,
+   "queries": 15
+  },
+  {
+   "suite": "object",
+   "task_index": 0,
+   "language": "pick up the alphabet soup and place it in the basket",
+   "episodes": 2,
+   "successes": 2,
+   "success_rate": 1.0,
+   "wilson95": [
+    0.3423802239546494,
+    1.0
+   ],
+   "mean_steps": 140,
+   "steps": 280,
+   "queries": 18
+  },
+  {
+   "suite": "spatial",
+   "task_index": 0,
+   "language": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+   "episodes": 2,
+   "successes": 2,
+   "success_rate": 1.0,
+   "wilson95": [
+    0.3423802239546494,
+    1.0
+   ],
+   "mean_steps": 79.5,
+   "steps": 159,
+   "queries": 10
+  },
+  {
+   "suite": "ten",
+   "task_index": 0,
+   "language": "put both the alphabet soup and the tomato sauce in the basket",
+   "episodes": 2,
+   "successes": 2,
+   "success_rate": 1.0,
+   "wilson95": [
+    0.3423802239546494,
+    1.0
+   ],
+   "mean_steps": 260,
+   "steps": 520,
+   "queries": 34
+  }
+ ],
+ "protocol": {
+  "seed": 7,
+  "max_steps": 600,
+  "execute": 16,
+  "settle": 10,
+  "crop": 0.9,
+  "interp": "pil",
+  "size": 256,
+  "gripper": "sign",
+  "instruction": "correct",
+  "device": "cuda",
+  "sparse_render": false,
+  "checkpoint_sha256": "740d8a4fba2b335bccf8a6e6b1705f31b1905703d6bfeb91e4669416ae69d6d1",
+  "recipe": {
+   "special": true,
+   "text_scale": "raw",
+   "text_readout": "last",
+   "text_norm": false,
+   "cls": true,
+   "film_plus": 0,
+   "q_plus": 0,
+   "norm": "rms",
+   "pool_heads": 1,
+   "refine_heads": 4,
+   "pool_res": "none",
+   "kv": "film",
+   "stream_before": true,
+   "pool_scale": 1.0,
+   "refine_act": "gelu",
+   "proj_act": "identity",
+   "block_act": "gelu",
+   "final_act": "identity",
+   "proprio_act": "gelu",
+   "proprio_final": "identity"
+  },
+  "libero_commit": "8f1084e3132a39270c3a13ebe37270a43ece2a01",
+  "mujoco": "3.2.6",
+  "robosuite": "1.4.1",
+  "torch": "2.7.1+cu118"
+ }
+}

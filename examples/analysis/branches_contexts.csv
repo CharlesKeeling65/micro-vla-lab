@@ -1,0 +1,161 @@
+suite,task,episode,language,include,excluded,repeat_equal,sha256
+spatial,0,10,pick up the black bowl between the plate and the ramekin and place it on the plate,True,,True,09256d6492369e130fca085e338e82f648ba32721a79c50ee6d42cfc6f20372e
+spatial,0,20,pick up the black bowl between the plate and the ramekin and place it on the plate,False,rgb,True,3504719a60a865f93f1b5ffdf8e708ca512170cc0c0cf22dcfcb5ea7f048ae2e
+spatial,0,30,pick up the black bowl between the plate and the ramekin and place it on the plate,True,,True,8eeb001bb17c1702d71a010c31d4ba80475110030f9ca6d34347ea0ace13d2e4
+spatial,0,40,pick up the black bowl between the plate and the ramekin and place it on the plate,False,before,True,35faf3e03010f0303afc469b0c7542ddbce3176acde7d4cc7f98b0fca8545acf
+spatial,1,10,pick up the black bowl next to the ramekin and place it on the plate,True,,True,ffe011509afec8c80dc0ef8e054937b6b50ea0a165555c643c07edf02cebdba6
+spatial,1,20,pick up the black bowl next to the ramekin and place it on the plate,True,,True,24ff207afae5fec516a53016cfb362d0cae63d0920c6103261c567a58e645a8d
+spatial,1,30,pick up the black bowl next to the ramekin and place it on the plate,True,,True,0385907cd85313f71376b8bc6e4b79ea6532e1223afb6572a36f2543b8a08029
+spatial,1,40,pick up the black bowl next to the ramekin and place it on the plate,True,,True,3570415da091be990d9b82ce4296e753fc3a59859452ed26a461ef938237aa0d
+spatial,2,10,pick up the black bowl from table center and place it on the plate,False,rgb,True,11975c2866420ac2acb1d59e5f2f54a6e093b043efadbf332727042c08611364
+spatial,2,20,pick up the black bowl from table center and place it on the plate,True,,True,6335a1ce1493aa7fe97191aac15b5410ef77d9576632b5c89f91ad625808e9b7
+spatial,2,30,pick up the black bowl from table center and place it on the plate,False,rgb,True,b2ff4f707393dfd8f7c50f2854cd6255429a6548281c4c23abb3ac31f8200c48
+spatial,2,40,pick up the black bowl from table center and place it on the plate,True,,True,0b0d8854bb38637fc34d272bd6ff2a3f860975e1c93919aa8b4246b4117945b1
+spatial,3,10,pick up the black bowl on the cookie box and place it on the plate,True,,True,35c45fa0adf154d76582f9a928560def36d2aededfc24885d21c84fb933443e7
+spatial,3,20,pick up the black bowl on the cookie box and place it on the plate,True,,True,8f4a05f599495360840a538c82e91d7673c9ea4fee4df1d807e4fdd949d2d55a
+spatial,3,30,pick up the black bowl on the cookie box and place it on the plate,True,,True,bd2b0604f28a56e850d66d6953d2e2ad2ece9fb5a87564fd0b79e5b2046d5f23
+spatial,3,40,pick up the black bowl on the cookie box and place it on the plate,True,,True,abdea91c08b6a3ce4d2f952efb2bf61e4e05fd595147cd91420017350cfe07d1
+spatial,4,10,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,True,,True,443966f9705b850a762927bba3571cee8b03659443aa5f015e337cf18e3a5c74
+spatial,4,20,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,True,,True,26c55696b0adda2ca6fc4af78aa65b9717ab2cc4a816b683665589a43d2bab36
+spatial,4,30,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,True,,True,661d9b6048b650af8f33179a01b979712b9690477d93719ad3b1f154e1b43cd0
+spatial,4,40,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,True,,True,39f1090b858a5eb39dc56d35f016b8db532b64cd2bdfac45402e391fdd318a68
+spatial,5,10,pick up the black bowl on the ramekin and place it on the plate,True,,True,a2554b12823d6925f7703d4759bfa6a034965c7fc4d6998aa9d47bbdd0913e1f
+spatial,5,20,pick up the black bowl on the ramekin and place it on the plate,True,,True,6e73afbd6565f833e2fd77b075554481915d002242c4b26deece02d65d68ac43
+spatial,5,30,pick up the black bowl on the ramekin and place it on the plate,True,,True,c6316d2e34fc63f8ad25b8fefe277cc5552c448631ad88590a4342f3df220089
+spatial,5,40,pick up the black bowl on the ramekin and place it on the plate,True,,True,e6eecaeb518ae58aaccd741b705c681ba9af675c1a44997d0e794f026f6ea423
+spatial,6,10,pick up the black bowl next to the cookie box and place it on the plate,False,before,True,08cbe4cf533416c7fbdafd971e06e6496511f6f8000e9dcd34d5841f0d82501e
+spatial,6,20,pick up the black bowl next to the cookie box and place it on the plate,False,rgb,True,0761facab25cc74dc462a6aff0071e4d9d1c9ad9afeed5457f6e89e56d24c2ed
+spatial,6,30,pick up the black bowl next to the cookie box and place it on the plate,False,before,True,1c7b6d979f7e00813f1daac868b2067c7a53f94014beea2eb2ac091b4f1ded10
+spatial,6,40,pick up the black bowl next to the cookie box and place it on the plate,True,,True,23a71f362ee9b1ad5ddb53f5d694a99659d28c1b0184689da3b0cd1c99c75cf8
+spatial,7,10,pick up the black bowl on the stove and place it on the plate,True,,True,eaaa9d9d6c0d224e6fd468f837a630a4974a104256aba211d172497a4f8d6d97
+spatial,7,20,pick up the black bowl on the stove and place it on the plate,True,,True,ce56130d2a0ea76785bbf58fbf0c756e58d5a9a9ba0a0cdbe2be39d9ff9e0804
+spatial,7,30,pick up the black bowl on the stove and place it on the plate,True,,True,e6ee798e90a3e6e1f615f1b3c8b19489aa385c08219160183320016cfc2f2f03
+spatial,7,40,pick up the black bowl on the stove and place it on the plate,True,,True,23a27bb9b62fc48aec71ff65a26ac9a42e9daa6b19cb5bdf7f5851c997756e29
+spatial,8,10,pick up the black bowl next to the plate and place it on the plate,True,,True,a34b620aa58357a5df17ecfb4ef1fd68376796d912833ed962227b051ddef8bc
+spatial,8,20,pick up the black bowl next to the plate and place it on the plate,True,,True,59a292eaa52c34589771810ffd6eb547e94c2d21bbe5b7999823f861ff42a546
+spatial,8,30,pick up the black bowl next to the plate and place it on the plate,True,,True,e187f5c2a4c2dcc3b68ea436bc99bcbebbcdff28b525c9cd0ab71b13c7567b82
+spatial,8,40,pick up the black bowl next to the plate and place it on the plate,True,,True,ae698916bc5d01fbdc2366a86d5bf666090ec3a9f0054ca335d0b0c75b0ce84e
+spatial,9,10,pick up the black bowl on the wooden cabinet and place it on the plate,True,,True,4543b0b6a4df02631f09e10d4b8c5a8ff43cc756f9da5133d88bbe2110e59d57
+spatial,9,20,pick up the black bowl on the wooden cabinet and place it on the plate,True,,True,f6c2e941a481710a2546562af66804e244dba55c79fd1a56aec07f84cec2cd0b
+spatial,9,30,pick up the black bowl on the wooden cabinet and place it on the plate,True,,True,a62b546d59bdc66ebdbfed177c55a52f823d3373add70fb8c39e8bff74f64f6a
+spatial,9,40,pick up the black bowl on the wooden cabinet and place it on the plate,True,,True,eca5060b6939125bc3d039808bc7ffd547c6f75723dc691f196fe561b15abbb4
+object,0,10,pick up the alphabet soup and place it in the basket,True,,True,c0276ce939db006a14f5477466a59630b308487bd7e02f3de2e98b3ada7d7fba
+object,0,20,pick up the alphabet soup and place it in the basket,True,,True,c796b4ef8321df763e86477497a0e82cfbb2c4340c50a38523ccb977d32b505e
+object,0,30,pick up the alphabet soup and place it in the basket,True,,True,179c053fb2c105fd5dd98ef6c2c5171164f0252e6071aa0f6d863c7aa4d345b4
+object,0,40,pick up the alphabet soup and place it in the basket,True,,True,41afe6fda044dc1530e99db7130661177a254631e822ac5d08836726c01a616e
+object,1,10,pick up the cream cheese and place it in the basket,True,,True,484278d3543b2dbca5153f4356f22f0927380dbb94e030440b799d2fdf2e00f3
+object,1,20,pick up the cream cheese and place it in the basket,True,,True,1dd6d8a51f0a77d24f3b5e090309e3c12b8e15ea6714d348029f518b24a2f22f
+object,1,30,pick up the cream cheese and place it in the basket,True,,True,db0eb48fd34cfadb6ac36c0afdcc253e6aec9fd98c88413f6fa2b5df3c0c7b10
+object,1,40,pick up the cream cheese and place it in the basket,True,,True,65f3996ddd759d8f02907118847a17cf01f43bb4a549547ae8c9d72f6bb762d3
+object,2,10,pick up the salad dressing and place it in the basket,True,,True,27000f5838d83679d3ce7fcfd4c2414b191e128fb7ac4b688863aaf8ea9b9408
+object,2,20,pick up the salad dressing and place it in the basket,True,,True,61fbbaefff882f88f191874e49e7a0fc051812361314dfdab69146b5d6688bd1
+object,2,30,pick up the salad dressing and place it in the basket,True,,True,0564be59a883a5a6d1d6dd5e404706fb746636c2ade0f84707439f7fe26aa087
+object,2,40,pick up the salad dressing and place it in the basket,True,,True,8e1590c7cee241286f4ddf35fdbf3a3a0d97f1f07f1b0e73354b0eccdc3c3273
+object,3,10,pick up the bbq sauce and place it in the basket,True,,True,05ffb77196ea54df7551ff76cf7352422e6c9f6f08ebcfcc93a9447c54b02be3
+object,3,20,pick up the bbq sauce and place it in the basket,True,,True,52f7d5f7dab090e7f7a9ca6808ac6dcc520d2b81a9b145ab566dd01761fabd52
+object,3,30,pick up the bbq sauce and place it in the basket,True,,True,aa84b4ea4412a971442dd1430d7df7bef5faedb41d4ea9aa1609f390f73ae5b7
+object,3,40,pick up the bbq sauce and place it in the basket,True,,True,5b16437ba18c53c7b36997b0450296f8fac13849e64180659405d554deecbd7d
+object,4,10,pick up the ketchup and place it in the basket,True,,True,74daa258ab4acc5f254b4eddcbc3f0ea4f275b9986f15b6286fc99dda85b8661
+object,4,20,pick up the ketchup and place it in the basket,True,,True,29e298c658a27296489ce918385a245ae1212e58961e0fb9fdeb158cdb6ebc7d
+object,4,30,pick up the ketchup and place it in the basket,True,,True,076eae9c602e5c0257a93ee4be6c188923f048c0744317d399415dba9443dcdc
+object,4,40,pick up the ketchup and place it in the basket,True,,True,1a14eba090989e6fffeb7fb4e22a9edfc653db2ce7e38df32ed64a53ea8a7443
+object,5,10,pick up the tomato sauce and place it in the basket,True,,True,df2efa88ef5dfe0bb2f148bcfb346d0d02a82fd71e9a712a648ac6f699543d85
+object,5,20,pick up the tomato sauce and place it in the basket,True,,True,052ef2d4d609e9a9de0b969e8d3d06959b8b7796e803f9b55be64958bc6aba76
+object,5,30,pick up the tomato sauce and place it in the basket,True,,True,2fcc2eb70d413e3fd8696c707aba81c7b376a6c6a22fb9b9b641782014ff42bf
+object,5,40,pick up the tomato sauce and place it in the basket,True,,True,0d68158bd327090014695140061a22597eb534978b6e3fbe30b9b582283a37e8
+object,6,10,pick up the butter and place it in the basket,True,,True,3403771c7952a27f0d5bc9f2d764da206e26c101db93ea4bedaf46ad06e67294
+object,6,20,pick up the butter and place it in the basket,True,,True,d3ef1d7e35cc9b1a9645a656f62361a90857cfbd74ac6c1fc84e7ae7dc8c0c83
+object,6,30,pick up the butter and place it in the basket,True,,True,b2e243820a3b27a743881d0ff07d3aa21058c8204f5b373741b4ce63a9ceeea0
+object,6,40,pick up the butter and place it in the basket,True,,True,c1739a1d4e3de3b7ee34374abf32698ad10c7a829257b4049804a7fc4d0e557e
+object,7,10,pick up the milk and place it in the basket,True,,True,b363e31faa3a60a315774717e078dc345be246b551bda8f5a071b8ec0ab58de7
+object,7,20,pick up the milk and place it in the basket,True,,True,9bdf6f4eba6f2da2eb988e7c773039dc11e0eeae5293f4a33f2b89a9402ac936
+object,7,30,pick up the milk and place it in the basket,True,,True,c3c5effc054af0fd78bd3c38856b6d74abfdbd1053463dbc2444af54e583b5f8
+object,7,40,pick up the milk and place it in the basket,True,,True,34dd70bf8a5bd026176e33b7e58938797e3f438a4d399606f1c6f0383aed7c7b
+object,8,10,pick up the chocolate pudding and place it in the basket,True,,True,40c96563d004f8fd6397ce398ce9684ce67ded38e89dec5bbadb9555ee251c39
+object,8,20,pick up the chocolate pudding and place it in the basket,True,,True,3fcf7b114988f0dbe84d89f0f4f9ee262342a94e9cc53b40e85d4894c1002315
+object,8,30,pick up the chocolate pudding and place it in the basket,True,,True,ddde9856f46a90ec7ade56d16d271125b60103f880e4742c957d1b1c05370c19
+object,8,40,pick up the chocolate pudding and place it in the basket,True,,True,9c61795d92bcfed4bde81f17734f92efb78e32963fb96211360d6aa4812a9ab0
+object,9,10,pick up the orange juice and place it in the basket,True,,True,fb0ae627222675f5df282f1f6c1a00303d035707a11a5bb6d29596dc593236ee
+object,9,20,pick up the orange juice and place it in the basket,True,,True,4f75f3504fe427ae8a48e85c49c3d625423171c8091350ce93d18767970ccfd0
+object,9,30,pick up the orange juice and place it in the basket,True,,True,132079872ae2d2995ac22a1f1d0480432eee0b2b326544daf92f63f860e079f1
+object,9,40,pick up the orange juice and place it in the basket,True,,True,c7d8904529bd1f7de435fb581f3835b2ecaa1e2fb06fba3283179e5ffee26f1f
+goal,0,10,open the middle drawer of the cabinet,False,before,True,175c916f3337f1a68c6fd2ff0efb68975e2f6c6a84ab6b56e2e6da1e235085d2
+goal,0,20,open the middle drawer of the cabinet,True,,True,5fef715de1e8d0f5c67d78bd92f014e9737d9478d38f178ef9d3f8a88e49d151
+goal,0,30,open the middle drawer of the cabinet,True,,True,2f3a8d41d340d3a687a6bce391944e76299d2e9a7eabaedfc1241aeab1d5ba60
+goal,0,40,open the middle drawer of the cabinet,False,rgb,True,0a55e1af7b78dc261bd46fc6fbf3d92bb848809a6a0233d4149bbb264ce68fbf
+goal,1,10,put the bowl on the stove,True,,True,f256f1ec81b4d469b7dac39af7015a5aa2419d84b77e731c8698d279b80b7d52
+goal,1,20,put the bowl on the stove,True,,True,428a2d9d0d5e8f75a839d0ce390c343db417fed420646a7094df5f5d6fc2a860
+goal,1,30,put the bowl on the stove,True,,True,b909adcdb06d271c62bd29ab8ce248447265140a2ee6ac5ed968e38762b38e63
+goal,1,40,put the bowl on the stove,True,,True,766d40105f06be14142e47b3a33a0e6db8a5860f4ae8420ff878a368d261bf76
+goal,2,10,put the wine bottle on top of the cabinet,True,,True,f0a3a58587ddaef225ec4d01dca06bcf0b48801b3688ae21d3ca54101856d6c6
+goal,2,20,put the wine bottle on top of the cabinet,True,,True,bb47602d6f10dedfda23a5926296a3d46a03d0f0e99203f0e4d93d0b613c6dc5
+goal,2,30,put the wine bottle on top of the cabinet,True,,True,a841f0c708325d39db622217f331e77f3499ec50e1bfb9295f9ca784c2f8c17a
+goal,2,40,put the wine bottle on top of the cabinet,True,,True,0884884cb14542f0696598402d9491810c91e9e176cfd0d9847429fe9bc71035
+goal,3,10,open the top drawer and put the bowl inside,True,,True,7d78a9d564958b70db13f7d5ee1440f0c9499425b75951f23b44048faacfcec1
+goal,3,20,open the top drawer and put the bowl inside,False,before,True,5320e00285c5ad423a0b1d2c6a04ba7d405bc6a6cd565bcac84e385e7ae9559b
+goal,3,30,open the top drawer and put the bowl inside,True,,True,526aae1a20ed4c3efcbf2c7d9138bd3478d5f091b171cb980034cb40531dbf1b
+goal,3,40,open the top drawer and put the bowl inside,True,,True,6cc58858b416deade44b7374443e438984c26bd22449584baae8ea52453434b7
+goal,4,10,put the bowl on top of the cabinet,True,,True,b31d9ee99abf8118e03523996e134ce463bb3511b29fe2b3ced135db0e416636
+goal,4,20,put the bowl on top of the cabinet,True,,True,68d8ff3f5b42139926a39a9efcfd577561a3c33d883e3726f763308ba5d2b6c4
+goal,4,30,put the bowl on top of the cabinet,True,,True,0c7ba7f32080aa55d6c77fda4c53af74252ad385eba5bc1ea55885af4cebba27
+goal,4,40,put the bowl on top of the cabinet,True,,True,c84533ff4aa124c38d178021ec18b9f4232353640d8faa1576ccbf4dde6e3861
+goal,5,10,push the plate to the front of the stove,True,,True,1b4139102d77f6ea0d0dadf4b4af35d9c804a63954ac51c3e4285a5707b081d1
+goal,5,20,push the plate to the front of the stove,True,,True,0e4628bbef2d32ada1fc95e350ae8e05ca69eae3e7a1f2d19c9c43793e084d13
+goal,5,30,push the plate to the front of the stove,False,before,True,4090cddeebf5c38679e9b42eeab1464ef68941c1dd65e4cc4eaeef1f3d3c67a9
+goal,5,40,push the plate to the front of the stove,True,,True,43aca55794487cfc19f4c743eabc00c3da3a2cd53e2f93e68983bbb0107fe554
+goal,6,10,put the cream cheese in the bowl,True,,True,ad34256450e8de0bc8b3fc7ef5e04715914983abfaae2c023fe642197738ac88
+goal,6,20,put the cream cheese in the bowl,True,,True,a15b1296146a38b1d23650a46c1119cf471c766f1504448123bb5c3ed2ef0afb
+goal,6,30,put the cream cheese in the bowl,False,rgb,True,97ad57edd828710bd197d3da3a83e32630ebc0e7d47d87c53dd8460087e1b7e6
+goal,6,40,put the cream cheese in the bowl,True,,True,720338a3af1b4ff5fd7e22eaebb6ce394d5e8b6e5298048693bde696488ceffd
+goal,7,10,turn on the stove,False,before,True,4a10b36f7afa748fe02020e10aa7ca105575c8393da5f1730b853dda70af9d37
+goal,7,20,turn on the stove,True,,True,0ee37cc99d42bac7bb00f7baa3b032d132b54e2129b956eb7f1546b280652800
+goal,7,30,turn on the stove,True,,True,80d9ebdc82c1bc58128912bd7079ce79cece81b86e87becfcc61c3bc8691aa75
+goal,7,40,turn on the stove,False,before,True,e448cee9440930580f6f27c05aca38f3c2227e057ce8774d79c925f515773d52
+goal,8,10,put the bowl on the plate,True,,True,28e63eaa0b30b9e36e9638d4ef23d118028ffe81adc32eeaab4f1ba83f1bb857
+goal,8,20,put the bowl on the plate,True,,True,30d4cfc491e448ab130c6ae2e66d75bfecc56950a22b6ecb3d9b628b90964cf8
+goal,8,30,put the bowl on the plate,True,,True,54a23305bc806cfa20e89aa29d5c092e0eac21fbf17ab2afc9658aac12eb16a2
+goal,8,40,put the bowl on the plate,True,,True,3944312f3afd5737a00efa7cd98c416d3568ad731cd76e72288336f034e37b36
+goal,9,10,put the wine bottle on the rack,False,rgb,True,2e8286078f68462aabf03e0d5c6b1e8341b06eab2041568a14ed734e93a558de
+goal,9,20,put the wine bottle on the rack,True,,True,6096f1bc3c005a99775d71dcb51f9168ccae505c8d4e6c7d5da047a2c3e00437
+goal,9,30,put the wine bottle on the rack,False,rgb,True,c7c58d0361caa809bfdc039e2da4bad98f52ea872a4f57969e79d3ce1f11f8b5
+goal,9,40,put the wine bottle on the rack,True,,True,290c5df292044330732b8cb9f19d6122054837897ca7f8ae9b2b1d3f70505797
+ten,0,10,put both the alphabet soup and the tomato sauce in the basket,True,,True,790006299d89c7a3787d5f10dc5accc83e4ca8150384a84401c00d8ea6c30c95
+ten,0,20,put both the alphabet soup and the tomato sauce in the basket,True,,True,0b67801fa0af18356d31ccbf0a2eba7b1504aaab18aacac82b989707ca574347
+ten,0,30,put both the alphabet soup and the tomato sauce in the basket,True,,True,8316bd18175cfe5a95e5a421c88310ed1ed07141780d9d2d0bf18d6942560463
+ten,0,40,put both the alphabet soup and the tomato sauce in the basket,True,,True,65289bca12b52e43d77a7456c880a71ef9fa4d0c21796261b748e3a795c9b0dd
+ten,1,10,put both the cream cheese box and the butter in the basket,True,,True,51e69964a4638649fb6e0fdc2a26dec89782794c20e91ecef3741276ab6edbbd
+ten,1,20,put both the cream cheese box and the butter in the basket,True,,True,971cd98a9baffa6d1ca8ba109f51fdd5aa4ec835efb51b2aa0e7dc88acbaab76
+ten,1,30,put both the cream cheese box and the butter in the basket,True,,True,d57fb415e8f7c3abba8d2e766315fd72433b1219a4d727b5c454bc54399c917d
+ten,1,40,put both the cream cheese box and the butter in the basket,True,,True,c5538f7e4e5b6f90ab7d19e8022af97e33f13a41fd205feaae6b4dcaa0fcc52c
+ten,2,10,turn on the stove and put the moka pot on it,True,,True,a2409ff93c8e7705eef2ff4bc9bacf08bb6f973816461d8466e54092851f6992
+ten,2,20,turn on the stove and put the moka pot on it,True,,True,7b5272c6ac11a98abb706516889e5c9032d219f6a12b1d25e95ca026878b03f8
+ten,2,30,turn on the stove and put the moka pot on it,True,,True,84c0a29c425308d944e09c0fbb8140236d79e2cdc863086aa2f847f1b7f69a66
+ten,2,40,turn on the stove and put the moka pot on it,True,,True,7f30bcb716002b15b7ad0bfc466286eaf49628d449adbfe3cd614443f3a81599
+ten,3,10,put the black bowl in the bottom drawer of the cabinet and close it,True,,True,440683c080c1964c8ec30f49c012d72cf526fb8c4fb93a27df70f49ec9893cd4
+ten,3,20,put the black bowl in the bottom drawer of the cabinet and close it,True,,True,09be08e97e08bf921dee81f3dc28af4a1c6f352345577cc8a6e607f927215822
+ten,3,30,put the black bowl in the bottom drawer of the cabinet and close it,True,,True,dd68cf03a7cbf39f10d03960bc7a389b3687dc0923dc8a53d413723bcfec5380
+ten,3,40,put the black bowl in the bottom drawer of the cabinet and close it,True,,True,23e5a477c5bdb8a3bee3f9d22a876461c2f171fc96c31b7c8473759dd041d1d6
+ten,4,10,put the white mug on the left plate and put the yellow and white mug on the right plate,True,,True,ed01a4d04f27f7db9b4e460a261710df4014653499e0c495c119f57681613371
+ten,4,20,put the white mug on the left plate and put the yellow and white mug on the right plate,True,,True,1c923bfdf75499ace0fede15bba89bed89deac146371052f91ccfd4c928f71c6
+ten,4,30,put the white mug on the left plate and put the yellow and white mug on the right plate,True,,True,476387b3ddf1867b7227b7b4ba973a15be09d0a97a69a4baaf920199c486dde4
+ten,4,40,put the white mug on the left plate and put the yellow and white mug on the right plate,True,,True,fb6e99a3efa03899e65ca426ac8e0dc6b7756835dd3796a1b450fb91ffddce1d
+ten,5,10,pick up the book and place it in the back compartment of the caddy,True,,True,612a14f4dfb2dad0f2ffab2f4cb1de056936fc229a88ddcc12165676becc2a3b
+ten,5,20,pick up the book and place it in the back compartment of the caddy,True,,True,805586babbe7c18f357b4f3d642e528be46dc4d2640e9e444714e6034adfe1e4
+ten,5,30,pick up the book and place it in the back compartment of the caddy,True,,True,25b2611a3ee9d23d476e416143ceea8b132d0d8f62bf7d808fcea0cc871f3991
+ten,5,40,pick up the book and place it in the back compartment of the caddy,True,,True,e57228efd4cb315e4bf487fd125a81d3ba2d967fe9b5a56da0f50b253821c367
+ten,6,10,put the white mug on the plate and put the chocolate pudding to the right of the plate,True,,True,9568cc0cd0e461550164a054f1780a35e7319f831ac433d001df06deff3aab1f
+ten,6,20,put the white mug on the plate and put the chocolate pudding to the right of the plate,True,,True,670692388aec4e418a2f6694ce4b3960b617afb11a5efd2b24a03e210ed3a7ec
+ten,6,30,put the white mug on the plate and put the chocolate pudding to the right of the plate,True,,True,07ca66e9b97768a4cf82e76f4a7af185b3d0df94fd3f6bc303d400c429f75939
+ten,6,40,put the white mug on the plate and put the chocolate pudding to the right of the plate,True,,True,d835fe4ed8507b9e8f57b40a75e088e78e9c9ebe5e11cf17d4e0298af3299fb4
+ten,7,10,put both the alphabet soup and the cream cheese box in the basket,True,,True,c22d673463aae734538abb825cf592d995513de1ddb699b8b4e6b8865e15ed47
+ten,7,20,put both the alphabet soup and the cream cheese box in the basket,True,,True,67e3c58bce193791b0184a5e7b84bcc1fa192aef8b18779a0a1a9180229987bd
+ten,7,30,put both the alphabet soup and the cream cheese box in the basket,True,,True,d3bb757da80028bec9d67dfd674c6719d3652b4aa27e12c50935a97e4296b4a8
+ten,7,40,put both the alphabet soup and the cream cheese box in the basket,True,,True,a6319a61df2d3ded02cc3329c1820a94fdf3b50241630f74dad352eb7e732838
+ten,8,10,put both moka pots on the stove,False,rgb,True,3fdc17f94f6ec5fb5d0f94823416728864f22fb1c9e5e7b091cd26d29593761e
+ten,8,20,put both moka pots on the stove,True,,True,09899795c2667eb5a0269115be5f4b335a6aa0cb251050f7b3ed1cf540a368bc
+ten,8,30,put both moka pots on the stove,True,,True,6aacafdf8751e321d084296dcd4dc030dbecdf53da480072fb7565ff2fe937b4
+ten,8,40,put both moka pots on the stove,True,,True,ae6cdbe11fcb541f661c1e87e6ce01bc8a582f782ac48b8a7a8abab8c84c74aa
+ten,9,10,put the yellow and white mug in the microwave and close it,True,,True,9b2e57609a01f6fdfdd28d5022da937ea9dab6617069e8b8caa70b6047abe33c
+ten,9,20,put the yellow and white mug in the microwave and close it,True,,True,df8160ec67d9d59c8cfac8fd3f45265b72a4a5287266c1bb56f48136fd3a717d
+ten,9,30,put the yellow and white mug in the microwave and close it,True,,True,edf4f19a70799483bf57d819408d98c86f68885432d2d86634f3d1efefe1592d
+ten,9,40,put the yellow and white mug in the microwave and close it,True,,True,564b51fd13e132abf572d55809ba370a297ab26692207592694d6a36a572d420

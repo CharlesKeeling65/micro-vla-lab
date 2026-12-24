@@ -1,0 +1,63 @@
+{
+ "model_sha256": "a39c6e04fdc7426aaa936e8f1e70e067ae5c8305a0d399ca9f3cbe27a9ea657b",
+ "frame_sha256": "9607be8682c23047648203d5ea4045245e62524bfb088ad88e3390cb085e02f4",
+ "source_parameters": 5035,
+ "fixture_rgb444_bytes": 8072,
+ "expected_bytes": 72,
+ "lut_bytes": 32768,
+ "flash_constants_bytes": 52588,
+ "weights_sha256": "ab25255550ab83af9e23940d924477fd20fe8c8a0cd96dcc96a639036e5bc1b9",
+ "fixture_sha256": "b72584252989b55acf0c1087a4914bd3551ab3527a5b300d31503aa690e76f6f",
+ "pixel_shape": [
+  160,
+  160,
+  3
+ ],
+ "test_tolerance": 1e-05,
+ "mode": "physics",
+ "target_verified_on_board": false,
+ "host_validation": {
+  "scene_count": 50,
+  "command_cases": 500,
+  "floats": 4500,
+  "max_abs_error": 3.2782554626464844e-07,
+  "mean_abs_error": 4.181845320595635e-08,
+  "simulation": {
+   "student": {
+    "attempts": 100,
+    "c_ok": 100,
+    "pytorch_ok": 100,
+    "changed_decisions": 0,
+    "max_distance_delta_mm": 0.03956559514687097
+   },
+   "shift": {
+    "attempts": 100,
+    "c_ok": 0,
+    "pytorch_ok": 0,
+    "changed_decisions": 0,
+    "max_distance_delta_mm": 0.0018872628471342523
+   },
+   "registered": {
+    "attempts": 100,
+    "c_ok": 100,
+    "pytorch_ok": 100,
+    "changed_decisions": 0,
+    "max_distance_delta_mm": 0.029122995017825115
+   },
+   "yaw": {
+    "attempts": 100,
+    "c_ok": 100,
+    "pytorch_ok": 100,
+    "changed_decisions": 0,
+    "max_distance_delta_mm": 0.23417034765340805
+   },
+   "open": {
+    "attempts": 100,
+    "c_ok": 0,
+    "pytorch_ok": 0,
+    "changed_decisions": 0,
+    "max_distance_delta_mm": 0.00012462974009963546
+   }
+  }
+ }
+}

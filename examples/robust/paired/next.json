@@ -1,0 +1,111 @@
+{
+ "a": "runs/robust/reference",
+ "b": "runs/robust/next",
+ "n_all_a": 200,
+ "n_all_b": 200,
+ "protocol_differences": {
+  "instruction": [
+   "correct",
+   "next"
+  ]
+ },
+ "matching_initial_hashes": {
+  "init_file_state": 200,
+  "nullspace": 200,
+  "settled_observation": 191,
+  "comparable": 200,
+  "missing": 0
+ },
+ "overall": {
+  "n": 200,
+  "a_wins": 191,
+  "b_wins": 23,
+  "both_fail": 8,
+  "both_win": 22,
+  "a_only": 169,
+  "b_only": 1,
+  "delta_b_minus_a": -0.84,
+  "descriptive_task_bootstrap95": [
+   -0.915,
+   -0.755
+  ],
+  "exploratory_p_mcnemar_exact": 2.2852138271288273e-49
+ },
+ "per_suite": {
+  "spatial": {
+   "n": 50,
+   "a_wins": 50,
+   "b_wins": 10,
+   "both_fail": 0,
+   "both_win": 10,
+   "a_only": 40,
+   "b_only": 0,
+   "delta_b_minus_a": -0.8,
+   "descriptive_task_bootstrap95": [
+    -0.98,
+    -0.58
+   ],
+   "exploratory_p_mcnemar_exact": 1.8189894035458565e-12
+  },
+  "object": {
+   "n": 50,
+   "a_wins": 50,
+   "b_wins": 11,
+   "both_fail": 0,
+   "both_win": 11,
+   "a_only": 39,
+   "b_only": 0,
+   "delta_b_minus_a": -0.78,
+   "descriptive_task_bootstrap95": [
+    -1.0,
+    -0.54
+   ],
+   "exploratory_p_mcnemar_exact": 3.637978807091713e-12
+  },
+  "goal": {
+   "n": 50,
+   "a_wins": 45,
+   "b_wins": 0,
+   "both_fail": 5,
+   "both_win": 0,
+   "a_only": 45,
+   "b_only": 0,
+   "delta_b_minus_a": -0.9,
+   "descriptive_task_bootstrap95": [
+    -1.0,
+    -0.8
+   ],
+   "exploratory_p_mcnemar_exact": 5.684341886080802e-14
+  },
+  "ten": {
+   "n": 50,
+   "a_wins": 46,
+   "b_wins": 2,
+   "both_fail": 3,
+   "both_win": 1,
+   "a_only": 45,
+   "b_only": 1,
+   "delta_b_minus_a": -0.88,
+   "descriptive_task_bootstrap95": [
+    -0.96,
+    -0.8
+   ],
+   "exploratory_p_mcnemar_exact": 1.3358203432289883e-12
+  }
+ },
+ "identical_initial": {
+  "n": 191,
+  "a_wins": 183,
+  "b_wins": 23,
+  "both_fail": 7,
+  "both_win": 22,
+  "a_only": 161,
+  "b_only": 1,
+  "delta_b_minus_a": -0.837696335078534,
+  "descriptive_task_bootstrap95": [
+   -0.9157894736842105,
+   -0.7486910994764397
+  ],
+  "exploratory_p_mcnemar_exact": 5.576456291136357e-47
+ }
+}

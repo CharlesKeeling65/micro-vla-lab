@@ -1,0 +1,18 @@
+suite,task,episode,language,success_a,success_b,steps_a,steps_b
+goal,0,0,open the middle drawer of the cabinet,1,1,124,124
+goal,0,1,open the middle drawer of the cabinet,1,1,111,111
+goal,0,2,open the middle drawer of the cabinet,1,1,123,123
+goal,0,3,open the middle drawer of the cabinet,1,1,114,114
+goal,0,4,open the middle drawer of the cabinet,1,1,119,119
+goal,0,5,open the middle drawer of the cabinet,1,1,115,115
+goal,0,6,open the middle drawer of the cabinet,1,1,180,123
+goal,0,7,open the middle drawer of the cabinet,1,1,123,123
+goal,0,8,open the middle drawer of the cabinet,1,1,114,114
+goal,0,9,open the middle drawer of the cabinet,1,1,118,118
+goal,0,10,open the middle drawer of the cabinet,1,1,113,113
+goal,0,11,open the middle drawer of the cabinet,1,1,119,120
+goal,0,12,open the middle drawer of the cabinet,0,0,600,600
+goal,0,13,open the middle drawer of the cabinet,1,1,116,116
+goal,0,14,open the middle drawer of the cabinet,1,1,142,142
+goal,0,15,open the middle drawer of the cabinet,0,1,600,167
+goal,0,16,open the middle drawer of the cabinet,1,1,122,122

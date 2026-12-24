@@ -1,0 +1,94 @@
+{
+  "seqgru": {
+    "repo": "Ngseo/microvla-seqgru-libero",
+    "sha": "82c7512f17e6f25d7f23832c10d9251890f02d15",
+    "files": {
+      "README.md": {
+        "size": 3616,
+        "sha256": "7a07ba8d2b4d5c394f00028fb991e7b195e1b4108fbc2f8a8ee0d7720cd0687b"
+      },
+      "action_stats.npz": {
+        "size": 1110,
+        "sha256": "1a79e998d22be7a08e038d39a8ee4bb2fc5e47a498ccc198676adb0912b09485"
+      },
+      "config.json": {
+        "size": 1274,
+        "sha256": "c1774c53a38d0e3f3188884cd1e3e2a4bc65ca4c325c3dec8fa6dfda45e1ce4f"
+      },
+      "model.pt": {
+        "size": 49548683,
+        "sha256": "740d8a4fba2b335bccf8a6e6b1705f31b1905703d6bfeb91e4669416ae69d6d1"
+      },
+      "results/closed_loop_400k_ep50_ce16_crop90.json": {
+        "size": 10216,
+        "sha256": "6b9032b1424512b4fbc55c889113933deb9856091586d137355326e6f0149d5f"
+      },
+      "results/closed_loop_full_ep50_ce16_crop90.json": {
+        "size": 10228,
+        "sha256": "91c7b646530d22dadfbf6342331e94fad3a5a5f0b47737c013c265c06542f161"
+      },
+      "results/lang_correct_ept10.json": {
+        "size": 10132,
+        "sha256": "1599f2755fa20ca49f902fc0b7cef57ad0d20c9d77b42da8bace2d8e4c4636dc"
+      },
+      "results/lang_roleswap_ept10.json": {
+        "size": 9049,
+        "sha256": "ada8d74d443dbed8ae9abf77ba81192421f522e6f0049aec8d6ef0e1128af0c0"
+      }
+    }
+  },
+  "big": {
+    "repo": "Ngseo/microvla-bigmodel-400k",
+    "sha": "d07d4f0d09a17f11c9ffd77705e8eeb1796e1ce6",
+    "files": {
+      "ckpt_400000.pt": {
+        "size": 1648015443,
+        "sha256": "a9437c64ca4b60138e6fe529a353587b37891ebe0ca1a731fcfb345a87755552"
+      }
+    }
+  },
+  "potion": {
+    "repo": "minishlab/potion-base-2M",
+    "sha": "389b9f64be5aa4ae7a6bc6fe95ef20ce485ae5da",
+    "files": {
+      "README.md": {
+        "size": 5202,
+        "sha256": "38af170acce93b5eb0c4e18659ab0b30581b2f6860f3e12d8ba8b8751e249363"
+      },
+      "config.json": {
+        "size": 200,
+        "sha256": "b2a89173391ca774c2d7323090a993a9a1553faa5b40eb37bb7cec6685fbea47"
+      },
+      "model.safetensors": {
+        "size": 7559256,
+        "sha256": "f95ffde02ad06f63ae38eb9d400038cd5ccaf8411ec3cb650c6025113f96cbb8"
+      },
+      "tokenizer.json": {
+        "size": 683666,
+        "sha256": "e67e803f624fb4d67dea1c730d06e1067e1b14d830e2c2202569e3ef0f70bb50"
+      }
+    }
+  },
+  "theia": {
+    "repo": "theaiinstitute/theia-tiny-patch16-224-cdiv",
+    "sha": "996d2eac80fb401737d638696b96a03898cc396b",
+    "files": {
+      "LICENSE": {
+        "size": 1596,
+        "sha256": "16b72918d61f08d14fdae53ba8786f9099d85e68bc604311eba8db1c455c2f27"
+      },
+      "README.md": {
+        "size": 3566,
+        "sha256": "e387c3cc365ee3b941823cdbad997b143b5b2682f806adf1c4f784f0d7c12124"
+      },
+      "config.json": {
+        "size": 849,
+        "sha256": "ab73ee103330549bbdc3cfc7fae47c40d5b8efab2eed592570434e051afa53c9"
+      },
+      "model.safetensors": {
+        "size": 40187456,
+        "sha256": "1dd195b67e7e7536455879b5d9eaea35cf85ce417ccb94482c1fd37ca02afd05"
+      }
+    }
+  }
+}

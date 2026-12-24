@@ -1,0 +1,87 @@
+{
+ "gated": false,
+ "sha": "afa6446606c80067aa96622bbe5c5f9769bb537a",
+ "siblings": [
+  {
+   "rfilename": "mic_L_aug_s0/action_stats.npz"
+  },
+  {
+   "rfilename": "mic_L_aug_s0/config.json"
+  },
+  {
+   "rfilename": "mic_L_aug_s0/val.jsonl"
+  },
+  {
+   "rfilename": "mic_L_augacpc_s0/action_stats.npz"
+  },
+  {
+   "rfilename": "mic_L_augacpc_s0/config.json"
+  },
+  {
+   "rfilename": "mic_L_augacpc_s0/val.jsonl"
+  },
+  {
+   "rfilename": "mic_L_purebc_s0/action_stats.npz"
+  },
+  {
+   "rfilename": "mic_L_purebc_s0/config.json"
+  },
+  {
+   "rfilename": "mic_L_purebc_s0/val.jsonl"
+  },
+  {
+   "rfilename": "mic_S_aug_s0/action_stats.npz"
+  },
+  {
+   "rfilename": "mic_S_aug_s0/config.json"
+  },
+  {
+   "rfilename": "mic_S_aug_s0/val.jsonl"
+  },
+  {
+   "rfilename": "mic_S_augacpc_s0/action_stats.npz"
+  },
+  {
+   "rfilename": "mic_S_augacpc_s0/config.json"
+  },
+  {
+   "rfilename": "mic_S_augacpc_s0/val.jsonl"
+  },
+  {
+   "rfilename": "mic_S_purebc_s0/action_stats.npz"
+  },
+  {
+   "rfilename": "mic_S_purebc_s0/config.json"
+  },
+  {
+   "rfilename": "mic_S_purebc_s0/val.jsonl"
+  },
+  {
+   "rfilename": "mic_XS_aug_s0/action_stats.npz"
+  },
+  {
+   "rfilename": "mic_XS_aug_s0/config.json"
+  },
+  {
+   "rfilename": "mic_XS_aug_s0/val.jsonl"
+  },
+  {
+   "rfilename": "mic_XS_augacpc_s0/action_stats.npz"
+  },
+  {
+   "rfilename": "mic_XS_augacpc_s0/config.json"
+  },
+  {
+   "rfilename": "mic_XS_augacpc_s0/val.jsonl"
+  },
+  {
+   "rfilename": "mic_XS_purebc_s0/action_stats.npz"
+  },
+  {
+   "rfilename": "mic_XS_purebc_s0/config.json"
+  },
+  {
+   "rfilename": "mic_XS_purebc_s0/val.jsonl"
+  }
+ ]
+}

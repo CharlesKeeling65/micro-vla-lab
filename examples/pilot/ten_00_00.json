@@ -1,0 +1,13 @@
+{
+ "success": true,
+ "steps": 259,
+ "queries": 17,
+ "seconds": 6.9798415917903185,
+ "policy_seconds": 0.18581313919276,
+ "suite": "ten",
+ "task": 0,
+ "episode": 0,
+ "language": "put both the alphabet soup and the tomato sauce in the basket",
+ "prompt": "put both the alphabet soup and the tomato sauce in the basket",
+ "video": "ten_00_00.mp4"
+}

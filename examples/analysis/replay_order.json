@@ -1,0 +1,39 @@
+{
+ "a": "runs/full",
+ "b": "runs/replay_order",
+ "n_all_a": 2000,
+ "n_all_b": 17,
+ "protocol_differences": {},
+ "overall": {
+  "n": 17,
+  "a_wins": 15,
+  "b_wins": 16,
+  "both_fail": 1,
+  "both_win": 15,
+  "a_only": 0,
+  "b_only": 1,
+  "delta_b_minus_a": 0.058823529411764705,
+  "descriptive_task_bootstrap95": [
+   0.058823529411764705,
+   0.058823529411764705
+  ],
+  "exploratory_p_mcnemar_exact": 1.0
+ },
+ "per_suite": {
+  "goal": {
+   "n": 17,
+   "a_wins": 15,
+   "b_wins": 16,
+   "both_fail": 1,
+   "both_win": 15,
+   "a_only": 0,
+   "b_only": 1,
+   "delta_b_minus_a": 0.058823529411764705,
+   "descriptive_task_bootstrap95": [
+    0.058823529411764705,
+    0.058823529411764705
+   ],
+   "exploratory_p_mcnemar_exact": 1.0
+  }
+ }
+}

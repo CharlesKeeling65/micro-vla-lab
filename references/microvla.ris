@@ -1,0 +1,2654 @@
+TY  - CONF
+TI  - MicroVLA: Edge-Deployable Vision Language Action at 10M Parameters
+AU  - Ngseo Kim
+AU  - Junghyun Kim
+AU  - Gi-Cheon Kang
+AU  - Youngjae Yu
+AU  - Byoung-Tak Zhang
+PY  - 2026
+UR  - https://openreview.net/forum?id=hpx4c5nDsy
+KW  - 核心论文
+N1  - 先读第 2 页图 2，再核算表 I 的差值、表 II 的分母与表 III 的时延口径。
+T2  - RSS Workshop on Lab to Production
+ER  - 
+
+TY  - UNPB
+TI  - A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning
+AU  - Stephane Ross
+AU  - Geoffrey J. Gordon
+AU  - J. Andrew Bagnell
+PY  - 2010
+UR  - https://arxiv.org/abs/1011.0686v3
+KW  - 模仿与控制
+N1  - 把专家数据上的低误差和策略自己造成的分布偏移联系起来。怎样补失败后的纠偏示范？
+T2  - arXiv
+AN  - arXiv:1011.0686v3
+ER  - 
+
+TY  - UNPB
+TI  - End-to-End Training of Deep Visuomotor Policies
+AU  - Sergey Levine
+AU  - Chelsea Finn
+AU  - Trevor Darrell
+AU  - Pieter Abbeel
+PY  - 2015
+UR  - https://arxiv.org/abs/1504.00702v5
+KW  - 模仿与控制
+N1  - 追溯相机到控制量的端到端学习。训练时特权信息能否在部署时去掉？
+T2  - arXiv
+AN  - arXiv:1504.00702v5
+ER  - 
+
+TY  - UNPB
+TI  - What Matters in Learning from Offline Human Demonstrations for Robot Manipulation
+AU  - Ajay Mandlekar
+AU  - Danfei Xu
+AU  - Josiah Wong
+AU  - Soroush Nasiriany
+AU  - Chen Wang
+AU  - Rohun Kulkarni
+AU  - Li Fei-Fei
+AU  - Silvio Savarese
+AU  - Yuke Zhu
+AU  - Roberto Martín-Martín
+PY  - 2021
+UR  - https://arxiv.org/abs/2108.03298v2
+KW  - 模仿与控制
+N1  - 同一算法遇到不同示范质量、观察和训练细节，会产生多大差异？
+T2  - arXiv
+AN  - arXiv:2108.03298v2
+ER  - 
+
+TY  - UNPB
+TI  - Domain Randomization for Transferring Deep Neural Networks from Simulation to the Real World
+AU  - Josh Tobin
+AU  - Rachel Fong
+AU  - Alex Ray
+AU  - Jonas Schneider
+AU  - Wojciech Zaremba
+AU  - Pieter Abbeel
+PY  - 2017
+UR  - https://arxiv.org/abs/1703.06907v1
+KW  - 模仿与控制
+N1  - 比较随机背景、纹理和相机位姿。哪些随机化保留了抓取语义？
+T2  - arXiv
+AN  - arXiv:1703.06907v1
+ER  - 
+
+TY  - UNPB
+TI  - CLIPort: What and Where Pathways for Robotic Manipulation
+AU  - Mohit Shridhar
+AU  - Lucas Manuelli
+AU  - Dieter Fox
+PY  - 2021
+UR  - https://arxiv.org/abs/2109.12098v1
+KW  - 模仿与控制
+N1  - 把“找什么”和“在哪里”分成两条路径，何时二维空间先验比更大骨干有用？
+T2  - arXiv
+AN  - arXiv:2109.12098v1
+ER  - 
+
+TY  - UNPB
+TI  - BC-Z: Zero-Shot Task Generalization with Robotic Imitation Learning
+AU  - Eric Jang
+AU  - Alex Irpan
+AU  - Mohi Khansari
+AU  - Daniel Kappler
+AU  - Frederik Ebert
+AU  - Corey Lynch
+AU  - Sergey Levine
+AU  - Chelsea Finn
+PY  - 2022
+UR  - https://arxiv.org/abs/2202.02005v1
+KW  - 模仿与控制
+N1  - 把指令作为条件输入模仿策略。留出新任务和留出新轨迹有什么差别？
+T2  - arXiv
+AN  - arXiv:2202.02005v1
+ER  - 
+
+TY  - UNPB
+TI  - Do As I Can, Not As I Say: Grounding Language in Robotic Affordances
+AU  - Michael Ahn
+AU  - Anthony Brohan
+AU  - Noah Brown
+AU  - Yevgen Chebotar
+AU  - Omar Cortes
+AU  - Byron David
+AU  - Chelsea Finn
+AU  - Chuyuan Fu
+AU  - Keerthana Gopalakrishnan
+AU  - Karol Hausman
+AU  - Alex Herzog
+AU  - Daniel Ho
+AU  - Jasmine Hsu
+AU  - Julian Ibarz
+AU  - Brian Ichter
+AU  - Alex Irpan
+AU  - Eric Jang
+AU  - Rosario Jauregui Ruano
+AU  - Kyle Jeffrey
+AU  - Sally Jesmonth
+AU  - Nikhil J Joshi
+AU  - Ryan Julian
+AU  - Dmitry Kalashnikov
+AU  - Yuheng Kuang
+AU  - Kuang-Huei Lee
+AU  - Sergey Levine
+AU  - Yao Lu
+AU  - Linda Luu
+AU  - Carolina Parada
+AU  - Peter Pastor
+AU  - Jornell Quiambao
+AU  - Kanishka Rao
+AU  - Jarek Rettinghouse
+AU  - Diego Reyes
+AU  - Pierre Sermanet
+AU  - Nicolas Sievers
+AU  - Clayton Tan
+AU  - Alexander Toshev
+AU  - Vincent Vanhoucke
+AU  - Fei Xia
+AU  - Ted Xiao
+AU  - Peng Xu
+AU  - Sichun Xu
+AU  - Mengyuan Yan
+AU  - Andy Zeng
+PY  - 2022
+UR  - https://arxiv.org/abs/2204.01691v2
+KW  - 模仿与控制
+N1  - 语言模型给候选技能，成功可能性约束可行性。与直接回归动作的失败在哪里不同？
+T2  - arXiv
+AN  - arXiv:2204.01691v2
+ER  - 
+
+TY  - UNPB
+TI  - Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware
+AU  - Tony Z. Zhao
+AU  - Vikash Kumar
+AU  - Sergey Levine
+AU  - Chelsea Finn
+PY  - 2023
+UR  - https://arxiv.org/abs/2304.13705v1
+KW  - 模仿与控制
+N1  - 先看低成本主从遥操作，再拆动作块、潜变量和时间集成。MicroVLA 借用了其中哪些思想？
+T2  - arXiv
+AN  - arXiv:2304.13705v1
+ER  - 
+
+TY  - UNPB
+TI  - Mobile ALOHA: Learning Bimanual Mobile Manipulation with Low-Cost Whole-Body Teleoperation
+AU  - Zipeng Fu
+AU  - Tony Z. Zhao
+AU  - Chelsea Finn
+PY  - 2024
+UR  - https://arxiv.org/abs/2401.02117v1
+KW  - 模仿与控制
+N1  - 底盘运动和双臂共同采集后，动作空间与示范同步发生了什么变化？
+T2  - arXiv
+AN  - arXiv:2401.02117v1
+ER  - 
+
+TY  - UNPB
+TI  - Universal Manipulation Interface: In-The-Wild Robot Teaching Without In-The-Wild Robots
+AU  - Cheng Chi
+AU  - Zhenjia Xu
+AU  - Chuer Pan
+AU  - Eric Cousineau
+AU  - Benjamin Burchfiel
+AU  - Siyuan Feng
+AU  - Russ Tedrake
+AU  - Shuran Song
+PY  - 2024
+UR  - https://arxiv.org/abs/2402.10329v3
+KW  - 模仿与控制
+N1  - 比较手持夹爪和主从臂采集，重点追踪时间对齐、相机和执行器差异。
+T2  - arXiv
+AN  - arXiv:2402.10329v3
+ER  - 
+
+TY  - UNPB
+TI  - Deep Residual Learning for Image Recognition
+AU  - Kaiming He
+AU  - Xiangyu Zhang
+AU  - Shaoqing Ren
+AU  - Jian Sun
+PY  - 2015
+UR  - https://arxiv.org/abs/1512.03385v1
+KW  - 视觉与融合
+N1  - 从 h+f(h) 认识残差连接。为什么纯 MLP 动作头也可以用残差块？
+T2  - arXiv
+AN  - arXiv:1512.03385v1
+ER  - 
+
+TY  - UNPB
+TI  - Attention Is All You Need
+AU  - Ashish Vaswani
+AU  - Noam Shazeer
+AU  - Niki Parmar
+AU  - Jakob Uszkoreit
+AU  - Llion Jones
+AU  - Aidan N. Gomez
+AU  - Lukasz Kaiser
+AU  - Illia Polosukhin
+PY  - 2017
+UR  - https://arxiv.org/abs/1706.03762v7
+KW  - 视觉与融合
+N1  - 用两行键值手算一次缩放点积注意力，区分自注意力和交叉注意力。
+T2  - arXiv
+AN  - arXiv:1706.03762v7
+ER  - 
+
+TY  - UNPB
+TI  - An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale
+AU  - Alexey Dosovitskiy
+AU  - Lucas Beyer
+AU  - Alexander Kolesnikov
+AU  - Dirk Weissenborn
+AU  - Xiaohua Zhai
+AU  - Thomas Unterthiner
+AU  - Mostafa Dehghani
+AU  - Matthias Minderer
+AU  - Georg Heigold
+AU  - Sylvain Gelly
+AU  - Jakob Uszkoreit
+AU  - Neil Houlsby
+PY  - 2020
+UR  - https://arxiv.org/abs/2010.11929v2
+KW  - 视觉与融合
+N1  - 计算 224 像素、16 像素图块对应的标记数。CLS 和位置编码分别承担什么功能？
+T2  - arXiv
+AN  - arXiv:2010.11929v2
+ER  - 
+
+TY  - UNPB
+TI  - Learning Transferable Visual Models From Natural Language Supervision
+AU  - Alec Radford
+AU  - Jong Wook Kim
+AU  - Chris Hallacy
+AU  - Aditya Ramesh
+AU  - Gabriel Goh
+AU  - Sandhini Agarwal
+AU  - Girish Sastry
+AU  - Amanda Askell
+AU  - Pamela Mishkin
+AU  - Jack Clark
+AU  - Gretchen Krueger
+AU  - Ilya Sutskever
+PY  - 2021
+UR  - https://arxiv.org/abs/2103.00020v1
+KW  - 视觉与融合
+N1  - 图像文本对齐怎样靠批内配对实现？和对齐两个时间点的任务有什么不同？
+T2  - arXiv
+AN  - arXiv:2103.00020v1
+ER  - 
+
+TY  - UNPB
+TI  - FiLM: Visual Reasoning with a General Conditioning Layer
+AU  - Ethan Perez
+AU  - Florian Strub
+AU  - Harm de Vries
+AU  - Vincent Dumoulin
+AU  - Aaron Courville
+PY  - 2017
+UR  - https://arxiv.org/abs/1709.07871v2
+KW  - 视觉与融合
+N1  - 沿着文本到缩放、偏移量的路径，找出图像通道在哪里受到语言调制。
+T2  - arXiv
+AN  - arXiv:1709.07871v2
+ER  - 
+
+TY  - UNPB
+TI  - Perceiver: General Perception with Iterative Attention
+AU  - Andrew Jaegle
+AU  - Felix Gimeno
+AU  - Andrew Brock
+AU  - Andrew Zisserman
+AU  - Oriol Vinyals
+AU  - Joao Carreira
+PY  - 2021
+UR  - https://arxiv.org/abs/2103.03206v2
+KW  - 视觉与融合
+N1  - 计算少量查询读取整幅图的复杂度，查询数减少可能损失哪些空间细节？
+T2  - arXiv
+AN  - arXiv:2103.03206v2
+ER  - 
+
+TY  - UNPB
+TI  - Distilling the Knowledge in a Neural Network
+AU  - Geoffrey Hinton
+AU  - Oriol Vinyals
+AU  - Jeff Dean
+PY  - 2015
+UR  - https://arxiv.org/abs/1503.02531v1
+KW  - 视觉与融合
+N1  - 解释教师、学生与训练目标。部署时需要连教师一起运行吗？
+T2  - arXiv
+AN  - arXiv:1503.02531v1
+ER  - 
+
+TY  - UNPB
+TI  - DINOv2: Learning Robust Visual Features without Supervision
+AU  - Maxime Oquab
+AU  - Timothée Darcet
+AU  - Théo Moutakanni
+AU  - Huy Vo
+AU  - Marc Szafraniec
+AU  - Vasil Khalidov
+AU  - Pierre Fernandez
+AU  - Daniel Haziza
+AU  - Francisco Massa
+AU  - Alaaeldin El-Nouby
+AU  - Mahmoud Assran
+AU  - Nicolas Ballas
+AU  - Wojciech Galuba
+AU  - Russell Howes
+AU  - Po-Yao Huang
+AU  - Shang-Wen Li
+AU  - Ishan Misra
+AU  - Michael Rabbat
+AU  - Vasu Sharma
+AU  - Gabriel Synnaeve
+AU  - Hu Xu
+AU  - Hervé Jegou
+AU  - Julien Mairal
+AU  - Patrick Labatut
+AU  - Armand Joulin
+AU  - Piotr Bojanowski
+PY  - 2023
+UR  - https://arxiv.org/abs/2304.07193v2
+KW  - 视觉与融合
+N1  - 大规模视觉预训练提供什么可迁移特征？为什么冻结后还要统计它的推理成本？
+T2  - arXiv
+AN  - arXiv:2304.07193v2
+ER  - 
+
+TY  - UNPB
+TI  - Theia: Distilling Diverse Vision Foundation Models for Robot Learning
+AU  - Jinghuan Shang
+AU  - Karl Schmeckpeper
+AU  - Brandon B. May
+AU  - Maria Vittoria Minniti
+AU  - Tarik Kelestemur
+AU  - David Watkins
+AU  - Laura Herlant
+PY  - 2024
+UR  - https://arxiv.org/abs/2407.20179v2
+KW  - 视觉与融合
+N1  - 多位视觉教师如何蒸馏到较小学生？哪个检查点对应哪些教师？
+T2  - arXiv
+AN  - arXiv:2407.20179v2
+ER  - 
+
+TY  - COMP
+TI  - Model2Vec: Distilling Sentence Transformers into Static Embeddings
+AU  - Stéphan Tulkens
+AU  - Thomas van Dongen
+PY  - 2024
+UR  - https://github.com/MinishLab/model2vec
+KW  - 视觉与融合
+N1  - 分词、查表、平均和归一化逐步拆开。主客体交换时为什么可能产生相同向量？
+ER  - 
+
+TY  - UNPB
+TI  - Representation Learning with Contrastive Predictive Coding
+AU  - Aaron van den Oord
+AU  - Yazhe Li
+AU  - Oriol Vinyals
+PY  - 2018
+UR  - https://arxiv.org/abs/1807.03748v2
+KW  - 表征与对比
+N1  - 把从上下文识别未来正样本写成分类问题。负例采样改变了什么？
+T2  - arXiv
+AN  - arXiv:1807.03748v2
+ER  - 
+
+TY  - UNPB
+TI  - A Simple Framework for Contrastive Learning of Visual Representations
+AU  - Ting Chen
+AU  - Simon Kornblith
+AU  - Mohammad Norouzi
+AU  - Geoffrey Hinton
+PY  - 2020
+UR  - https://arxiv.org/abs/2002.05709v3
+KW  - 表征与对比
+N1  - 两种独立增强、投影头和温度分别影响什么？机器人任务允许照搬哪些增强？
+T2  - arXiv
+AN  - arXiv:2002.05709v3
+ER  - 
+
+TY  - UNPB
+TI  - Decoupling Representation Learning from Reinforcement Learning
+AU  - Adam Stooke
+AU  - Kimin Lee
+AU  - Pieter Abbeel
+AU  - Michael Laskin
+PY  - 2020
+UR  - https://arxiv.org/abs/2009.08319v3
+KW  - 表征与对比
+N1  - 观察强化学习中时间相邻视图的对比训练，分清原作与 MicroVLA 借用的正对采样。
+T2  - arXiv
+AN  - arXiv:2009.08319v3
+ER  - 
+
+TY  - UNPB
+TI  - Bootstrap your own latent: A new approach to self-supervised Learning
+AU  - Jean-Bastien Grill
+AU  - Florian Strub
+AU  - Florent Altché
+AU  - Corentin Tallec
+AU  - Pierre H. Richemond
+AU  - Elena Buchatskaya
+AU  - Carl Doersch
+AU  - Bernardo Avila Pires
+AU  - Zhaohan Daniel Guo
+AU  - Mohammad Gheshlaghi Azar
+AU  - Bilal Piot
+AU  - Koray Kavukcuoglu
+AU  - Rémi Munos
+AU  - Michal Valko
+PY  - 2020
+UR  - https://arxiv.org/abs/2006.07733v3
+KW  - 表征与对比
+N1  - 没有负样本时，在线网络、预测器和动量目标怎样配合？
+T2  - arXiv
+AN  - arXiv:2006.07733v3
+ER  - 
+
+TY  - UNPB
+TI  - Exploring Simple Siamese Representation Learning
+AU  - Xinlei Chen
+AU  - Kaiming He
+PY  - 2020
+UR  - https://arxiv.org/abs/2011.10566v1
+KW  - 表征与对比
+N1  - 跟踪 stop-gradient 切断了哪一段梯度，为什么不能简单地把两边都设成同一个可训练常量？
+T2  - arXiv
+AN  - arXiv:2011.10566v1
+ER  - 
+
+TY  - UNPB
+TI  - Emerging Properties in Self-Supervised Vision Transformers
+AU  - Mathilde Caron
+AU  - Hugo Touvron
+AU  - Ishan Misra
+AU  - Hervé Jégou
+AU  - Julien Mairal
+AU  - Piotr Bojanowski
+AU  - Armand Joulin
+PY  - 2021
+UR  - https://arxiv.org/abs/2104.14294v2
+KW  - 表征与对比
+N1  - 教师与学生的视图、中心化和锐化如何影响特征？与预测未来图块有什么差别？
+T2  - arXiv
+AN  - arXiv:2104.14294v2
+ER  - 
+
+TY  - UNPB
+TI  - VICReg: Variance-Invariance-Covariance Regularization for Self-Supervised Learning
+AU  - Adrien Bardes
+AU  - Jean Ponce
+AU  - Yann LeCun
+PY  - 2021
+UR  - https://arxiv.org/abs/2105.04906v3
+KW  - 表征与对比
+N1  - 把相似性、方差和协方差三项分开，判断后续 seqGRU 配置里增加了什么约束。
+T2  - arXiv
+AN  - arXiv:2105.04906v3
+ER  - 
+
+TY  - UNPB
+TI  - Masked Autoencoders Are Scalable Vision Learners
+AU  - Kaiming He
+AU  - Xinlei Chen
+AU  - Saining Xie
+AU  - Yanghao Li
+AU  - Piotr Dollár
+AU  - Ross Girshick
+PY  - 2021
+UR  - https://arxiv.org/abs/2111.06377v3
+KW  - 表征与对比
+N1  - 遮住一片图像后恢复像素。和 JEPA 在表示空间回归的目标有何不同？
+T2  - arXiv
+AN  - arXiv:2111.06377v3
+ER  - 
+
+TY  - UNPB
+TI  - Grounding Bodily Awareness in Visual Representations for Efficient Policy Learning
+AU  - Junlin Wang
+AU  - Zhiyun Lin
+PY  - 2025
+UR  - https://arxiv.org/abs/2505.18487v2
+KW  - 表征与对比
+N1  - 分离机器人和环境标记。哪些本体信息会让策略走捷径？
+T2  - arXiv
+AN  - arXiv:2505.18487v2
+ER  - 
+
+TY  - UNPB
+TI  - Contrastive Representation Regularization for Vision-Language-Action Models
+AU  - Taeyoung Kim
+AU  - Jimin Lee
+AU  - Myungkyu Koo
+AU  - Dongyoung Kim
+AU  - Kyungmin Lee
+AU  - Changyeon Kim
+AU  - Younggyo Seo
+AU  - Jinwoo Shin
+PY  - 2025
+UR  - https://arxiv.org/abs/2510.01711v4
+KW  - 表征与对比
+N1  - 让表征对状态和动作更敏感，比较同一轨迹的一律拉近与机器人状态感知对比。
+T2  - arXiv
+AN  - arXiv:2510.01711v4
+ER  - 
+
+TY  - UNPB
+TI  - Disentangling Spurious Correlations in Vision-Language-Action Models via Predicting Domain-Invariant Latent Lookahead
+AU  - Junghyun Kim
+AU  - Ngseo Kim
+AU  - ChungWoo Lee
+AU  - Seoyeon Lee
+AU  - Woo-Jeong Baek
+AU  - Adam Zhou
+AU  - Chip Huyen
+AU  - Jun-Ki Lee
+AU  - Gi-Cheon Kang
+AU  - Byoung-Tak Zhang
+PY  - 2026
+UR  - https://arxiv.org/abs/2609.37165v1
+KW  - 表征与对比
+N1  - 用未来表征减少域相关的捷径。背景和操作阶段如何有意解耦？
+T2  - arXiv
+AN  - arXiv:2609.37165v1
+ER  - 
+
+TY  - UNPB
+TI  - Denoising Diffusion Probabilistic Models
+AU  - Jonathan Ho
+AU  - Ajay Jain
+AU  - Pieter Abbeel
+PY  - 2020
+UR  - https://arxiv.org/abs/2006.11239v2
+KW  - 动作生成
+N1  - 画出加噪和反向采样两条路径。换成低维动作时训练目标哪些还成立？
+T2  - arXiv
+AN  - arXiv:2006.11239v2
+ER  - 
+
+TY  - UNPB
+TI  - Flow Matching for Generative Modeling
+AU  - Yaron Lipman
+AU  - Ricky T. Q. Chen
+AU  - Heli Ben-Hamu
+AU  - Maximilian Nickel
+AU  - Matt Le
+PY  - 2022
+UR  - https://arxiv.org/abs/2210.02747v2
+KW  - 动作生成
+N1  - 给一条噪声到动作的插值路径，算出训练要拟合的速度场。
+T2  - arXiv
+AN  - arXiv:2210.02747v2
+ER  - 
+
+TY  - UNPB
+TI  - Diffusion Policy: Visuomotor Policy Learning via Action Diffusion
+AU  - Cheng Chi
+AU  - Zhenjia Xu
+AU  - Siyuan Feng
+AU  - Eric Cousineau
+AU  - Yilun Du
+AU  - Benjamin Burchfiel
+AU  - Russ Tedrake
+AU  - Shuran Song
+PY  - 2023
+UR  - https://arxiv.org/abs/2303.04137v5
+KW  - 动作生成
+N1  - 理解动作序列的多峰分布和滚动执行。采样次数为何影响反应速度？
+T2  - arXiv
+AN  - arXiv:2303.04137v5
+ER  - 
+
+TY  - UNPB
+TI  - 3D Diffusion Policy: Generalizable Visuomotor Policy Learning via Simple 3D Representations
+AU  - Yanjie Ze
+AU  - Gu Zhang
+AU  - Kangning Zhang
+AU  - Chenyuan Hu
+AU  - Muhan Wang
+AU  - Huazhe Xu
+PY  - 2024
+UR  - https://arxiv.org/abs/2403.03954v7
+KW  - 动作生成
+N1  - 把 RGB 输入与三维点云对照，空间几何先验能否换来更小的策略？
+T2  - arXiv
+AN  - arXiv:2403.03954v7
+ER  - 
+
+TY  - UNPB
+TI  - RDT-1B: a Diffusion Foundation Model for Bimanual Manipulation
+AU  - Songming Liu
+AU  - Lingxuan Wu
+AU  - Bangguo Li
+AU  - Hengkai Tan
+AU  - Huayu Chen
+AU  - Zhengyi Wang
+AU  - Ke Xu
+AU  - Hang Su
+AU  - Jun Zhu
+PY  - 2024
+UR  - https://arxiv.org/abs/2410.07864v2
+KW  - 动作生成
+N1  - 双臂扩散基础模型如何统一不同机器人的输入输出？与小模型的硬件和数据预算差在哪里？
+T2  - arXiv
+AN  - arXiv:2410.07864v2
+ER  - 
+
+TY  - UNPB
+TI  - FAST: Efficient Action Tokenization for Vision-Language-Action Models
+AU  - Karl Pertsch
+AU  - Kyle Stachowicz
+AU  - Brian Ichter
+AU  - Danny Driess
+AU  - Suraj Nair
+AU  - Quan Vuong
+AU  - Oier Mees
+AU  - Chelsea Finn
+AU  - Sergey Levine
+PY  - 2025
+UR  - https://arxiv.org/abs/2501.09747v1
+KW  - 动作生成
+N1  - 如何用频域压缩连续动作序列？推理词元少是否保证更快？
+T2  - arXiv
+AN  - arXiv:2501.09747v1
+ER  - 
+
+TY  - UNPB
+TI  - Real-Time Execution of Action Chunking Flow Policies
+AU  - Kevin Black
+AU  - Manuel Y. Galliker
+AU  - Sergey Levine
+PY  - 2025
+UR  - https://arxiv.org/abs/2506.07339v2
+KW  - 动作生成
+N1  - 控制器正在执行上一块时，下一块如何处理已经承诺的动作前缀？
+T2  - arXiv
+AN  - arXiv:2506.07339v2
+ER  - 
+
+TY  - UNPB
+TI  - Why Does Action Chunking Improve Behavioral Cloning Performance in Robotic Control?
+AU  - Filippo Lazzati
+AU  - Kyle Stachowicz
+AU  - William Chen
+AU  - Alberto Maria Metelli
+AU  - Andrew Wagenmaker
+AU  - Sergey Levine
+PY  - 2026
+UR  - https://arxiv.org/abs/2608.02547v1
+KW  - 动作生成
+N1  - 哪些常见解释经不起对照？按同一任务分别改变训练块长与执行跨度。
+T2  - arXiv
+AN  - arXiv:2608.02547v1
+ER  - 
+
+TY  - UNPB
+TI  - AnyH: One Action-Chunking Policy for Any Execution Horizon
+AU  - Guian Fang
+AU  - Hai Ci
+AU  - Mike Zheng Shou
+PY  - 2026
+UR  - https://arxiv.org/abs/2612.04360v1
+KW  - 动作生成
+N1  - 把执行跨度作为运行时条件，和直接截断固定动作块有什么不同？
+T2  - arXiv
+AN  - arXiv:2612.04360v1
+ER  - 
+
+TY  - UNPB
+TI  - DirectAct: Action Experts Can Just Predict the Action Chunk without Denoising
+AU  - Yuanhao Guo
+AU  - Junhao Tan
+AU  - Hejun Zhang
+AU  - Boxuan Dong
+AU  - Bin Xiao
+AU  - Junyi Hu
+AU  - Zhenxiong Tan
+AU  - Weihao Yu
+PY  - 2026
+UR  - https://arxiv.org/abs/2612.29037v1
+KW  - 动作生成
+N1  - 对照单次动作预测和多次流采样。动作专家变快多少，整机又变快多少？
+T2  - arXiv
+AN  - arXiv:2612.29037v1
+ER  - 
+
+TY  - UNPB
+TI  - PlanSpan: Learning Adaptive Execution Horizons for Vision-Language-Action Models
+AU  - Aleksandar Krnjaic
+AU  - Guodong Long
+AU  - Dinh Dang Khoa Le
+AU  - Dikai Liu
+PY  - 2026
+UR  - https://arxiv.org/abs/2612.36206v1
+KW  - 动作生成
+N1  - 把何时重新观察作为决策变量。在什么基准上验证，能否外推到桌面抓取？
+T2  - arXiv
+AN  - arXiv:2612.36206v1
+ER  - 
+
+TY  - UNPB
+TI  - NUDGE: Efficient Structured Action Correction for Vision-Language-Action Models under Latency
+AU  - Youngjin Hong
+AU  - Tian Xie
+AU  - Mingen Li
+AU  - Hantao Ye
+AU  - Ross Worobel
+AU  - Houjian Yu
+AU  - Yang Zhao
+AU  - Changhyun Choi
+PY  - 2026
+UR  - https://arxiv.org/abs/2612.38437v1
+KW  - 动作生成
+N1  - 旧动作到达时场景已变，怎样借当前观察做轻量纠偏？核查真机任务数量和延迟设置。
+T2  - arXiv
+AN  - arXiv:2612.38437v1
+ER  - 
+
+TY  - UNPB
+TI  - VIMA: General Robot Manipulation with Multimodal Prompts
+AU  - Yunfan Jiang
+AU  - Agrim Gupta
+AU  - Zichen Zhang
+AU  - Guanzhi Wang
+AU  - Yongqiang Dou
+AU  - Yanjun Chen
+AU  - Li Fei-Fei
+AU  - Anima Anandkumar
+AU  - Yuke Zhu
+AU  - Linxi Fan
+PY  - 2022
+UR  - https://arxiv.org/abs/2210.03094v2
+KW  - 通用 VLA
+N1  - 把目标图像和语言编成多模态提示，和固定自然语言模板有什么差别？
+T2  - arXiv
+AN  - arXiv:2210.03094v2
+ER  - 
+
+TY  - UNPB
+TI  - RT-1: Robotics Transformer for Real-World Control at Scale
+AU  - Anthony Brohan
+AU  - Noah Brown
+AU  - Justice Carbajal
+AU  - Yevgen Chebotar
+AU  - Joseph Dabis
+AU  - Chelsea Finn
+AU  - Keerthana Gopalakrishnan
+AU  - Karol Hausman
+AU  - Alex Herzog
+AU  - Jasmine Hsu
+AU  - Julian Ibarz
+AU  - Brian Ichter
+AU  - Alex Irpan
+AU  - Tomas Jackson
+AU  - Sally Jesmonth
+AU  - Nikhil J Joshi
+AU  - Ryan Julian
+AU  - Dmitry Kalashnikov
+AU  - Yuheng Kuang
+AU  - Isabel Leal
+AU  - Kuang-Huei Lee
+AU  - Sergey Levine
+AU  - Yao Lu
+AU  - Utsav Malla
+AU  - Deeksha Manjunath
+AU  - Igor Mordatch
+AU  - Ofir Nachum
+AU  - Carolina Parada
+AU  - Jodilyn Peralta
+AU  - Emily Perez
+AU  - Karl Pertsch
+AU  - Jornell Quiambao
+AU  - Kanishka Rao
+AU  - Michael Ryoo
+AU  - Grecia Salazar
+AU  - Pannag Sanketi
+AU  - Kevin Sayed
+AU  - Jaspiar Singh
+AU  - Sumedh Sontakke
+AU  - Austin Stone
+AU  - Clayton Tan
+AU  - Huong Tran
+AU  - Vincent Vanhoucke
+AU  - Steve Vega
+AU  - Quan Vuong
+AU  - Fei Xia
+AU  - Ted Xiao
+AU  - Peng Xu
+AU  - Sichun Xu
+AU  - Tianhe Yu
+AU  - Brianna Zitkovich
+PY  - 2022
+UR  - https://arxiv.org/abs/2212.06817v2
+KW  - 通用 VLA
+N1  - 从机器人 Transformer 的图像、指令到离散控制，画出每一步的信息变化。
+T2  - arXiv
+AN  - arXiv:2212.06817v2
+ER  - 
+
+TY  - UNPB
+TI  - PaLM-E: An Embodied Multimodal Language Model
+AU  - Danny Driess
+AU  - Fei Xia
+AU  - Mehdi S. M. Sajjadi
+AU  - Corey Lynch
+AU  - Aakanksha Chowdhery
+AU  - Brian Ichter
+AU  - Ayzaan Wahid
+AU  - Jonathan Tompson
+AU  - Quan Vuong
+AU  - Tianhe Yu
+AU  - Wenlong Huang
+AU  - Yevgen Chebotar
+AU  - Pierre Sermanet
+AU  - Daniel Duckworth
+AU  - Sergey Levine
+AU  - Vincent Vanhoucke
+AU  - Karol Hausman
+AU  - Marc Toussaint
+AU  - Klaus Greff
+AU  - Andy Zeng
+AU  - Igor Mordatch
+AU  - Pete Florence
+PY  - 2023
+UR  - https://arxiv.org/abs/2303.03378v1
+KW  - 通用 VLA
+N1  - 如何把连续感知接入语言模型？理解任务和直接生成低层控制之间还隔了什么？
+T2  - arXiv
+AN  - arXiv:2303.03378v1
+ER  - 
+
+TY  - UNPB
+TI  - RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control
+AU  - Anthony Brohan
+AU  - Noah Brown
+AU  - Justice Carbajal
+AU  - Yevgen Chebotar
+AU  - Xi Chen
+AU  - Krzysztof Choromanski
+AU  - Tianli Ding
+AU  - Danny Driess
+AU  - Avinava Dubey
+AU  - Chelsea Finn
+AU  - Pete Florence
+AU  - Chuyuan Fu
+AU  - Montse Gonzalez Arenas
+AU  - Keerthana Gopalakrishnan
+AU  - Kehang Han
+AU  - Karol Hausman
+AU  - Alexander Herzog
+AU  - Jasmine Hsu
+AU  - Brian Ichter
+AU  - Alex Irpan
+AU  - Nikhil Joshi
+AU  - Ryan Julian
+AU  - Dmitry Kalashnikov
+AU  - Yuheng Kuang
+AU  - Isabel Leal
+AU  - Lisa Lee
+AU  - Tsang-Wei Edward Lee
+AU  - Sergey Levine
+AU  - Yao Lu
+AU  - Henryk Michalewski
+AU  - Igor Mordatch
+AU  - Karl Pertsch
+AU  - Kanishka Rao
+AU  - Krista Reymann
+AU  - Michael Ryoo
+AU  - Grecia Salazar
+AU  - Pannag Sanketi
+AU  - Pierre Sermanet
+AU  - Jaspiar Singh
+AU  - Anikait Singh
+AU  - Radu Soricut
+AU  - Huong Tran
+AU  - Vincent Vanhoucke
+AU  - Quan Vuong
+AU  - Ayzaan Wahid
+AU  - Stefan Welker
+AU  - Paul Wohlhart
+AU  - Jialin Wu
+AU  - Fei Xia
+AU  - Ted Xiao
+AU  - Peng Xu
+AU  - Sichun Xu
+AU  - Tianhe Yu
+AU  - Brianna Zitkovich
+PY  - 2023
+UR  - https://arxiv.org/abs/2307.15818v1
+KW  - 通用 VLA
+N1  - 把机器人动作当词元，互联网知识能迁移到哪些新物体、新语义任务？
+T2  - arXiv
+AN  - arXiv:2307.15818v1
+ER  - 
+
+TY  - UNPB
+TI  - Octo: An Open-Source Generalist Robot Policy
+AU  - Octo Model Team
+AU  - Dibya Ghosh
+AU  - Homer Walke
+AU  - Karl Pertsch
+AU  - Kevin Black
+AU  - Oier Mees
+AU  - Sudeep Dasari
+AU  - Joey Hejna
+AU  - Tobias Kreiman
+AU  - Charles Xu
+AU  - Jianlan Luo
+AU  - You Liang Tan
+AU  - Lawrence Yunliang Chen
+AU  - Pannag Sanketi
+AU  - Quan Vuong
+AU  - Ted Xiao
+AU  - Dorsa Sadigh
+AU  - Chelsea Finn
+AU  - Sergey Levine
+PY  - 2024
+UR  - https://arxiv.org/abs/2405.12213v2
+KW  - 通用 VLA
+N1  - 通用预训练策略适配新传感器和新动作空间需要哪些模块？
+T2  - arXiv
+AN  - arXiv:2405.12213v2
+ER  - 
+
+TY  - UNPB
+TI  - OpenVLA: An Open-Source Vision-Language-Action Model
+AU  - Moo Jin Kim
+AU  - Karl Pertsch
+AU  - Siddharth Karamcheti
+AU  - Ted Xiao
+AU  - Ashwin Balakrishna
+AU  - Suraj Nair
+AU  - Rafael Rafailov
+AU  - Ethan Foster
+AU  - Grace Lam
+AU  - Pannag Sanketi
+AU  - Quan Vuong
+AU  - Thomas Kollar
+AU  - Benjamin Burchfiel
+AU  - Russ Tedrake
+AU  - Dorsa Sadigh
+AU  - Sergey Levine
+AU  - Percy Liang
+AU  - Chelsea Finn
+PY  - 2024
+UR  - https://arxiv.org/abs/2406.09246v3
+KW  - 通用 VLA
+N1  - 拆解视觉编码、语言主干和动作分箱。如何把标准化输出变回指定机器人的动作？
+T2  - arXiv
+AN  - arXiv:2406.09246v3
+ER  - 
+
+TY  - UNPB
+TI  - $π_0$: A Vision-Language-Action Flow Model for General Robot Control
+AU  - Kevin Black
+AU  - Noah Brown
+AU  - Danny Driess
+AU  - Adnan Esmail
+AU  - Michael Equi
+AU  - Chelsea Finn
+AU  - Niccolo Fusai
+AU  - Lachy Groom
+AU  - Karol Hausman
+AU  - Brian Ichter
+AU  - Szymon Jakubczak
+AU  - Tim Jones
+AU  - Liyiming Ke
+AU  - Sergey Levine
+AU  - Adrian Li-Bell
+AU  - Mohith Mothukuri
+AU  - Suraj Nair
+AU  - Karl Pertsch
+AU  - Lucy Xiaoyang Shi
+AU  - James Tanner
+AU  - Quan Vuong
+AU  - Anna Walling
+AU  - Haohuan Wang
+AU  - Ury Zhilinsky
+PY  - 2024
+UR  - https://arxiv.org/abs/2410.24164v4
+KW  - 通用 VLA
+N1  - 在 VLM 后接流匹配动作专家。哪些运算可以按动作块复用？
+T2  - arXiv
+AN  - arXiv:2410.24164v4
+ER  - 
+
+TY  - UNPB
+TI  - CogACT: A Foundational Vision-Language-Action Model for Synergizing Cognition and Action in Robotic Manipulation
+AU  - Qixiu Li
+AU  - Yaobo Liang
+AU  - Zeyu Wang
+AU  - Lin Luo
+AU  - Xi Chen
+AU  - Mozheng Liao
+AU  - Fangyun Wei
+AU  - Yu Deng
+AU  - Sicheng Xu
+AU  - Yizhong Zhang
+AU  - Xiaofan Wang
+AU  - Bei Liu
+AU  - Jianlong Fu
+AU  - Jianmin Bao
+AU  - Dong Chen
+AU  - Yuanchun Shi
+AU  - Jiaolong Yang
+AU  - Baining Guo
+PY  - 2024
+UR  - https://arxiv.org/abs/2411.19650v1
+KW  - 通用 VLA
+N1  - 把认知和动作模块拆开，哪部分执行了迭代去噪？
+T2  - arXiv
+AN  - arXiv:2411.19650v1
+ER  - 
+
+TY  - UNPB
+TI  - What Matters in Building Vision-Language-Action Models for Generalist Robots
+AU  - Xinghang Li
+AU  - Peiyan Li
+AU  - Long Qian
+AU  - Minghuan Liu
+AU  - Dong Wang
+AU  - Jirong Liu
+AU  - Bingyi Kang
+AU  - Xiao Ma
+AU  - Xinlong Wang
+AU  - Di Guo
+AU  - Tao Kong
+AU  - Hanbo Zhang
+AU  - Huaping Liu
+PY  - 2024
+UR  - https://arxiv.org/abs/2412.14058v4
+KW  - 通用 VLA
+N1  - 从训练配方、模块设计和消融的角度检查哪些组件是必要的。
+T2  - arXiv
+AN  - arXiv:2412.14058v4
+ER  - 
+
+TY  - UNPB
+TI  - Fine-Tuning Vision-Language-Action Models: Optimizing Speed and Success
+AU  - Moo Jin Kim
+AU  - Chelsea Finn
+AU  - Percy Liang
+PY  - 2025
+UR  - https://arxiv.org/abs/2502.19645v2
+KW  - 通用 VLA
+N1  - 重点比较并行解码、连续回归、动作块和加入本体状态，相同的大主干能否只改头？
+T2  - arXiv
+AN  - arXiv:2502.19645v2
+ER  - 
+
+TY  - UNPB
+TI  - GR00T N1: An Open Foundation Model for Generalist Humanoid Robots
+AU  - NVIDIA
+AU  - :
+AU  - Johan Bjorck
+AU  - Fernando Castañeda
+AU  - Nikita Cherniadev
+AU  - Xingye Da
+AU  - Runyu Ding
+AU  - Linxi "Jim" Fan
+AU  - Yu Fang
+AU  - Dieter Fox
+AU  - Fengyuan Hu
+AU  - Spencer Huang
+AU  - Joel Jang
+AU  - Zhenyu Jiang
+AU  - Jan Kautz
+AU  - Kaushil Kundalia
+AU  - Lawrence Lao
+AU  - Zhiqi Li
+AU  - Zongyu Lin
+AU  - Kevin Lin
+AU  - Guilin Liu
+AU  - Edith Llontop
+AU  - Loic Magne
+AU  - Ajay Mandlekar
+AU  - Avnish Narayan
+AU  - Soroush Nasiriany
+AU  - Scott Reed
+AU  - You Liang Tan
+AU  - Guanzhi Wang
+AU  - Zu Wang
+AU  - Jing Wang
+AU  - Qi Wang
+AU  - Jiannan Xiang
+AU  - Yuqi Xie
+AU  - Yinzhen Xu
+AU  - Zhenjia Xu
+AU  - Seonghyeon Ye
+AU  - Zhiding Yu
+AU  - Ao Zhang
+AU  - Hao Zhang
+AU  - Yizhou Zhao
+AU  - Ruijie Zheng
+AU  - Yuke Zhu
+PY  - 2025
+UR  - https://arxiv.org/abs/2503.14734v2
+KW  - 通用 VLA
+N1  - 双系统人形机器人模型如何把慢语义理解与快动作生成分开？
+T2  - arXiv
+AN  - arXiv:2503.14734v2
+ER  - 
+
+TY  - UNPB
+TI  - Gemini Robotics: Bringing AI into the Physical World
+AU  - Gemini Robotics Team
+AU  - Saminda Abeyruwan
+AU  - Joshua Ainslie
+AU  - Jean-Baptiste Alayrac
+AU  - Montserrat Gonzalez Arenas
+AU  - Travis Armstrong
+AU  - Ashwin Balakrishna
+AU  - Robert Baruch
+AU  - Maria Bauza
+AU  - Michiel Blokzijl
+AU  - Steven Bohez
+AU  - Konstantinos Bousmalis
+AU  - Anthony Brohan
+AU  - Thomas Buschmann
+AU  - Arunkumar Byravan
+AU  - Serkan Cabi
+AU  - Ken Caluwaerts
+AU  - Federico Casarini
+AU  - Oscar Chang
+AU  - Jose Enrique Chen
+AU  - Xi Chen
+AU  - Hao-Tien Lewis Chiang
+AU  - Krzysztof Choromanski
+AU  - David D'Ambrosio
+AU  - Sudeep Dasari
+AU  - Todor Davchev
+AU  - Coline Devin
+AU  - Norman Di Palo
+AU  - Tianli Ding
+AU  - Adil Dostmohamed
+AU  - Danny Driess
+AU  - Yilun Du
+AU  - Debidatta Dwibedi
+AU  - Michael Elabd
+AU  - Claudio Fantacci
+AU  - Cody Fong
+AU  - Erik Frey
+AU  - Chuyuan Fu
+AU  - Marissa Giustina
+AU  - Keerthana Gopalakrishnan
+AU  - Laura Graesser
+AU  - Leonard Hasenclever
+AU  - Nicolas Heess
+AU  - Brandon Hernaez
+AU  - Alexander Herzog
+AU  - R. Alex Hofer
+AU  - Jan Humplik
+AU  - Atil Iscen
+AU  - Mithun George Jacob
+AU  - Deepali Jain
+AU  - Ryan Julian
+AU  - Dmitry Kalashnikov
+AU  - M. Emre Karagozler
+AU  - Stefani Karp
+AU  - Chase Kew
+AU  - Jerad Kirkland
+AU  - Sean Kirmani
+AU  - Yuheng Kuang
+AU  - Thomas Lampe
+AU  - Antoine Laurens
+AU  - Isabel Leal
+AU  - Alex X. Lee
+AU  - Tsang-Wei Edward Lee
+AU  - Jacky Liang
+AU  - Yixin Lin
+AU  - Sharath Maddineni
+AU  - Anirudha Majumdar
+AU  - Assaf Hurwitz Michaely
+AU  - Robert Moreno
+AU  - Michael Neunert
+AU  - Francesco Nori
+AU  - Carolina Parada
+AU  - Emilio Parisotto
+AU  - Peter Pastor
+AU  - Acorn Pooley
+AU  - Kanishka Rao
+AU  - Krista Reymann
+AU  - Dorsa Sadigh
+AU  - Stefano Saliceti
+AU  - Pannag Sanketi
+AU  - Pierre Sermanet
+AU  - Dhruv Shah
+AU  - Mohit Sharma
+AU  - Kathryn Shea
+AU  - Charles Shu
+AU  - Vikas Sindhwani
+AU  - Sumeet Singh
+AU  - Radu Soricut
+AU  - Jost Tobias Springenberg
+AU  - Rachel Sterneck
+AU  - Razvan Surdulescu
+AU  - Jie Tan
+AU  - Jonathan Tompson
+AU  - Vincent Vanhoucke
+AU  - Jake Varley
+AU  - Grace Vesom
+AU  - Giulia Vezzani
+AU  - Oriol Vinyals
+AU  - Ayzaan Wahid
+AU  - Stefan Welker
+AU  - Paul Wohlhart
+AU  - Fei Xia
+AU  - Ted Xiao
+AU  - Annie Xie
+AU  - Jinyu Xie
+AU  - Peng Xu
+AU  - Sichun Xu
+AU  - Ying Xu
+AU  - Zhuo Xu
+AU  - Yuxiang Yang
+AU  - Rui Yao
+AU  - Sergey Yaroshenko
+AU  - Wenhao Yu
+AU  - Wentao Yuan
+AU  - Jingwei Zhang
+AU  - Tingnan Zhang
+AU  - Allan Zhou
+AU  - Yuxiang Zhou
+PY  - 2025
+UR  - https://arxiv.org/abs/2503.20020v1
+KW  - 通用 VLA
+N1  - 区分具身推理、动作控制和适应不同本体的实验证据。
+T2  - arXiv
+AN  - arXiv:2503.20020v1
+ER  - 
+
+TY  - UNPB
+TI  - $π_{0.5}$: a Vision-Language-Action Model with Open-World Generalization
+AU  - Physical Intelligence
+AU  - Kevin Black
+AU  - Noah Brown
+AU  - James Darpinian
+AU  - Karan Dhabalia
+AU  - Danny Driess
+AU  - Adnan Esmail
+AU  - Michael Equi
+AU  - Chelsea Finn
+AU  - Niccolo Fusai
+AU  - Manuel Y. Galliker
+AU  - Dibya Ghosh
+AU  - Lachy Groom
+AU  - Karol Hausman
+AU  - Brian Ichter
+AU  - Szymon Jakubczak
+AU  - Tim Jones
+AU  - Liyiming Ke
+AU  - Devin LeBlanc
+AU  - Sergey Levine
+AU  - Adrian Li-Bell
+AU  - Mohith Mothukuri
+AU  - Suraj Nair
+AU  - Karl Pertsch
+AU  - Allen Z. Ren
+AU  - Lucy Xiaoyang Shi
+AU  - Laura Smith
+AU  - Jost Tobias Springenberg
+AU  - Kyle Stachowicz
+AU  - James Tanner
+AU  - Quan Vuong
+AU  - Homer Walke
+AU  - Anna Walling
+AU  - Haohuan Wang
+AU  - Lili Yu
+AU  - Ury Zhilinsky
+PY  - 2025
+UR  - https://arxiv.org/abs/2504.16054v1
+KW  - 通用 VLA
+N1  - 开放世界泛化需要什么形式的混合数据和高层子任务监督？
+T2  - arXiv
+AN  - arXiv:2504.16054v1
+ER  - 
+
+TY  - UNPB
+TI  - NORA-1.5: A Vision-Language-Action Model Trained using World Model- and Action-based Preference Rewards
+AU  - Chia-Yu Hung
+AU  - Navonil Majumder
+AU  - Haoyuan Deng
+AU  - Liu Renhang
+AU  - Yankang Ang
+AU  - Amir Zadeh
+AU  - Chuan Li
+AU  - Dorien Herremans
+AU  - Ziwei Wang
+AU  - Soujanya Poria
+PY  - 2025
+UR  - https://arxiv.org/abs/2511.14659v1
+KW  - 通用 VLA
+N1  - 辨认世界模型和动作偏好信号，检查同一 arXiv 编号的原题名。
+T2  - arXiv
+AN  - arXiv:2511.14659v1
+ER  - 
+
+TY  - UNPB
+TI  - $π^{*}_{0.6}$: a VLA That Learns From Experience
+AU  - Physical Intelligence
+AU  - Ali Amin
+AU  - Raichelle Aniceto
+AU  - Ashwin Balakrishna
+AU  - Kevin Black
+AU  - Ken Conley
+AU  - Grace Connors
+AU  - James Darpinian
+AU  - Karan Dhabalia
+AU  - Jared DiCarlo
+AU  - Danny Driess
+AU  - Michael Equi
+AU  - Adnan Esmail
+AU  - Yunhao Fang
+AU  - Chelsea Finn
+AU  - Catherine Glossop
+AU  - Thomas Godden
+AU  - Ivan Goryachev
+AU  - Lachy Groom
+AU  - Hunter Hancock
+AU  - Karol Hausman
+AU  - Gashon Hussein
+AU  - Brian Ichter
+AU  - Szymon Jakubczak
+AU  - Rowan Jen
+AU  - Tim Jones
+AU  - Ben Katz
+AU  - Liyiming Ke
+AU  - Chandra Kuchi
+AU  - Marinda Lamb
+AU  - Devin LeBlanc
+AU  - Sergey Levine
+AU  - Adrian Li-Bell
+AU  - Yao Lu
+AU  - Vishnu Mano
+AU  - Mohith Mothukuri
+AU  - Suraj Nair
+AU  - Karl Pertsch
+AU  - Allen Z. Ren
+AU  - Charvi Sharma
+AU  - Lucy Xiaoyang Shi
+AU  - Laura Smith
+AU  - Jost Tobias Springenberg
+AU  - Kyle Stachowicz
+AU  - Will Stoeckle
+AU  - Alex Swerdlow
+AU  - James Tanner
+AU  - Marcel Torne
+AU  - Quan Vuong
+AU  - Anna Walling
+AU  - Haohuan Wang
+AU  - Blake Williams
+AU  - Sukwon Yoo
+AU  - Lili Yu
+AU  - Ury Zhilinsky
+AU  - Zhiyuan Zhou
+PY  - 2025
+UR  - https://arxiv.org/abs/2511.14759v2
+KW  - 通用 VLA
+N1  - 真机执行失败和人类纠正如何进入后训练？哪些基础设施超出单卡项目的范围？
+T2  - arXiv
+AN  - arXiv:2511.14759v2
+ER  - 
+
+TY  - UNPB
+TI  - RDT2: Exploring the Scaling Limit of UMI Data Towards Zero-Shot Cross-Embodiment Generalization
+AU  - Songming Liu
+AU  - Bangguo Li
+AU  - Kai Ma
+AU  - Lingxuan Wu
+AU  - Hengkai Tan
+AU  - Xiao Ouyang
+AU  - Hang Su
+AU  - Jun Zhu
+PY  - 2026
+UR  - https://arxiv.org/abs/2602.03310v1
+KW  - 通用 VLA
+N1  - 观察手持采集数据的规模化及跨本体迁移，核对零样本验证条件。
+T2  - arXiv
+AN  - arXiv:2602.03310v1
+ER  - 
+
+TY  - UNPB
+TI  - CALVIN: A Benchmark for Language-Conditioned Policy Learning for Long-Horizon Robot Manipulation Tasks
+AU  - Oier Mees
+AU  - Lukas Hermann
+AU  - Erick Rosete-Beas
+AU  - Wolfram Burgard
+PY  - 2021
+UR  - https://arxiv.org/abs/2112.03227v4
+KW  - 数据与评测
+N1  - 长序列语言条件操作怎样定义连续成功？与单条指令终点判定有何不同？
+T2  - arXiv
+AN  - arXiv:2112.03227v4
+ER  - 
+
+TY  - UNPB
+TI  - LIBERO: Benchmarking Knowledge Transfer for Lifelong Robot Learning
+AU  - Bo Liu
+AU  - Yifeng Zhu
+AU  - Chongkai Gao
+AU  - Yihao Feng
+AU  - Qiang Liu
+AU  - Yuke Zhu
+AU  - Peter Stone
+PY  - 2023
+UR  - https://arxiv.org/abs/2306.03310v2
+KW  - 数据与评测
+N1  - 分清四套件、LIBERO-90、终止条件和固定起点，定位本文的 2,000 次试验。
+T2  - arXiv
+AN  - arXiv:2306.03310v2
+ER  - 
+
+TY  - UNPB
+TI  - BridgeData V2: A Dataset for Robot Learning at Scale
+AU  - Homer Walke
+AU  - Kevin Black
+AU  - Abraham Lee
+AU  - Moo Jin Kim
+AU  - Max Du
+AU  - Chongyi Zheng
+AU  - Tony Zhao
+AU  - Philippe Hansen-Estruch
+AU  - Quan Vuong
+AU  - Andre He
+AU  - Vivek Myers
+AU  - Kuan Fang
+AU  - Chelsea Finn
+AU  - Sergey Levine
+PY  - 2023
+UR  - https://arxiv.org/abs/2308.12952v3
+KW  - 数据与评测
+N1  - 场景、物体和技能多样性如何影响迁移？优先补哪类示范？
+T2  - arXiv
+AN  - arXiv:2308.12952v3
+ER  - 
+
+TY  - UNPB
+TI  - Open X-Embodiment: Robotic Learning Datasets and RT-X Models
+AU  - Open X-Embodiment Collaboration
+AU  - Abby O'Neill
+AU  - Abdul Rehman
+AU  - Abhinav Gupta
+AU  - Abhiram Maddukuri
+AU  - Abhishek Gupta
+AU  - Abhishek Padalkar
+AU  - Abraham Lee
+AU  - Acorn Pooley
+AU  - Agrim Gupta
+AU  - Ajay Mandlekar
+AU  - Ajinkya Jain
+AU  - Albert Tung
+AU  - Alex Bewley
+AU  - Alex Herzog
+AU  - Alex Irpan
+AU  - Alexander Khazatsky
+AU  - Anant Rai
+AU  - Anchit Gupta
+AU  - Andrew Wang
+AU  - Andrey Kolobov
+AU  - Anikait Singh
+AU  - Animesh Garg
+AU  - Aniruddha Kembhavi
+AU  - Annie Xie
+AU  - Anthony Brohan
+AU  - Antonin Raffin
+AU  - Archit Sharma
+AU  - Arefeh Yavary
+AU  - Arhan Jain
+AU  - Ashwin Balakrishna
+AU  - Ayzaan Wahid
+AU  - Ben Burgess-Limerick
+AU  - Beomjoon Kim
+AU  - Bernhard Schölkopf
+AU  - Blake Wulfe
+AU  - Brian Ichter
+AU  - Cewu Lu
+AU  - Charles Xu
+AU  - Charlotte Le
+AU  - Chelsea Finn
+AU  - Chen Wang
+AU  - Chenfeng Xu
+AU  - Cheng Chi
+AU  - Chenguang Huang
+AU  - Christine Chan
+AU  - Christopher Agia
+AU  - Chuer Pan
+AU  - Chuyuan Fu
+AU  - Coline Devin
+AU  - Danfei Xu
+AU  - Daniel Morton
+AU  - Danny Driess
+AU  - Daphne Chen
+AU  - Deepak Pathak
+AU  - Dhruv Shah
+AU  - Dieter Büchler
+AU  - Dinesh Jayaraman
+AU  - Dmitry Kalashnikov
+AU  - Dorsa Sadigh
+AU  - Edward Johns
+AU  - Ethan Foster
+AU  - Fangchen Liu
+AU  - Federico Ceola
+AU  - Fei Xia
+AU  - Feiyu Zhao
+AU  - Felipe Vieira Frujeri
+AU  - Freek Stulp
+AU  - Gaoyue Zhou
+AU  - Gaurav S. Sukhatme
+AU  - Gautam Salhotra
+AU  - Ge Yan
+AU  - Gilbert Feng
+AU  - Giulio Schiavi
+AU  - Glen Berseth
+AU  - Gregory Kahn
+AU  - Guangwen Yang
+AU  - Guanzhi Wang
+AU  - Hao Su
+AU  - Hao-Shu Fang
+AU  - Haochen Shi
+AU  - Henghui Bao
+AU  - Heni Ben Amor
+AU  - Henrik I Christensen
+AU  - Hiroki Furuta
+AU  - Homanga Bharadhwaj
+AU  - Homer Walke
+AU  - Hongjie Fang
+AU  - Huy Ha
+AU  - Igor Mordatch
+AU  - Ilija Radosavovic
+AU  - Isabel Leal
+AU  - Jacky Liang
+AU  - Jad Abou-Chakra
+AU  - Jaehyung Kim
+AU  - Jaimyn Drake
+AU  - Jan Peters
+AU  - Jan Schneider
+AU  - Jasmine Hsu
+AU  - Jay Vakil
+AU  - Jeannette Bohg
+AU  - Jeffrey Bingham
+AU  - Jeffrey Wu
+AU  - Jensen Gao
+AU  - Jiaheng Hu
+AU  - Jiajun Wu
+AU  - Jialin Wu
+AU  - Jiankai Sun
+AU  - Jianlan Luo
+AU  - Jiayuan Gu
+AU  - Jie Tan
+AU  - Jihoon Oh
+AU  - Jimmy Wu
+AU  - Jingpei Lu
+AU  - Jingyun Yang
+AU  - Jitendra Malik
+AU  - João Silvério
+AU  - Joey Hejna
+AU  - Jonathan Booher
+AU  - Jonathan Tompson
+AU  - Jonathan Yang
+AU  - Jordi Salvador
+AU  - Joseph J. Lim
+AU  - Junhyek Han
+AU  - Kaiyuan Wang
+AU  - Kanishka Rao
+AU  - Karl Pertsch
+AU  - Karol Hausman
+AU  - Keegan Go
+AU  - Keerthana Gopalakrishnan
+AU  - Ken Goldberg
+AU  - Kendra Byrne
+AU  - Kenneth Oslund
+AU  - Kento Kawaharazuka
+AU  - Kevin Black
+AU  - Kevin Lin
+AU  - Kevin Zhang
+AU  - Kiana Ehsani
+AU  - Kiran Lekkala
+AU  - Kirsty Ellis
+AU  - Krishan Rana
+AU  - Krishnan Srinivasan
+AU  - Kuan Fang
+AU  - Kunal Pratap Singh
+AU  - Kuo-Hao Zeng
+AU  - Kyle Hatch
+AU  - Kyle Hsu
+AU  - Laurent Itti
+AU  - Lawrence Yunliang Chen
+AU  - Lerrel Pinto
+AU  - Li Fei-Fei
+AU  - Liam Tan
+AU  - Linxi "Jim" Fan
+AU  - Lionel Ott
+AU  - Lisa Lee
+AU  - Luca Weihs
+AU  - Magnum Chen
+AU  - Marion Lepert
+AU  - Marius Memmel
+AU  - Masayoshi Tomizuka
+AU  - Masha Itkina
+AU  - Mateo Guaman Castro
+AU  - Max Spero
+AU  - Maximilian Du
+AU  - Michael Ahn
+AU  - Michael C. Yip
+AU  - Mingtong Zhang
+AU  - Mingyu Ding
+AU  - Minho Heo
+AU  - Mohan Kumar Srirama
+AU  - Mohit Sharma
+AU  - Moo Jin Kim
+AU  - Muhammad Zubair Irshad
+AU  - Naoaki Kanazawa
+AU  - Nicklas Hansen
+AU  - Nicolas Heess
+AU  - Nikhil J Joshi
+AU  - Niko Suenderhauf
+AU  - Ning Liu
+AU  - Norman Di Palo
+AU  - Nur Muhammad Mahi Shafiullah
+AU  - Oier Mees
+AU  - Oliver Kroemer
+AU  - Osbert Bastani
+AU  - Pannag R Sanketi
+AU  - Patrick "Tree" Miller
+AU  - Patrick Yin
+AU  - Paul Wohlhart
+AU  - Peng Xu
+AU  - Peter David Fagan
+AU  - Peter Mitrano
+AU  - Pierre Sermanet
+AU  - Pieter Abbeel
+AU  - Priya Sundaresan
+AU  - Qiuyu Chen
+AU  - Quan Vuong
+AU  - Rafael Rafailov
+AU  - Ran Tian
+AU  - Ria Doshi
+AU  - Roberto Martín-Martín
+AU  - Rohan Baijal
+AU  - Rosario Scalise
+AU  - Rose Hendrix
+AU  - Roy Lin
+AU  - Runjia Qian
+AU  - Ruohan Zhang
+AU  - Russell Mendonca
+AU  - Rutav Shah
+AU  - Ryan Hoque
+AU  - Ryan Julian
+AU  - Samuel Bustamante
+AU  - Sean Kirmani
+AU  - Sergey Levine
+AU  - Shan Lin
+AU  - Sherry Moore
+AU  - Shikhar Bahl
+AU  - Shivin Dass
+AU  - Shubham Sonawani
+AU  - Shubham Tulsiani
+AU  - Shuran Song
+AU  - Sichun Xu
+AU  - Siddhant Haldar
+AU  - Siddharth Karamcheti
+AU  - Simeon Adebola
+AU  - Simon Guist
+AU  - Soroush Nasiriany
+AU  - Stefan Schaal
+AU  - Stefan Welker
+AU  - Stephen Tian
+AU  - Subramanian Ramamoorthy
+AU  - Sudeep Dasari
+AU  - Suneel Belkhale
+AU  - Sungjae Park
+AU  - Suraj Nair
+AU  - Suvir Mirchandani
+AU  - Takayuki Osa
+AU  - Tanmay Gupta
+AU  - Tatsuya Harada
+AU  - Tatsuya Matsushima
+AU  - Ted Xiao
+AU  - Thomas Kollar
+AU  - Tianhe Yu
+AU  - Tianli Ding
+AU  - Todor Davchev
+AU  - Tony Z. Zhao
+AU  - Travis Armstrong
+AU  - Trevor Darrell
+AU  - Trinity Chung
+AU  - Vidhi Jain
+AU  - Vikash Kumar
+AU  - Vincent Vanhoucke
+AU  - Vitor Guizilini
+AU  - Wei Zhan
+AU  - Wenxuan Zhou
+AU  - Wolfram Burgard
+AU  - Xi Chen
+AU  - Xiangyu Chen
+AU  - Xiaolong Wang
+AU  - Xinghao Zhu
+AU  - Xinyang Geng
+AU  - Xiyuan Liu
+AU  - Xu Liangwei
+AU  - Xuanlin Li
+AU  - Yansong Pang
+AU  - Yao Lu
+AU  - Yecheng Jason Ma
+AU  - Yejin Kim
+AU  - Yevgen Chebotar
+AU  - Yifan Zhou
+AU  - Yifeng Zhu
+AU  - Yilin Wu
+AU  - Ying Xu
+AU  - Yixuan Wang
+AU  - Yonatan Bisk
+AU  - Yongqiang Dou
+AU  - Yoonyoung Cho
+AU  - Youngwoon Lee
+AU  - Yuchen Cui
+AU  - Yue Cao
+AU  - Yueh-Hua Wu
+AU  - Yujin Tang
+AU  - Yuke Zhu
+AU  - Yunchu Zhang
+AU  - Yunfan Jiang
+AU  - Yunshuang Li
+AU  - Yunzhu Li
+AU  - Yusuke Iwasawa
+AU  - Yutaka Matsuo
+AU  - Zehan Ma
+AU  - Zhuo Xu
+AU  - Zichen Jeff Cui
+AU  - Zichen Zhang
+AU  - Zipeng Fu
+AU  - Zipeng Lin
+PY  - 2023
+UR  - https://arxiv.org/abs/2310.08864v9
+KW  - 数据与评测
+N1  - 不同机器人的状态、频率、动作和图像来源怎样统一？避免混用归一化统计。
+T2  - arXiv
+AN  - arXiv:2310.08864v9
+ER  - 
+
+TY  - UNPB
+TI  - DROID: A Large-Scale In-The-Wild Robot Manipulation Dataset
+AU  - Alexander Khazatsky
+AU  - Karl Pertsch
+AU  - Suraj Nair
+AU  - Ashwin Balakrishna
+AU  - Sudeep Dasari
+AU  - Siddharth Karamcheti
+AU  - Soroush Nasiriany
+AU  - Mohan Kumar Srirama
+AU  - Lawrence Yunliang Chen
+AU  - Kirsty Ellis
+AU  - Peter David Fagan
+AU  - Joey Hejna
+AU  - Masha Itkina
+AU  - Marion Lepert
+AU  - Yecheng Jason Ma
+AU  - Patrick Tree Miller
+AU  - Jimmy Wu
+AU  - Suneel Belkhale
+AU  - Shivin Dass
+AU  - Huy Ha
+AU  - Arhan Jain
+AU  - Abraham Lee
+AU  - Youngwoon Lee
+AU  - Marius Memmel
+AU  - Sungjae Park
+AU  - Ilija Radosavovic
+AU  - Kaiyuan Wang
+AU  - Albert Zhan
+AU  - Kevin Black
+AU  - Cheng Chi
+AU  - Kyle Beltran Hatch
+AU  - Shan Lin
+AU  - Jingpei Lu
+AU  - Jean Mercat
+AU  - Abdul Rehman
+AU  - Pannag R Sanketi
+AU  - Archit Sharma
+AU  - Cody Simpson
+AU  - Quan Vuong
+AU  - Homer Rich Walke
+AU  - Blake Wulfe
+AU  - Ted Xiao
+AU  - Jonathan Heewon Yang
+AU  - Arefeh Yavary
+AU  - Tony Z. Zhao
+AU  - Christopher Agia
+AU  - Rohan Baijal
+AU  - Mateo Guaman Castro
+AU  - Daphne Chen
+AU  - Qiuyu Chen
+AU  - Trinity Chung
+AU  - Jaimyn Drake
+AU  - Ethan Paul Foster
+AU  - Jensen Gao
+AU  - Vitor Guizilini
+AU  - David Antonio Herrera
+AU  - Minho Heo
+AU  - Kyle Hsu
+AU  - Jiaheng Hu
+AU  - Muhammad Zubair Irshad
+AU  - Donovon Jackson
+AU  - Charlotte Le
+AU  - Yunshuang Li
+AU  - Kevin Lin
+AU  - Roy Lin
+AU  - Zehan Ma
+AU  - Abhiram Maddukuri
+AU  - Suvir Mirchandani
+AU  - Daniel Morton
+AU  - Tony Nguyen
+AU  - Abigail O'Neill
+AU  - Rosario Scalise
+AU  - Derick Seale
+AU  - Victor Son
+AU  - Stephen Tian
+AU  - Emi Tran
+AU  - Andrew E. Wang
+AU  - Yilin Wu
+AU  - Annie Xie
+AU  - Jingyun Yang
+AU  - Patrick Yin
+AU  - Yunchu Zhang
+AU  - Osbert Bastani
+AU  - Glen Berseth
+AU  - Jeannette Bohg
+AU  - Ken Goldberg
+AU  - Abhinav Gupta
+AU  - Abhishek Gupta
+AU  - Dinesh Jayaraman
+AU  - Joseph J Lim
+AU  - Jitendra Malik
+AU  - Roberto Martín-Martín
+AU  - Subramanian Ramamoorthy
+AU  - Dorsa Sadigh
+AU  - Shuran Song
+AU  - Jiajun Wu
+AU  - Michael C. Yip
+AU  - Yuke Zhu
+AU  - Thomas Kollar
+AU  - Sergey Levine
+AU  - Chelsea Finn
+PY  - 2024
+UR  - https://arxiv.org/abs/2403.12945v2
+KW  - 数据与评测
+N1  - 从分布式真机采集看标定、任务标注与场景划分的代价。
+T2  - arXiv
+AN  - arXiv:2403.12945v2
+ER  - 
+
+TY  - UNPB
+TI  - RoboCasa: Large-Scale Simulation of Everyday Tasks for Generalist Robots
+AU  - Soroush Nasiriany
+AU  - Abhiram Maddukuri
+AU  - Lance Zhang
+AU  - Adeet Parikh
+AU  - Aaron Lo
+AU  - Abhishek Joshi
+AU  - Ajay Mandlekar
+AU  - Yuke Zhu
+PY  - 2024
+UR  - https://arxiv.org/abs/2406.02523v1
+KW  - 数据与评测
+N1  - 相同目标换成不同厨房时，哪些环境因素需要单独控制？
+T2  - arXiv
+AN  - arXiv:2406.02523v1
+ER  - 
+
+TY  - UNPB
+TI  - LIBERO-PRO: Towards Robust and Fair Evaluation of Vision-Language-Action Models Beyond Memorization
+AU  - Xueyang Zhou
+AU  - Yangming Xu
+AU  - Guiyao Tie
+AU  - Yongchao Chen
+AU  - Guowen Zhang
+AU  - Duanfeng Chu
+AU  - Pan Zhou
+AU  - Lichao Sun
+PY  - 2025
+UR  - https://arxiv.org/abs/2510.03827v2
+KW  - 数据与评测
+N1  - 如何区分记住布局、利用视觉和真正理解指令？列出三个配对干预。
+T2  - arXiv
+AN  - arXiv:2510.03827v2
+ER  - 
+
+TY  - UNPB
+TI  - LIBERO-Plus: In-depth Robustness Analysis of Vision-Language-Action Models
+AU  - Senyu Fei
+AU  - Siyin Wang
+AU  - Junhao Shi
+AU  - Zihao Dai
+AU  - Jikun Cai
+AU  - Pengfang Qian
+AU  - Li Ji
+AU  - Xinzhe He
+AU  - Shiduo Zhang
+AU  - Zhaoye Fei
+AU  - Jinlan Fu
+AU  - Jingjing Gong
+AU  - Xipeng Qiu
+PY  - 2025
+UR  - https://arxiv.org/abs/2510.13626v3
+KW  - 数据与评测
+N1  - 视角、光照、纹理和初始位置发生变化时，哪种扰动会暴露依赖背景的策略？
+T2  - arXiv
+AN  - arXiv:2510.13626v3
+ER  - 
+
+TY  - UNPB
+TI  - LIBERO-Belt: Benchmarking Vision-Language-Action Models When the World Keeps Moving
+AU  - Jinhyung Kim
+AU  - Dowon Kim
+AU  - Jung Min Lee
+AU  - Gunhee Lee
+AU  - Hyunmin Lee
+AU  - Jisung Kim
+AU  - Sihaeng Lee
+AU  - Seung Hwan Kim
+PY  - 2026
+UR  - https://arxiv.org/abs/2612.25945v1
+KW  - 数据与评测
+N1  - 运动中的目标在推理时仍会改变位置。计入真实推理时间后模型排名还能保持吗？
+T2  - arXiv
+AN  - arXiv:2612.25945v1
+ER  - 
+
+TY  - UNPB
+TI  - Vision-Language-Action (VLA) Models: Concepts, Progress, Applications and Challenges
+AU  - Ranjan Sapkota
+AU  - Yang Cao
+AU  - Konstantinos I. Roumeliotis
+AU  - Manoj Karkee
+PY  - 2025
+UR  - https://arxiv.org/abs/2505.04769v2
+KW  - 小模型与端侧
+N1  - 先建立模型、任务和数据的索引，再回原论文核对每项具体指标。
+T2  - arXiv
+AN  - arXiv:2505.04769v2
+ER  - 
+
+TY  - UNPB
+TI  - Efficient Vision-Language-Action Models for Embodied Manipulation: A Systematic Survey
+AU  - Weifan Guan
+AU  - Qinghao Hu
+AU  - Aosheng Li
+AU  - Jian Cheng
+PY  - 2025
+UR  - https://arxiv.org/abs/2510.17111v3
+KW  - 小模型与端侧
+N1  - 按架构、感知、动作和训练推理四条线整理降本方法，选一个能在单卡验证的点。
+T2  - arXiv
+AN  - arXiv:2510.17111v3
+ER  - 
+
+TY  - UNPB
+TI  - TinyVLA: Towards Fast, Data-Efficient Vision-Language-Action Models for Robotic Manipulation
+AU  - Junjie Wen
+AU  - Yichen Zhu
+AU  - Jinming Li
+AU  - Minjie Zhu
+AU  - Kun Wu
+AU  - Zhiyuan Xu
+AU  - Ning Liu
+AU  - Ran Cheng
+AU  - Chaomin Shen
+AU  - Yaxin Peng
+AU  - Feifei Feng
+AU  - Jian Tang
+PY  - 2024
+UR  - https://arxiv.org/abs/2409.12514v5
+KW  - 小模型与端侧
+N1  - 为什么小语言模型配扩散动作头仍可能是十亿级？计入采样次数比较。
+T2  - arXiv
+AN  - arXiv:2409.12514v5
+ER  - 
+
+TY  - UNPB
+TI  - SmolVLA: A Vision-Language-Action Model for Affordable and Efficient Robotics
+AU  - Mustafa Shukor
+AU  - Dana Aubakirova
+AU  - Francesco Capuano
+AU  - Pepijn Kooijmans
+AU  - Steven Palma
+AU  - Adil Zouitine
+AU  - Michel Aractingi
+AU  - Caroline Pascal
+AU  - Martino Russi
+AU  - Andres Marafioti
+AU  - Simon Alibert
+AU  - Matthieu Cord
+AU  - Thomas Wolf
+AU  - Remi Cadene
+PY  - 2025
+UR  - https://arxiv.org/abs/2506.01844v1
+KW  - 小模型与端侧
+N1  - 看多路输入、动作专家与异步执行。哪些算力成本落在语言和视觉主干？
+T2  - arXiv
+AN  - arXiv:2506.01844v1
+ER  - 
+
+TY  - UNPB
+TI  - BitVLA: 1-bit Vision-Language-Action Models for Robotics Manipulation
+AU  - Hongyu Wang
+AU  - Chuyan Xiong
+AU  - Ruiping Wang
+AU  - Xilin Chen
+PY  - 2025
+UR  - https://arxiv.org/abs/2506.07530v2
+KW  - 小模型与端侧
+N1  - 低比特权重与实际推理内核分开看。哪些计算仍以高精度执行？
+T2  - arXiv
+AN  - arXiv:2506.07530v2
+ER  - 
+
+TY  - UNPB
+TI  - EdgeVLA: Efficient Vision-Language-Action Models
+AU  - Paweł Budzianowski
+AU  - Wesley Maa
+AU  - Matthew Freed
+AU  - Jingxiang Mo
+AU  - Winston Hsiao
+AU  - Aaron Xie
+AU  - Tomasz Młoduchowski
+AU  - Viraj Tipnis
+AU  - Benjamin Bolte
+PY  - 2025
+UR  - https://arxiv.org/abs/2507.14049v1
+KW  - 小模型与端侧
+N1  - 保留视觉语言表征时还能从哪些环节节省重复计算？查验端到端延迟定义。
+T2  - arXiv
+AN  - arXiv:2507.14049v1
+ER  - 
+
+TY  - UNPB
+TI  - VLA-Adapter: An Effective Paradigm for Tiny-Scale Vision-Language-Action Model
+AU  - Yihao Wang
+AU  - Pengxiang Ding
+AU  - Lingxiao Li
+AU  - Can Cui
+AU  - Zirui Ge
+AU  - Xinyang Tong
+AU  - Wenxuan Song
+AU  - Han Zhao
+AU  - Wei Zhao
+AU  - Pengxu Hou
+AU  - Siteng Huang
+AU  - Yifan Tang
+AU  - Wenhui Wang
+AU  - Ru Zhang
+AU  - Jianyi Liu
+AU  - Donglin Wang
+PY  - 2025
+UR  - https://arxiv.org/abs/2509.09372v2
+KW  - 小模型与端侧
+N1  - 如何让视觉语言表征影响动作模块？参数高效微调与小体积部署有何差异？
+T2  - arXiv
+AN  - arXiv:2509.09372v2
+ER  - 
+
+TY  - UNPB
+TI  - NanoVLA: Routing Decoupled Vision-Language Understanding for Nano-sized Generalist Robotic Policies
+AU  - Jiahong Chen
+AU  - Jing Wang
+AU  - Long Chen
+AU  - Chuwei Cai
+AU  - Jinghui Lu
+PY  - 2025
+UR  - https://arxiv.org/abs/2510.25122v1
+KW  - 小模型与端侧
+N1  - 考察感知、语言解耦与路由机制，查阅目标硬件、实际频率和能耗。
+T2  - arXiv
+AN  - arXiv:2510.25122v1
+ER  - 
+
+TY  - UNPB
+TI  - LiteVLA-Edge: Quantized On-Device Multimodal Control for Embedded Robotics
+AU  - Justin Williams
+AU  - Kishor Datta Gupta
+AU  - Roy George
+AU  - Mrinmoy Sarkar
+PY  - 2026
+UR  - https://arxiv.org/abs/2603.03380v1
+KW  - 小模型与端侧
+N1  - Jetson 上量化、运行时和完整延迟链路能否同时说明控制质量？
+T2  - arXiv
+AN  - arXiv:2603.03380v1
+ER  - 
+
+TY  - UNPB
+TI  - XS-VLA: Teaching Tiny Vision-Language-Action Models with Spatial Supervision and Demonstration Conditioning
+AU  - Iok Tong Lei
+AU  - Ying Jie Yap
+AU  - Wei Huang
+AU  - Qingchen Xie
+AU  - Qianzhi Li
+AU  - Yujie Zhang
+AU  - Xiaolong Liu
+AU  - Zhidong Deng
+PY  - 2026
+UR  - https://arxiv.org/abs/2607.04171v5
+KW  - 小模型与端侧
+N1  - 训练时增加空间教师与示范条件，推理却去掉它们。对照本文的训练专用辅助头。
+T2  - arXiv
+AN  - arXiv:2607.04171v5
+ER  - 
+
+TY  - UNPB
+TI  - Reducing Temporal Redundancy for Efficient Vision-Language-Action Inference
+AU  - Yuzhou Wu
+AU  - Yuxin Zheng
+AU  - Muchun Niu
+AU  - Yishan Yang
+AU  - Tianhao Liu
+AU  - hanwen kang
+AU  - Jiajian Jing
+AU  - Linfeng Zhang
+AU  - Chuan Wen
+PY  - 2026
+UR  - https://arxiv.org/abs/2607.12287v1
+KW  - 小模型与端侧
+N1  - 静止区域能复用哪些图块？在夹爪快速移动时复用会迟多久？
+T2  - arXiv
+AN  - arXiv:2607.12287v1
+ER  - 
+
+TY  - UNPB
+TI  - ROS2SmolVLA: Enabling Small Vision-Language-Action Models for Integration into Industrial-Grade Lightweight Robots
+AU  - Nils Mandischer
+AU  - Noah Böckmann
+AU  - Ludwig Holl
+AU  - Lars Mikelsons
+PY  - 2026
+UR  - https://arxiv.org/abs/2608.23320v1
+KW  - 小模型与端侧
+N1  - 从控制架构看模型部署和工业集成还隔着哪些接口、调度与验证？
+T2  - arXiv
+AN  - arXiv:2608.23320v1
+ER  - 
+
+TY  - UNPB
+TI  - PredVLA: Predictive Sensorimotor Modeling for Sub-Million-Parameter Robot Manipulation
+AU  - Hiroki Sawada
+AU  - Shunichi Kasahara
+PY  - 2026
+UR  - https://arxiv.org/abs/2608.26673v2
+KW  - 小模型与端侧
+N1  - 0.68M 指可训练部分。把冻结的 ResNet 和语句编码器加回来，再区分三套件和四套件。
+T2  - arXiv
+AN  - arXiv:2608.26673v2
+ER  - 
+
+TY  - UNPB
+TI  - MINERVA: How Small Can a Manipulation Policy Be and Still Solve LIBERO?
+AU  - Kohei Sendai
+AU  - Tatsuya Matsushima
+AU  - Yusuke Iwasawa
+PY  - 2026
+UR  - https://arxiv.org/abs/2609.03715v1
+KW  - 小模型与端侧
+N1  - 0.54M 操作策略用的是任务 ID。为什么能研究控制容量，却不能直接替代自然语言理解？
+T2  - arXiv
+AN  - arXiv:2609.03715v1
+ER  - 
+
+TY  - UNPB
+TI  - Parvulus: A 10M-Scale World Action Model for Robot Manipulation
+AU  - Abdullah Ali Sivas
+AU  - Peter Cho-Ho Lam
+AU  - Zirui Zhou
+AU  - Yong Zhang
+PY  - 2026
+UR  - https://arxiv.org/abs/2611.37870v1
+KW  - 小模型与端侧
+N1  - 9.9M 操作策略配预编码的 T5 文本。标准 LIBERO 和结构扰动下的差距有多大？
+T2  - arXiv
+AN  - arXiv:2611.37870v1
+ER  - 
+
+TY  - UNPB
+TI  - When Does a Small VLA Pay Off? A Controlled Study of SmolVLA, Diffusion Policy and ACT on PushT and ALOHA
+AU  - Aniello Raffaele Patrone
+PY  - 2026
+UR  - https://arxiv.org/abs/2612.05650v2
+KW  - 小模型与端侧
+N1  - 固定更新次数和固定训练算力时，SmolVLA、ACT 与 Diffusion Policy 的比较有何变化？
+T2  - arXiv
+AN  - arXiv:2612.05650v2
+ER  - 
+
+TY  - UNPB
+TI  - Edge-Expert VLA: Efficient Multi-View Integration for Vision-Language-Action Models
+AU  - Sohyun An
+AU  - Jieyu Lin
+AU  - Anxhelo Diko
+AU  - Ziyun Li
+AU  - Vikas Natesh
+AU  - Gianmarco Ottavi
+AU  - Ennio Salemi
+AU  - Cho-Jui Hsieh
+AU  - Yuchen Cui
+AU  - Chiao Liu
+AU  - Barbara De Salvo
+AU  - Stefano Ambrogio
+PY  - 2026
+UR  - https://arxiv.org/abs/2612.15996v1
+KW  - 小模型与端侧
+N1  - 多加一个相机要多算多少？比较共享主干与给附加相机配置轻量专家。
+T2  - arXiv
+AN  - arXiv:2612.15996v1
+ER  - 
+
+TY  - UNPB
+TI  - BitVLA on an Edge FPGA: Ternary Vision-Language-Action Inference End to End
+AU  - Sangram Rout
+PY  - 2026
+UR  - https://arxiv.org/abs/2612.23092v1
+KW  - 小模型与端侧
+N1  - 分清板上实测耗时和仿真器闭环得分。相对加速很大时绝对速度够不够？
+T2  - arXiv
+AN  - arXiv:2612.23092v1
+ER  - 
+
+TY  - UNPB
+TI  - Where Low-Bit VLA Policies Fail: Layer Isolation and Conditional Recovery on LIBERO-Spatial
+AU  - Khagendra Khatri
+AU  - Moayed Daniel Daneshyari
+PY  - 2026
+UR  - https://arxiv.org/abs/2612.35884v1
+KW  - 小模型与端侧
+N1  - 量化某层和保护某层是不同实验，先排查动作输出层、夹爪阈值和饱和。
+T2  - arXiv
+AN  - arXiv:2612.35884v1
+ER  - 
+
+TY  - UNPB
+TI  - Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture
+AU  - Mahmoud Assran
+AU  - Quentin Duval
+AU  - Ishan Misra
+AU  - Piotr Bojanowski
+AU  - Pascal Vincent
+AU  - Michael Rabbat
+AU  - Yann LeCun
+AU  - Nicolas Ballas
+PY  - 2023
+UR  - https://arxiv.org/abs/2301.08243v3
+KW  - JEPA 与世界模型
+N1  - 从可见上下文预测目标图块的表征。哪些区域进上下文网络，目标编码器怎样更新？
+T2  - arXiv
+AN  - arXiv:2301.08243v3
+ER  - 
+
+TY  - UNPB
+TI  - Revisiting Feature Prediction for Learning Visual Representations from Video
+AU  - Adrien Bardes
+AU  - Quentin Garrido
+AU  - Jean Ponce
+AU  - Xinlei Chen
+AU  - Michael Rabbat
+AU  - Yann LeCun
+AU  - Mahmoud Assran
+AU  - Nicolas Ballas
+PY  - 2024
+UR  - https://arxiv.org/abs/2404.08471v1
+KW  - JEPA 与世界模型
+N1  - 把图像遮挡延伸到时空区域。掩码视频表征学习与只许看到过去的预测有何不同？
+T2  - arXiv
+AN  - arXiv:2404.08471v1
+ER  - 
+
+TY  - UNPB
+TI  - DINO-WM: World Models on Pre-trained Visual Features enable Zero-shot Planning
+AU  - Gaoyue Zhou
+AU  - Hengkai Pan
+AU  - Yann LeCun
+AU  - Lerrel Pinto
+PY  - 2024
+UR  - https://arxiv.org/abs/2411.04983v2
+KW  - JEPA 与世界模型
+N1  - 冻结预训练视觉特征，只学习动作如何改变未来特征。规划时如何对齐目标图？
+T2  - arXiv
+AN  - arXiv:2411.04983v2
+ER  - 
+
+TY  - UNPB
+TI  - ACT-JEPA: Novel Joint-Embedding Predictive Architecture for Efficient Policy Representation Learning
+AU  - Aleksandar Vujinovic
+AU  - Aleksandar Kovacevic
+PY  - 2025
+UR  - https://arxiv.org/abs/2501.14622v5
+KW  - JEPA 与世界模型
+N1  - 动作与潜在观测序列共同学习。哪些辅助模块部署时可以删除？
+T2  - arXiv
+AN  - arXiv:2501.14622v5
+ER  - 
+
+TY  - UNPB
+TI  - V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning
+AU  - Mido Assran
+AU  - Adrien Bardes
+AU  - David Fan
+AU  - Quentin Garrido
+AU  - Russell Howes
+AU  - Mojtaba
+AU  - Komeili
+AU  - Matthew Muckley
+AU  - Ammar Rizvi
+AU  - Claire Roberts
+AU  - Koustuv Sinha
+AU  - Artem Zholus
+AU  - Sergio Arnaud
+AU  - Abha Gejji
+AU  - Ada Martin
+AU  - Francois Robert Hogan
+AU  - Daniel Dugas
+AU  - Piotr Bojanowski
+AU  - Vasil Khalidov
+AU  - Patrick Labatut
+AU  - Francisco Massa
+AU  - Marc Szafraniec
+AU  - Kapil Krishnakumar
+AU  - Yong Li
+AU  - Xiaodong Ma
+AU  - Sarath Chandar
+AU  - Franziska Meier
+AU  - Yann LeCun
+AU  - Michael Rabbat
+AU  - Nicolas Ballas
+PY  - 2025
+UR  - https://arxiv.org/abs/2506.09985v1
+KW  - JEPA 与世界模型
+N1  - 分开看视频自监督预训练、带动作的后训练、图像目标规划和实际机械臂评测。
+T2  - arXiv
+AN  - arXiv:2506.09985v1
+ER  - 
+
+TY  - UNPB
+TI  - LeJEPA: Provable and Scalable Self-Supervised Learning Without the Heuristics
+AU  - Randall Balestriero
+AU  - Yann LeCun
+PY  - 2025
+UR  - https://arxiv.org/abs/2511.08544v3
+KW  - JEPA 与世界模型
+N1  - 为什么要约束表示分布？SIGReg 与批内负例、教师动量分别有何不同？
+T2  - arXiv
+AN  - arXiv:2511.08544v3
+ER  - 
+
+TY  - UNPB
+TI  - V-JEPA 2.1: Unlocking Dense Features in Video Self-Supervised Learning
+AU  - Lorenzo Mur-Labadia
+AU  - Matthew Muckley
+AU  - Amir Bar
+AU  - Mido Assran
+AU  - Koustuv Sinha
+AU  - Mike Rabbat
+AU  - Yann LeCun
+AU  - Nicolas Ballas
+AU  - Adrien Bardes
+PY  - 2026
+UR  - https://arxiv.org/abs/2603.14482v3
+KW  - JEPA 与世界模型
+N1  - 密集表征如何影响物体边界、深度和抓取？查证空间信息与模型体量的代价。
+T2  - arXiv
+AN  - arXiv:2603.14482v3
+ER  - 
+
+TY  - UNPB
+TI  - LeWorldModel: Stable End-to-End Joint-Embedding Predictive Architecture from Pixels
+AU  - Lucas Maes
+AU  - Quentin Le Lidec
+AU  - Damien Scieur
+AU  - Yann LeCun
+AU  - Randall Balestriero
+PY  - 2026
+UR  - https://arxiv.org/abs/2603.19312v3
+KW  - JEPA 与世界模型
+N1  - 小型端到端像素世界模型如何联合学习预测和防塌缩？论文的单卡是什么硬件？
+T2  - arXiv
+AN  - arXiv:2603.19312v3
+ER  - 
+
+TY  - UNPB
+TI  - Temporally Centered SIGReg Improves LeWorldModel Representations for Robot Policy Learning
+AU  - Chang Liu
+AU  - Fei Suo
+AU  - Yanzhou Jin
+AU  - Zeyu Ping
+AU  - Yusuke Iwasawa
+AU  - Yutaka Matsuo
+AU  - Yaonan Zhu
+PY  - 2026
+UR  - https://arxiv.org/abs/2607.26924v3
+KW  - JEPA 与世界模型
+N1  - 同一场景持续背景与短期动作变化争夺表征容量，时间中心化改善了什么？
+T2  - arXiv
+AN  - arXiv:2607.26924v3
+ER  - 
+
+TY  - UNPB
+TI  - JEPA-WAM: Learning Vision-Language-Action Policies with Joint-Embedding World Modeling
+AU  - Yihan Lin
+AU  - Jiawei He
+AU  - Shifeng Bao
+AU  - Chen Zhao
+AU  - Yang Li
+AU  - Xiaobo Wang
+AU  - Yan Wang
+AU  - Cheng Chi
+AU  - Jing Zhang
+PY  - 2026
+UR  - https://arxiv.org/abs/2608.09381v1
+KW  - JEPA 与世界模型
+N1  - 研究共享预测器耦合动作与状态转移。读论文时按编号区分同名工作。
+T2  - arXiv
+AN  - arXiv:2608.09381v1
+ER  - 
+
+TY  - UNPB
+TI  - JEPA-WAM: Connecting Generated Visual Instructions to World Action Models through JEPA Latent Representations
+AU  - Tianbin Liu
+AU  - Jian Zhu
+AU  - Taiyi Su
+AU  - Jianjun Zhang
+AU  - Chong Ma
+AU  - Zitai Huang
+AU  - Yi Xu
+PY  - 2026
+UR  - https://arxiv.org/abs/2609.20277v1
+KW  - JEPA 与世界模型
+N1  - 另一篇同名工作把生成的视觉指令接入潜空间，如何排除只靠当前场景完成任务？
+T2  - arXiv
+AN  - arXiv:2609.20277v1
+ER  - 
+
+TY  - UNPB
+TI  - La-JEPA: Compact Robot Policies with Latent World Modeling
+AU  - Mateo Clémente
+AU  - George Z. Xue
+AU  - Amin Abyaneh
+AU  - Liheng Ma
+AU  - Rui Heng Yang
+AU  - Tongtong Cao
+AU  - Zhanguang Zhang
+AU  - Yingxue Zhang
+PY  - 2026
+UR  - https://arxiv.org/abs/2611.08156v2
+KW  - JEPA 与世界模型
+N1  - 比较轻量策略与包含冻结 V-JEPA 编码器的完整部署开销，检验去掉未来分支后的行为。
+T2  - arXiv
+AN  - arXiv:2611.08156v2
+ER  - 
+
+TY  - UNPB
+TI  - Boosting Compositional Generalization in VLAs with World Understanding from JEPA
+AU  - Miao Jin
+AU  - Xin Zhou
+AU  - Zhaoyang Shi
+AU  - Xinzhu Dong
+AU  - Wuxuan Gong
+AU  - Chen Wei
+AU  - Xiaobo Liu
+AU  - Guoping Du
+AU  - Jitong Huo
+AU  - Pengbo Wang
+AU  - Weiran Xu
+PY  - 2026
+UR  - https://arxiv.org/abs/2612.33834v1
+KW  - JEPA 与世界模型
+N1  - 给动作专家输入近期观察的表征，怎样区别单纯延长历史和使用预训练世界知识？
+T2  - arXiv
+AN  - arXiv:2612.33834v1
+ER  - 
+
+TY  - UNPB
+TI  - Roll-JEPA: Compressing the World Without Losing Control
+AU  - Fan Yang
+AU  - Yuting Su
+AU  - Yuncheng You
+AU  - Zesen Gan
+AU  - Fugui Fan
+AU  - Ningyuan Zhao
+AU  - Xiaobo Wang
+AU  - Peiguang Jing
+PY  - 2026
+UR  - https://arxiv.org/abs/2612.37438v2
+KW  - JEPA 与世界模型
+N1  - 压缩潜空间之后还能控制什么？解释主成分方差与控制必要信息的区别。
+T2  - arXiv
+AN  - arXiv:2612.37438v2
+ER  - 
+
+TY  - UNPB
+TI  - MV-JEPA: A World Model for Planning across Observation Conditions
+AU  - Kaibo Xiang
+AU  - Qingfeng Liu
+PY  - 2026
+UR  - https://arxiv.org/abs/2612.39254v1
+KW  - JEPA 与世界模型
+N1  - 目标图来自另一机位或光照时，为什么跨视角预测比简单混合双视角值得测？
+T2  - arXiv
+AN  - arXiv:2612.39254v1
+ER  - 
+
+TY  - UNPB
+TI  - Beyond Representation Collapse: How Action Learning Reshapes JEPA Features for Robot Manipulation
+AU  - Kunyi Tang
+AU  - Shupei Gong
+AU  - Haojie Zhang
+AU  - Jing Wang
+AU  - Shuailong Mou
+AU  - Jun Wu
+AU  - Qiuguo Zhu
+PY  - 2026
+UR  - https://arxiv.org/abs/2612.39328v1
+KW  - JEPA 与世界模型
+N1  - 特征离高斯更近、有效秩更高是否一定带来更高操作成功率？把它当作本机实验的反例阅读。
+T2  - arXiv
+AN  - arXiv:2612.39328v1
+ER  - 
+
+TY  - UNPB
+TI  - Autonomous Industrial Assembly using Force, Torque, and RGB-D sensing
+AU  - James Watson
+AU  - Austin Miller
+AU  - Nikolaus Correll
+PY  - 2020
+UR  - https://arxiv.org/abs/2002.02580v1
+KW  - 工业现场
+N1  - 接插件插入遇到卡滞，RGB-D 和腕部力矩能分别排除哪些错误？把它作为学习策略的工程基线。
+T2  - arXiv
+AN  - arXiv:2002.02580v1
+ER  - 
+
+TY  - UNPB
+TI  - A Factory-Floor Deployment Case Study of VLA Pipelines for Industrial Packaging Task: Workflow, Failures, and Lessons
+AU  - Brian Zhu
+AU  - Philipp Schmitt
+AU  - Philine Meister
+AU  - Lukas Gensler
+AU  - Momen Khalil
+AU  - Emmanuele Poggi
+AU  - Johannes Hechtl
+AU  - Carsten Braunroth
+AU  - Kai Wurm
+AU  - Gokul Narayanan
+AU  - Eugen Solowjow
+AU  - Georg von Wichert
+AU  - Andre Scholz
+AU  - Felix Albrecht
+AU  - Maxmillian Metzner
+PY  - 2026
+UR  - https://arxiv.org/abs/2605.27461v1
+KW  - 工业现场
+N1  - 透明袋包装中“抓到”与“可封箱”差在哪里？按失败类型重排数据采集，核对条件分母。
+T2  - arXiv
+AN  - arXiv:2605.27461v1
+ER  - 
+
+TY  - UNPB
+TI  - Learning-augmented robotic automation for real-world manufacturing
+AU  - Yunho Kim
+AU  - Quan Nguyen
+AU  - Taewhan Kim
+AU  - Young Jin Heo
+AU  - Joonho Lee
+PY  - 2026
+UR  - https://arxiv.org/abs/2604.22235v2
+KW  - 工业现场
+N1  - 在 108 台电机上，为什么 322/324 这个动作级成功率不能当成每件产品一次合格率？把人工返工时间也列入表。
+T2  - arXiv
+AN  - arXiv:2604.22235v2
+ER  - 
+
+TY  - UNPB
+TI  - Assembly-JEPA: Using World Models for Fine-Grained Industrial Image Verification
+AU  - Michael Hollmer
+AU  - Andreas Fischer
+PY  - 2026
+UR  - https://arxiv.org/abs/2611.30530v1
+KW  - 工业现场
+N1  - 从前后图判断装配是否正确，为什么“正确位置但状态没变”的负例更有说服力？区分合成数据、验证集和现场漏检率。
+T2  - arXiv
+AN  - arXiv:2611.30530v1
+ER  - 
+
+TY  - UNPB
+TI  - Vision-Language Grounded Task-Context-Aware Imitation Learning for Robotic Disassembly
+AU  - Jeon Ho Kang
+AU  - Igal Tamarkin
+AU  - Ethan Niu
+AU  - Ian Novales
+AU  - Satyandra K. Gupta
+PY  - 2026
+UR  - https://arxiv.org/abs/2609.17714v1
+KW  - 工业现场
+N1  - 拆解到中间状态时，如何区分当前物体和当前工序？追问同一画面不同指令的任务成功率。
+T2  - arXiv
+AN  - arXiv:2609.17714v1
+ER  - 
+
+TY  - UNPB
+TI  - Online Monitoring Framework for Automotive Time Series Data using JEPA Embeddings
+AU  - Alexander Fertig
+AU  - Karthikeyan Chandra Sekaran
+AU  - Lakshman Balasubramanian
+AU  - Michael Botsch
+PY  - 2026
+UR  - https://arxiv.org/abs/2602.09985v2
+KW  - 工业现场
+N1  - 从汽车时序迁移到关节和电流前，哪些变量、采样偏差和阈值需要重新标定？
+T2  - arXiv
+AN  - arXiv:2602.09985v2
+ER  - 

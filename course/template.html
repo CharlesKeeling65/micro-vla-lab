@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src 'self' file:; img-src 'self' file: data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<meta name="description" content="从一次机器人双摄抓放学习 VLA、JEPA、单卡训练和端侧部署。可交互的中文研究笔记和仿真实测。">
+<title>MicroVLA · 具身智能实验课</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<a class="skip" href="#main" onclick="event.preventDefault();document.getElementById('main').focus()">跳至正文</a>
+<header>
+  <div class="bar">
+    <button type="button" id="menu" aria-controls="sidebar" aria-expanded="false" aria-label="课程目录">☰</button>
+    <a href="#home" class="wordmark" aria-label="返回课程首页">
+      <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="var(--teal)"/>
+        <path d="M7 32h14M13.5 30v-7l-4-5 10-10 10 8v5m-4.5 4.5v-4h9v4" stroke="var(--paper)" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="10" cy="18" r="4.4" fill="var(--teal)" stroke="var(--paper)" stroke-width="2.1"/>
+        <circle cx="20" cy="8.8" r="2.7" fill="var(--paper)"/><rect x="26" y="28" width="7" height="6" rx="1" fill="var(--bright)"/>
+      </svg>
+      MicroVLA <span>具身智能实验课</span>
+    </a>
+    <a class="toplink" target="_blank" rel="noopener" href="https://github.com/CharlesKeeling65/micro-vla-lab">GitHub ↗</a>
+    <a class="toplink" href="https://openreview.net/forum?id=hpx4c5nDsy" target="_blank" rel="noopener">论文页 ↗</a>
+    <button type="button" id="theme" title="切换明暗" aria-label="切换明暗">◐</button>
+  </div>
+</header>
+<div id="veil" hidden></div>
+<div class="layout">
+  <nav id="sidebar" aria-label="课程目录"></nav>
+  <main id="main" tabindex="-1"><noscript>这里的图表需要 JavaScript。你也可以阅读 <a href="README.md">Markdown 导航</a>。</noscript></main>
+</div>
+<script type="application/json" id="data">@@DATA@@</script>
+<script>@@APP@@</script>
+</body>
+</html>

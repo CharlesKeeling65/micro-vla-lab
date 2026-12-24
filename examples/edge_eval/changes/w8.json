@@ -1,0 +1,111 @@
+{
+ "a": "runs/edge_eval/fp32",
+ "b": "runs/edge_eval/w8",
+ "n_all_a": 200,
+ "n_all_b": 200,
+ "protocol_differences": {
+  "graph_sha256": [
+   "258faffa95ea74b04539be5f30e01bbafbb892150d9cfbac879f19b546425f36",
+   "885ee642b084fb2b20820ce8ea4f897146959a4e052bac5c1d7fb30b2d7148b8"
+  ]
+ },
+ "matching_initial_hashes": {
+  "init_file_state": 200,
+  "nullspace": 200,
+  "settled_observation": 196,
+  "comparable": 200,
+  "missing": 0
+ },
+ "overall": {
+  "n": 200,
+  "a_wins": 187,
+  "b_wins": 190,
+  "both_fail": 7,
+  "both_win": 184,
+  "a_only": 3,
+  "b_only": 6,
+  "delta_b_minus_a": 0.015,
+  "descriptive_task_bootstrap95": [
+   -0.01,
+   0.04
+  ],
+  "exploratory_p_mcnemar_exact": 0.5078125
+ },
+ "per_suite": {
+  "spatial": {
+   "n": 50,
+   "a_wins": 49,
+   "b_wins": 49,
+   "both_fail": 0,
+   "both_win": 48,
+   "a_only": 1,
+   "b_only": 1,
+   "delta_b_minus_a": 0.0,
+   "descriptive_task_bootstrap95": [
+    -0.06,
+    0.06
+   ],
+   "exploratory_p_mcnemar_exact": 1.0
+  },
+  "object": {
+   "n": 50,
+   "a_wins": 49,
+   "b_wins": 49,
+   "both_fail": 1,
+   "both_win": 49,
+   "a_only": 0,
+   "b_only": 0,
+   "delta_b_minus_a": 0.0,
+   "descriptive_task_bootstrap95": [
+    0.0,
+    0.0
+   ],
+   "exploratory_p_mcnemar_exact": 1.0
+  },
+  "goal": {
+   "n": 50,
+   "a_wins": 44,
+   "b_wins": 47,
+   "both_fail": 2,
+   "both_win": 43,
+   "a_only": 1,
+   "b_only": 4,
+   "delta_b_minus_a": 0.06,
+   "descriptive_task_bootstrap95": [
+    0.0,
+    0.12
+   ],
+   "exploratory_p_mcnemar_exact": 0.375
+  },
+  "ten": {
+   "n": 50,
+   "a_wins": 45,
+   "b_wins": 45,
+   "both_fail": 4,
+   "both_win": 44,
+   "a_only": 1,
+   "b_only": 1,
+   "delta_b_minus_a": 0.0,
+   "descriptive_task_bootstrap95": [
+    -0.06,
+    0.06
+   ],
+   "exploratory_p_mcnemar_exact": 1.0
+  }
+ },
+ "identical_initial": {
+  "n": 196,
+  "a_wins": 183,
+  "b_wins": 186,
+  "both_fail": 7,
+  "both_win": 180,
+  "a_only": 3,
+  "b_only": 6,
+  "delta_b_minus_a": 0.015306122448979591,
+  "descriptive_task_bootstrap95": [
+   -0.01015228426395939,
+   0.04081632653061224
+  ],
+  "exploratory_p_mcnemar_exact": 0.5078125
+ }
+}

@@ -1,0 +1,713 @@
+{
+ "complete_2000": false,
+ "overall": {
+  "episodes": 200,
+  "successes": 145,
+  "success_rate": 0.725,
+  "wilson95": [
+   0.6593166058798846,
+   0.7822029971190819
+  ],
+  "mean_steps": 276.845,
+  "steps": 55369,
+  "queries": 3555
+ },
+ "per_suite": {
+  "spatial": {
+   "episodes": 50,
+   "successes": 35,
+   "success_rate": 0.7,
+   "wilson95": [
+    0.5624964942316114,
+    0.8089644656969429
+   ],
+   "mean_steps": 262.76,
+   "steps": 13138,
+   "queries": 846
+  },
+  "object": {
+   "episodes": 50,
+   "successes": 45,
+   "success_rate": 0.9,
+   "wilson95": [
+    0.7863976845138676,
+    0.956524235343241
+   ],
+   "mean_steps": 194.8,
+   "steps": 9740,
+   "queries": 631
+  },
+  "goal": {
+   "episodes": 50,
+   "successes": 43,
+   "success_rate": 0.86,
+   "wilson95": [
+    0.7381380617631021,
+    0.9304916661082956
+   ],
+   "mean_steps": 190.12,
+   "steps": 9506,
+   "queries": 618
+  },
+  "ten": {
+   "episodes": 50,
+   "successes": 22,
+   "success_rate": 0.44,
+   "wilson95": [
+    0.31162199120253675,
+    0.576939720818897
+   ],
+   "mean_steps": 459.7,
+   "steps": 22985,
+   "queries": 1460
+  }
+ },
+ "per_task": [
+  {
+   "suite": "goal",
+   "task_index": 0,
+   "language": "open the middle drawer of the cabinet",
+   "episodes": 5,
+   "successes": 5,
+   "success_rate": 1.0,
+   "wilson95": [
+    0.5655175313406071,
+    1.0
+   ],
+   "mean_steps": 130,
+   "steps": 650,
+   "queries": 43
+  },
+  {
+   "suite": "goal",
+   "task_index": 1,
+   "language": "put the bowl on the stove",
+   "episodes": 5,
+   "successes": 5,
+   "success_rate": 1.0,
+   "wilson95": [
+    0.5655175313406071,
+    1.0
+   ],
+   "mean_steps": 88.4,
+   "steps": 442,
+   "queries": 30
+  },
+  {
+   "suite": "goal",
+   "task_index": 2,
+   "language": "put the wine bottle on top of the cabinet",
+   "episodes": 5,
+   "successes": 5,
+   "success_rate": 1.0,
+   "wilson95": [
+    0.5655175313406071,
+    1.0
+   ],
+   "mean_steps": 93.8,
+   "steps": 469,
+   "queries": 32
+  },
+  {
+   "suite": "goal",
+   "task_index": 3,
+   "language": "open the top drawer and put the bowl inside",
+   "episodes": 5,
+   "successes": 4,
+   "success_rate": 0.8,
+   "wilson95": [
+    0.375534627029995,
+    0.9637758917743693
+   ],
+   "mean_steps": 335.8,
+   "steps": 1679,
+   "queries": 107
+  },
+  {
+   "suite": "goal",
+   "task_index": 4,
+   "language": "put the bowl on top of the cabinet",
+   "episodes": 5,
+   "successes": 5,
+   "success_rate": 1.0,
+   "wilson95": [
+    0.5655175313406071,
+    1.0
+   ],
+   "mean_steps": 101.4,
+   "steps": 507,
+   "queries": 34
+  },
+  {
+   "suite": "goal",
+   "task_index": 5,
+   "language": "push the plate to the front of the stove",
+   "episodes": 5,
+   "successes": 5,
+   "success_rate": 1.0,
+   "wilson95": [
+    0.5655175313406071,
+    1.0
+   ],
+   "mean_steps": 141,
+   "steps": 705,
+   "queries": 47
+  },
+  {
+   "suite": "goal",
+   "task_index": 6,
+   "language": "put the cream cheese in the bowl",
+   "episodes": 5,
+   "successes": 2,
+   "success_rate": 0.4,
+   "wilson95": [
+    0.11762077314099711,
+    0.7692757205908813
+   ],
+   "mean_steps": 394.8,
+   "steps": 1974,
+   "queries": 126
+  },
+  {
+   "suite": "goal",
+   "task_index": 7,
+   "language": "turn on the stove",
+   "episodes": 5,
+   "successes": 5,
+   "success_rate": 1.0,
+   "wilson95": [
+    0.5655175313406071,
+    1.0
+   ],
+   "mean_steps": 103.4,
+   "steps": 517,
+   "queries": 34
+  },
+  {
+   "suite": "goal",
+   "task_index": 8,
+   "language": "put the bowl on the plate",
+   "episodes": 5,
+   "successes": 5,
+   "success_rate": 1.0,
+   "wilson95": [
+    0.5655175313406071,
+    1.0
+   ],
+   "mean_steps": 82.6,
+   "steps": 413,
+   "queries": 28
+  },
+  {
+   "suite": "goal",
+   "task_index": 9,
+   "language": "put the wine bottle on the rack",
+   "episodes": 5,
+   "successes": 2,
+   "success_rate": 0.4,
+   "wilson95": [
+    0.11762077314099711,
+    0.7692757205908813
+   ],
+   "mean_steps": 430,
+   "steps": 2150,
+   "queries": 137
+  },
+  {
+   "suite": "object",
+   "task_index": 0,
+   "language": "pick up the alphabet soup and place it in the basket",
+   "episodes": 5,
+   "successes": 5,
+   "success_rate": 1.0,
+   "wilson95": [
+    0.5655175313406071,
+    1.0
+   ],
+   "mean_steps": 147.4,
+   "steps": 737,
+   "queries": 48
+  },
+  {
+   "suite": "object",
+   "task_index": 1,
+   "language": "pick up the cream cheese and place it in the basket",
+   "episodes": 5,
+   "successes": 5,
+   "success_rate": 1.0,
+   "wilson95": [
+    0.5655175313406071,
+    1.0
+   ],
+   "mean_steps": 132.2,
+   "steps": 661,
+   "queries": 42
+  },
+  {
+   "suite": "object",
+   "task_index": 2,
+   "language": "pick up the salad dressing and place it in the basket",
+   "episodes": 5,
+   "successes": 4,
+   "success_rate": 0.8,
+   "wilson95": [
+    0.375534627029995,
+    0.9637758917743693
+   ],
+   "mean_steps": 218,
+   "steps": 1090,
+   "queries": 70
+  },
+  {
+   "suite": "object",
+   "task_index": 3,
+   "language": "pick up the bbq sauce and place it in the basket",
+   "episodes": 5,
+   "successes": 5,
+   "success_rate": 1.0,
+   "wilson95": [
+    0.5655175313406071,
+    1.0
+   ],
+   "mean_steps": 223.6,
+   "steps": 1118,
+   "queries": 73
+  },
+  {
+   "suite": "object",
+   "task_index": 4,
+   "language": "pick up the ketchup and place it in the basket",
+   "episodes": 5,
+   "successes": 3,
+   "success_rate": 0.6,
+   "wilson95": [
+    0.23072427940911855,
+    0.8823792268590028
+   ],
+   "mean_steps": 327,
+   "steps": 1635,
+   "queries": 104
+  },
+  {
+   "suite": "object",
+   "task_index": 5,
+   "language": "pick up the tomato sauce and place it in the basket",
+   "episodes": 5,
+   "successes": 5,
+   "success_rate": 1.0,
+   "wilson95": [
+    0.5655175313406071,
+    1.0
+   ],
+   "mean_steps": 151.6,
+   "steps": 758,
+   "queries": 49
+  },
+  {
+   "suite": "object",
+   "task_index": 6,
+   "language": "pick up the butter and place it in the basket",
+   "episodes": 5,
+   "successes": 4,
+   "success_rate": 0.8,
+   "wilson95": [
+    0.375534627029995,
+    0.9637758917743693
+   ],
+   "mean_steps": 239.2,
+   "steps": 1196,
+   "queries": 78
+  },
+  {
+   "suite": "object",
+   "task_index": 7,
+   "language": "pick up the milk and place it in the basket",
+   "episodes": 5,
+   "successes": 4,
+   "success_rate": 0.8,
+   "wilson95": [
+    0.375534627029995,
+    0.9637758917743693
+   ],
+   "mean_steps": 225.4,
+   "steps": 1127,
+   "queries": 73
+  },
+  {
+   "suite": "object",
+   "task_index": 8,
+   "language": "pick up the chocolate pudding and place it in the basket",
+   "episodes": 5,
+   "successes": 5,
+   "success_rate": 1.0,
+   "wilson95": [
+    0.5655175313406071,
+    1.0
+   ],
+   "mean_steps": 160.8,
+   "steps": 804,
+   "queries": 53
+  },
+  {
+   "suite": "object",
+   "task_index": 9,
+   "language": "pick up the orange juice and place it in the basket",
+   "episodes": 5,
+   "successes": 5,
+   "success_rate": 1.0,
+   "wilson95": [
+    0.5655175313406071,
+    1.0
+   ],
+   "mean_steps": 122.8,
+   "steps": 614,
+   "queries": 41
+  },
+  {
+   "suite": "spatial",
+   "task_index": 0,
+   "language": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+   "episodes": 5,
+   "successes": 5,
+   "success_rate": 1.0,
+   "wilson95": [
+    0.5655175313406071,
+    1.0
+   ],
+   "mean_steps": 124,
+   "steps": 620,
+   "queries": 42
+  },
+  {
+   "suite": "spatial",
+   "task_index": 1,
+   "language": "pick up the black bowl next to the ramekin and place it on the plate",
+   "episodes": 5,
+   "successes": 5,
+   "success_rate": 1.0,
+   "wilson95": [
+    0.5655175313406071,
+    1.0
+   ],
+   "mean_steps": 118.6,
+   "steps": 593,
+   "queries": 40
+  },
+  {
+   "suite": "spatial",
+   "task_index": 2,
+   "language": "pick up the black bowl from table center and place it on the plate",
+   "episodes": 5,
+   "successes": 2,
+   "success_rate": 0.4,
+   "wilson95": [
+    0.11762077314099711,
+    0.7692757205908813
+   ],
+   "mean_steps": 401.2,
+   "steps": 2006,
+   "queries": 128
+  },
+  {
+   "suite": "spatial",
+   "task_index": 3,
+   "language": "pick up the black bowl on the cookie box and place it on the plate",
+   "episodes": 5,
+   "successes": 4,
+   "success_rate": 0.8,
+   "wilson95": [
+    0.375534627029995,
+    0.9637758917743693
+   ],
+   "mean_steps": 193.2,
+   "steps": 966,
+   "queries": 62
+  },
+  {
+   "suite": "spatial",
+   "task_index": 4,
+   "language": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+   "episodes": 5,
+   "successes": 4,
+   "success_rate": 0.8,
+   "wilson95": [
+    0.375534627029995,
+    0.9637758917743693
+   ],
+   "mean_steps": 223,
+   "steps": 1115,
+   "queries": 72
+  },
+  {
+   "suite": "spatial",
+   "task_index": 5,
+   "language": "pick up the black bowl on the ramekin and place it on the plate",
+   "episodes": 5,
+   "successes": 2,
+   "success_rate": 0.4,
+   "wilson95": [
+    0.11762077314099711,
+    0.7692757205908813
+   ],
+   "mean_steps": 406.2,
+   "steps": 2031,
+   "queries": 130
+  },
+  {
+   "suite": "spatial",
+   "task_index": 6,
+   "language": "pick up the black bowl next to the cookie box and place it on the plate",
+   "episodes": 5,
+   "successes": 5,
+   "success_rate": 1.0,
+   "wilson95": [
+    0.5655175313406071,
+    1.0
+   ],
+   "mean_steps": 138.6,
+   "steps": 693,
+   "queries": 46
+  },
+  {
+   "suite": "spatial",
+   "task_index": 7,
+   "language": "pick up the black bowl on the stove and place it on the plate",
+   "episodes": 5,
+   "successes": 2,
+   "success_rate": 0.4,
+   "wilson95": [
+    0.11762077314099711,
+    0.7692757205908813
+   ],
+   "mean_steps": 408.2,
+   "steps": 2041,
+   "queries": 130
+  },
+  {
+   "suite": "spatial",
+   "task_index": 8,
+   "language": "pick up the black bowl next to the plate and place it on the plate",
+   "episodes": 5,
+   "successes": 3,
+   "success_rate": 0.6,
+   "wilson95": [
+    0.23072427940911855,
+    0.8823792268590028
+   ],
+   "mean_steps": 300,
+   "steps": 1500,
+   "queries": 95
+  },
+  {
+   "suite": "spatial",
+   "task_index": 9,
+   "language": "pick up the black bowl on the wooden cabinet and place it on the plate",
+   "episodes": 5,
+   "successes": 3,
+   "success_rate": 0.6,
+   "wilson95": [
+    0.23072427940911855,
+    0.8823792268590028
+   ],
+   "mean_steps": 314.6,
+   "steps": 1573,
+   "queries": 101
+  },
+  {
+   "suite": "ten",
+   "task_index": 0,
+   "language": "put both the alphabet soup and the tomato sauce in the basket",
+   "episodes": 5,
+   "successes": 5,
+   "success_rate": 1.0,
+   "wilson95": [
+    0.5655175313406071,
+    1.0
+   ],
+   "mean_steps": 295.4,
+   "steps": 1477,
+   "queries": 95
+  },
+  {
+   "suite": "ten",
+   "task_index": 1,
+   "language": "put both the cream cheese box and the butter in the basket",
+   "episodes": 5,
+   "successes": 4,
+   "success_rate": 0.8,
+   "wilson95": [
+    0.375534627029995,
+    0.9637758917743693
+   ],
+   "mean_steps": 335.8,
+   "steps": 1679,
+   "queries": 107
+  },
+  {
+   "suite": "ten",
+   "task_index": 2,
+   "language": "turn on the stove and put the moka pot on it",
+   "episodes": 5,
+   "successes": 5,
+   "success_rate": 1.0,
+   "wilson95": [
+    0.5655175313406071,
+    1.0
+   ],
+   "mean_steps": 249.8,
+   "steps": 1249,
+   "queries": 80
+  },
+  {
+   "suite": "ten",
+   "task_index": 3,
+   "language": "put the black bowl in the bottom drawer of the cabinet and close it",
+   "episodes": 5,
+   "successes": 0,
+   "success_rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.43448246865939283
+   ],
+   "mean_steps": 600,
+   "steps": 3000,
+   "queries": 190
+  },
+  {
+   "suite": "ten",
+   "task_index": 4,
+   "language": "put the white mug on the left plate and put the yellow and white mug on the right plate",
+   "episodes": 5,
+   "successes": 0,
+   "success_rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.43448246865939283
+   ],
+   "mean_steps": 600,
+   "steps": 3000,
+   "queries": 190
+  },
+  {
+   "suite": "ten",
+   "task_index": 5,
+   "language": "pick up the book and place it in the back compartment of the caddy",
+   "episodes": 5,
+   "successes": 4,
+   "success_rate": 0.8,
+   "wilson95": [
+    0.375534627029995,
+    0.9637758917743693
+   ],
+   "mean_steps": 285,
+   "steps": 1425,
+   "queries": 91
+  },
+  {
+   "suite": "ten",
+   "task_index": 6,
+   "language": "put the white mug on the plate and put the chocolate pudding to the right of the plate",
+   "episodes": 5,
+   "successes": 2,
+   "success_rate": 0.4,
+   "wilson95": [
+    0.11762077314099711,
+    0.7692757205908813
+   ],
+   "mean_steps": 463.8,
+   "steps": 2319,
+   "queries": 147
+  },
+  {
+   "suite": "ten",
+   "task_index": 7,
+   "language": "put both the alphabet soup and the cream cheese box in the basket",
+   "episodes": 5,
+   "successes": 1,
+   "success_rate": 0.2,
+   "wilson95": [
+    0.03622410822563066,
+    0.6244653729700049
+   ],
+   "mean_steps": 589.2,
+   "steps": 2946,
+   "queries": 187
+  },
+  {
+   "suite": "ten",
+   "task_index": 8,
+   "language": "put both moka pots on the stove",
+   "episodes": 5,
+   "successes": 0,
+   "success_rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.43448246865939283
+   ],
+   "mean_steps": 600,
+   "steps": 3000,
+   "queries": 190
+  },
+  {
+   "suite": "ten",
+   "task_index": 9,
+   "language": "put the yellow and white mug in the microwave and close it",
+   "episodes": 5,
+   "successes": 1,
+   "success_rate": 0.2,
+   "wilson95": [
+    0.03622410822563066,
+    0.6244653729700049
+   ],
+   "mean_steps": 578,
+   "steps": 2890,
+   "queries": 183
+  }
+ ],
+ "protocol": {
+  "seed": 7,
+  "max_steps": 600,
+  "execute": 16,
+  "settle": 10,
+  "crop": 0.9,
+  "interp": "pil",
+  "size": 256,
+  "gripper": "sign",
+  "instruction": "correct",
+  "device": "cpu",
+  "sparse_render": true,
+  "checkpoint_sha256": "740d8a4fba2b335bccf8a6e6b1705f31b1905703d6bfeb91e4669416ae69d6d1",
+  "graph_sha256": "c3f835d31bbd79f1e4263f7cbf679dfe2e59acf6582e83a055ede7b87061096c",
+  "text_sha256": "1d4d1f5f1266ce56dace3407c49e36aa1bb6ab32cf365d181eb28efc2371165d",
+  "onnxruntime": "1.24.4",
+  "intra_op_threads": 3,
+  "recipe": {
+   "variant": "seqgru",
+   "special": true,
+   "text_scale": "raw",
+   "text_readout": "last",
+   "text_norm": false,
+   "cls": true,
+   "film_plus": 0,
+   "q_plus": 0,
+   "norm": "rms",
+   "pool_heads": 1,
+   "refine_heads": 4,
+   "pool_res": "none",
+   "kv": "film",
+   "stream_before": true,
+   "pool_scale": 1.0,
+   "refine_act": "gelu",
+   "proj_act": "identity",
+   "block_act": "gelu",
+   "final_act": "identity",
+   "proprio_act": "gelu",
+   "proprio_final": "identity"
+  },
+  "libero_commit": "8f1084e3132a39270c3a13ebe37270a43ece2a01",
+  "mujoco": "3.2.6",
+  "robosuite": "1.4.1",
+  "torch": "2.7.1+cu118",
+  "reset_order": "sequential"
+ }
+}

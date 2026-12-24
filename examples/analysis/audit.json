@@ -1,0 +1,14 @@
+{
+ "published_rollouts": 8000,
+ "grid": 6,
+ "matched_author_language": {
+  "matched_tasks": 35,
+  "correct": 318,
+  "swap": 38,
+  "n": 350,
+  "correct_full": {
+   "episodes": 400,
+   "successes": 366
+  }
+ }
+}

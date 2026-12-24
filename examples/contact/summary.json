@@ -1,0 +1,189 @@
+{
+ "test_seed": 2716,
+ "test_scenes": 50,
+ "groups": {
+  "teacher": {
+   "attempts": 100,
+   "grasp": 100,
+   "lift": 100,
+   "transport": 100,
+   "place": 100,
+   "success": 100,
+   "paired_success": 50,
+   "by_color": {
+    "red": 50,
+    "blue": 50
+   },
+   "other_lift_possible": 0,
+   "reasons": {
+    "ok": 100
+   }
+  },
+  "student": {
+   "attempts": 100,
+   "grasp": 100,
+   "lift": 100,
+   "transport": 100,
+   "place": 100,
+   "success": 100,
+   "paired_success": 50,
+   "by_color": {
+    "red": 50,
+    "blue": 50
+   },
+   "other_lift_possible": 0,
+   "reasons": {
+    "ok": 100
+   }
+  },
+  "shift": {
+   "attempts": 100,
+   "grasp": 0,
+   "lift": 0,
+   "transport": 0,
+   "place": 0,
+   "success": 0,
+   "paired_success": 0,
+   "by_color": {
+    "red": 0,
+    "blue": 0
+   },
+   "other_lift_possible": 0,
+   "reasons": {
+    "grasp": 100
+   }
+  },
+  "registered": {
+   "attempts": 100,
+   "grasp": 100,
+   "lift": 100,
+   "transport": 100,
+   "place": 100,
+   "success": 100,
+   "paired_success": 50,
+   "by_color": {
+    "red": 50,
+    "blue": 50
+   },
+   "other_lift_possible": 0,
+   "reasons": {
+    "ok": 100
+   }
+  },
+  "yaw": {
+   "attempts": 100,
+   "grasp": 100,
+   "lift": 100,
+   "transport": 100,
+   "place": 100,
+   "success": 100,
+   "paired_success": 50,
+   "by_color": {
+    "red": 50,
+    "blue": 50
+   },
+   "other_lift_possible": 0,
+   "reasons": {
+    "ok": 100
+   }
+  },
+  "open": {
+   "attempts": 100,
+   "grasp": 0,
+   "lift": 0,
+   "transport": 0,
+   "place": 0,
+   "success": 0,
+   "paired_success": 0,
+   "by_color": {
+    "red": 0,
+    "blue": 0
+   },
+   "other_lift_possible": 0,
+   "reasons": {
+    "grasp": 100
+   }
+  }
+ },
+ "train": {
+  "seed": 17,
+  "epochs": 2500,
+  "n_train": 256,
+  "fit_seconds": 15.730200917460024,
+  "train_pairs": 512,
+  "parameters": 5035,
+  "training": [
+   {
+    "step": 1,
+    "mse_before_update": 1.0255389213562012
+   },
+   {
+    "step": 200,
+    "mse_before_update": 0.008807973004877567
+   },
+   {
+    "step": 400,
+    "mse_before_update": 0.002899282379075885
+   },
+   {
+    "step": 600,
+    "mse_before_update": 0.00194527767598629
+   },
+   {
+    "step": 800,
+    "mse_before_update": 0.0012793353525921702
+   },
+   {
+    "step": 1000,
+    "mse_before_update": 0.0009192039724439383
+   },
+   {
+    "step": 1200,
+    "mse_before_update": 0.0007885408704169095
+   },
+   {
+    "step": 1400,
+    "mse_before_update": 0.0007331054657697678
+   },
+   {
+    "step": 1600,
+    "mse_before_update": 0.0007031760760582983
+   },
+   {
+    "step": 1800,
+    "mse_before_update": 0.0006853244849480689
+   },
+   {
+    "step": 2000,
+    "mse_before_update": 0.0006744475685991347
+   },
+   {
+    "step": 2200,
+    "mse_before_update": 0.0006679841899313033
+   },
+   {
+    "step": 2400,
+    "mse_before_update": 0.000664123275782913
+   },
+   {
+    "step": 2500,
+    "mse_before_update": 0.0006626129033975303
+   }
+  ],
+  "mujoco": "3.2.6",
+  "torch": "2.7.1+cu118",
+  "data": "591911e59d43ccf647d73a7f551890fbc511d13674d9b17917dc103c0bbaa9ba",
+  "model": "a39c6e04fdc7426aaa936e8f1e70e067ae5c8305a0d399ca9f3cbe27a9ea657b",
+  "so101": "141aea7bcac2744d92998e30268c413202a56f96"
+ },
+ "inputs": [
+  "place the red cube on the target",
+  "place the blue cube on the target"
+ ],
+ "simulation_seconds": 9.2,
+ "jaw_limit": 0.4,
+ "plan": "7c300a398cea5b8b66d4ac911df9d18530c84137b37d8b01d9aa170895ed26a8",
+ "trials": "8a496a87514b639dafb53cc06d91e712708e03d4773064bad91670d321f53e0d",
+ "physics": "190708d86d043a88a8c6b2df3cef2cc99c21590a98df5c41bab2d64fadd04988",
+ "test_runtime_s": 230.82763108890504
+}

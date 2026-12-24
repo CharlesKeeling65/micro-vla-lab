@@ -1,0 +1,111 @@
+{
+ "a": "runs/robust/reference",
+ "b": "runs/robust/k8",
+ "n_all_a": 200,
+ "n_all_b": 200,
+ "protocol_differences": {
+  "execute": [
+   16,
+   8
+  ]
+ },
+ "matching_initial_hashes": {
+  "init_file_state": 200,
+  "nullspace": 200,
+  "settled_observation": 194,
+  "comparable": 200,
+  "missing": 0
+ },
+ "overall": {
+  "n": 200,
+  "a_wins": 191,
+  "b_wins": 189,
+  "both_fail": 3,
+  "both_win": 183,
+  "a_only": 8,
+  "b_only": 6,
+  "delta_b_minus_a": -0.01,
+  "descriptive_task_bootstrap95": [
+   -0.04,
+   0.02
+  ],
+  "exploratory_p_mcnemar_exact": 0.79052734375
+ },
+ "per_suite": {
+  "spatial": {
+   "n": 50,
+   "a_wins": 50,
+   "b_wins": 48,
+   "both_fail": 0,
+   "both_win": 48,
+   "a_only": 2,
+   "b_only": 0,
+   "delta_b_minus_a": -0.04,
+   "descriptive_task_bootstrap95": [
+    -0.1,
+    0.0
+   ],
+   "exploratory_p_mcnemar_exact": 0.5
+  },
+  "object": {
+   "n": 50,
+   "a_wins": 50,
+   "b_wins": 49,
+   "both_fail": 0,
+   "both_win": 49,
+   "a_only": 1,
+   "b_only": 0,
+   "delta_b_minus_a": -0.02,
+   "descriptive_task_bootstrap95": [
+    -0.06,
+    0.0
+   ],
+   "exploratory_p_mcnemar_exact": 1.0
+  },
+  "goal": {
+   "n": 50,
+   "a_wins": 45,
+   "b_wins": 45,
+   "both_fail": 2,
+   "both_win": 42,
+   "a_only": 3,
+   "b_only": 3,
+   "delta_b_minus_a": 0.0,
+   "descriptive_task_bootstrap95": [
+    -0.06,
+    0.06
+   ],
+   "exploratory_p_mcnemar_exact": 1.0
+  },
+  "ten": {
+   "n": 50,
+   "a_wins": 46,
+   "b_wins": 47,
+   "both_fail": 1,
+   "both_win": 44,
+   "a_only": 2,
+   "b_only": 3,
+   "delta_b_minus_a": 0.02,
+   "descriptive_task_bootstrap95": [
+    -0.06,
+    0.1
+   ],
+   "exploratory_p_mcnemar_exact": 1.0
+  }
+ },
+ "identical_initial": {
+  "n": 194,
+  "a_wins": 186,
+  "b_wins": 184,
+  "both_fail": 2,
+  "both_win": 178,
+  "a_only": 8,
+  "b_only": 6,
+  "delta_b_minus_a": -0.010309278350515464,
+  "descriptive_task_bootstrap95": [
+   -0.04145617443868739,
+   0.020618556701030927
+  ],
+  "exploratory_p_mcnemar_exact": 0.79052734375
+ }
+}

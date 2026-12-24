@@ -1,0 +1,13 @@
+{
+ "success": true,
+ "steps": 124,
+ "queries": 8,
+ "seconds": 3.0772894686087966,
+ "policy_seconds": 0.08562825992703438,
+ "suite": "goal",
+ "task": 0,
+ "episode": 0,
+ "language": "open the middle drawer of the cabinet",
+ "prompt": "open the middle drawer of the cabinet",
+ "video": "goal_00_00.mp4"
+}

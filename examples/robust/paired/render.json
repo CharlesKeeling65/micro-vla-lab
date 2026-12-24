@@ -1,0 +1,100 @@
+{
+ "a": "runs/full",
+ "b": "runs/robust/reference",
+ "n_all_a": 2000,
+ "n_all_b": 200,
+ "protocol_differences": {
+  "reset_order": [
+   null,
+   "sequential"
+  ],
+  "sparse_render": [
+   false,
+   true
+  ]
+ },
+ "matching_initial_hashes": {
+  "init_file_state": 0,
+  "nullspace": 0,
+  "settled_observation": 0,
+  "comparable": 0,
+  "missing": 200
+ },
+ "overall": {
+  "n": 200,
+  "a_wins": 193,
+  "b_wins": 191,
+  "both_fail": 7,
+  "both_win": 191,
+  "a_only": 2,
+  "b_only": 0,
+  "delta_b_minus_a": -0.01,
+  "descriptive_task_bootstrap95": [
+   -0.025,
+   0.0
+  ],
+  "exploratory_p_mcnemar_exact": 0.5
+ },
+ "per_suite": {
+  "spatial": {
+   "n": 50,
+   "a_wins": 50,
+   "b_wins": 50,
+   "both_fail": 0,
+   "both_win": 50,
+   "a_only": 0,
+   "b_only": 0,
+   "delta_b_minus_a": 0.0,
+   "descriptive_task_bootstrap95": [
+    0.0,
+    0.0
+   ],
+   "exploratory_p_mcnemar_exact": 1.0
+  },
+  "object": {
+   "n": 50,
+   "a_wins": 50,
+   "b_wins": 50,
+   "both_fail": 0,
+   "both_win": 50,
+   "a_only": 0,
+   "b_only": 0,
+   "delta_b_minus_a": 0.0,
+   "descriptive_task_bootstrap95": [
+    0.0,
+    0.0
+   ],
+   "exploratory_p_mcnemar_exact": 1.0
+  },
+  "goal": {
+   "n": 50,
+   "a_wins": 47,
+   "b_wins": 45,
+   "both_fail": 3,
+   "both_win": 45,
+   "a_only": 2,
+   "b_only": 0,
+   "delta_b_minus_a": -0.04,
+   "descriptive_task_bootstrap95": [
+    -0.1,
+    0.0
+   ],
+   "exploratory_p_mcnemar_exact": 0.5
+  },
+  "ten": {
+   "n": 50,
+   "a_wins": 46,
+   "b_wins": 46,
+   "both_fail": 4,
+   "both_win": 46,
+   "a_only": 0,
+   "b_only": 0,
+   "delta_b_minus_a": 0.0,
+   "descriptive_task_bootstrap95": [
+    0.0,
+    0.0
+   ],
+   "exploratory_p_mcnemar_exact": 1.0
+  }
+ }
+}

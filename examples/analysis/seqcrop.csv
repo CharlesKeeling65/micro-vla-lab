@@ -1,0 +1,2001 @@
+suite,task,episode,language,success_a,success_b,steps_a,steps_b
+goal,0,0,open the middle drawer of the cabinet,1,1,124,123
+goal,0,1,open the middle drawer of the cabinet,1,1,111,113
+goal,0,2,open the middle drawer of the cabinet,1,1,123,120
+goal,0,3,open the middle drawer of the cabinet,1,1,114,116
+goal,0,4,open the middle drawer of the cabinet,1,1,119,120
+goal,0,5,open the middle drawer of the cabinet,1,1,115,115
+goal,0,6,open the middle drawer of the cabinet,1,1,180,122
+goal,0,7,open the middle drawer of the cabinet,1,1,123,119
+goal,0,8,open the middle drawer of the cabinet,1,1,114,110
+goal,0,9,open the middle drawer of the cabinet,1,1,118,118
+goal,0,10,open the middle drawer of the cabinet,1,1,113,117
+goal,0,11,open the middle drawer of the cabinet,1,1,119,121
+goal,0,12,open the middle drawer of the cabinet,0,1,600,128
+goal,0,13,open the middle drawer of the cabinet,1,1,116,134
+goal,0,14,open the middle drawer of the cabinet,1,1,142,129
+goal,0,15,open the middle drawer of the cabinet,0,1,600,119
+goal,0,16,open the middle drawer of the cabinet,1,1,122,118
+goal,0,17,open the middle drawer of the cabinet,1,1,113,109
+goal,0,18,open the middle drawer of the cabinet,1,1,114,105
+goal,0,19,open the middle drawer of the cabinet,1,1,122,116
+goal,0,20,open the middle drawer of the cabinet,1,1,131,116
+goal,0,21,open the middle drawer of the cabinet,1,1,122,120
+goal,0,22,open the middle drawer of the cabinet,1,1,135,110
+goal,0,23,open the middle drawer of the cabinet,1,1,125,157
+goal,0,24,open the middle drawer of the cabinet,1,1,118,138
+goal,0,25,open the middle drawer of the cabinet,1,1,112,119
+goal,0,26,open the middle drawer of the cabinet,1,1,134,129
+goal,0,27,open the middle drawer of the cabinet,1,1,128,118
+goal,0,28,open the middle drawer of the cabinet,1,1,126,118
+goal,0,29,open the middle drawer of the cabinet,1,1,100,111
+goal,0,30,open the middle drawer of the cabinet,1,1,126,118
+goal,0,31,open the middle drawer of the cabinet,1,1,135,176
+goal,0,32,open the middle drawer of the cabinet,1,1,123,118
+goal,0,33,open the middle drawer of the cabinet,1,1,119,142
+goal,0,34,open the middle drawer of the cabinet,1,1,116,123
+goal,0,35,open the middle drawer of the cabinet,1,1,121,129
+goal,0,36,open the middle drawer of the cabinet,0,1,600,119
+goal,0,37,open the middle drawer of the cabinet,1,1,126,111
+goal,0,38,open the middle drawer of the cabinet,1,1,134,120
+goal,0,39,open the middle drawer of the cabinet,1,1,237,119
+goal,0,40,open the middle drawer of the cabinet,1,1,112,118
+goal,0,41,open the middle drawer of the cabinet,1,1,101,110
+goal,0,42,open the middle drawer of the cabinet,1,1,108,107
+goal,0,43,open the middle drawer of the cabinet,1,1,146,117
+goal,0,44,open the middle drawer of the cabinet,1,1,181,136
+goal,0,45,open the middle drawer of the cabinet,1,1,122,113
+goal,0,46,open the middle drawer of the cabinet,1,1,118,120
+goal,0,47,open the middle drawer of the cabinet,1,1,128,173
+goal,0,48,open the middle drawer of the cabinet,1,1,110,118
+goal,0,49,open the middle drawer of the cabinet,1,1,154,121
+goal,1,0,put the bowl on the stove,1,1,81,88
+goal,1,1,put the bowl on the stove,1,1,96,95
+goal,1,2,put the bowl on the stove,1,1,89,83
+goal,1,3,put the bowl on the stove,1,1,88,88
+goal,1,4,put the bowl on the stove,1,1,87,84
+goal,1,5,put the bowl on the stove,1,1,89,76
+goal,1,6,put the bowl on the stove,1,1,87,88
+goal,1,7,put the bowl on the stove,1,1,84,84
+goal,1,8,put the bowl on the stove,1,1,93,92
+goal,1,9,put the bowl on the stove,1,1,86,87
+goal,1,10,put the bowl on the stove,1,1,83,82
+goal,1,11,put the bowl on the stove,1,1,90,94
+goal,1,12,put the bowl on the stove,1,1,90,89
+goal,1,13,put the bowl on the stove,1,1,80,79
+goal,1,14,put the bowl on the stove,1,1,87,87
+goal,1,15,put the bowl on the stove,1,1,83,82
+goal,1,16,put the bowl on the stove,1,1,86,89
+goal,1,17,put the bowl on the stove,0,1,600,89
+goal,1,18,put the bowl on the stove,1,1,91,89
+goal,1,19,put the bowl on the stove,1,0,98,600
+goal,1,20,put the bowl on the stove,1,1,92,89
+goal,1,21,put the bowl on the stove,0,1,600,370
+goal,1,22,put the bowl on the stove,1,1,88,94
+goal,1,23,put the bowl on the stove,1,1,87,87
+goal,1,24,put the bowl on the stove,1,1,90,96
+goal,1,25,put the bowl on the stove,1,1,90,92
+goal,1,26,put the bowl on the stove,1,1,84,84
+goal,1,27,put the bowl on the stove,1,1,91,90
+goal,1,28,put the bowl on the stove,1,1,86,96
+goal,1,29,put the bowl on the stove,1,1,95,94
+goal,1,30,put the bowl on the stove,1,0,88,600
+goal,1,31,put the bowl on the stove,1,1,81,81
+goal,1,32,put the bowl on the stove,1,1,90,91
+goal,1,33,put the bowl on the stove,1,1,89,87
+goal,1,34,put the bowl on the stove,1,1,89,81
+goal,1,35,put the bowl on the stove,1,1,96,94
+goal,1,36,put the bowl on the stove,1,1,88,87
+goal,1,37,put the bowl on the stove,1,1,84,89
+goal,1,38,put the bowl on the stove,1,1,88,89
+goal,1,39,put the bowl on the stove,1,1,82,84
+goal,1,40,put the bowl on the stove,1,1,92,90
+goal,1,41,put the bowl on the stove,1,1,80,81
+goal,1,42,put the bowl on the stove,1,1,93,92
+goal,1,43,put the bowl on the stove,1,1,91,90
+goal,1,44,put the bowl on the stove,1,1,87,90
+goal,1,45,put the bowl on the stove,1,1,93,94
+goal,1,46,put the bowl on the stove,1,1,89,89
+goal,1,47,put the bowl on the stove,1,1,89,88
+goal,1,48,put the bowl on the stove,1,1,92,96
+goal,1,49,put the bowl on the stove,1,1,88,86
+goal,2,0,put the wine bottle on top of the cabinet,1,1,87,86
+goal,2,1,put the wine bottle on top of the cabinet,1,1,91,91
+goal,2,2,put the wine bottle on top of the cabinet,1,1,92,92
+goal,2,3,put the wine bottle on top of the cabinet,1,1,90,89
+goal,2,4,put the wine bottle on top of the cabinet,1,1,88,87
+goal,2,5,put the wine bottle on top of the cabinet,1,1,92,89
+goal,2,6,put the wine bottle on top of the cabinet,1,1,97,95
+goal,2,7,put the wine bottle on top of the cabinet,1,1,91,91
+goal,2,8,put the wine bottle on top of the cabinet,1,1,95,94
+goal,2,9,put the wine bottle on top of the cabinet,1,1,91,90
+goal,2,10,put the wine bottle on top of the cabinet,1,1,92,91
+goal,2,11,put the wine bottle on top of the cabinet,1,1,101,100
+goal,2,12,put the wine bottle on top of the cabinet,1,1,95,93
+goal,2,13,put the wine bottle on top of the cabinet,1,1,80,80
+goal,2,14,put the wine bottle on top of the cabinet,1,1,92,93
+goal,2,15,put the wine bottle on top of the cabinet,1,1,93,93
+goal,2,16,put the wine bottle on top of the cabinet,1,1,92,89
+goal,2,17,put the wine bottle on top of the cabinet,1,1,94,93
+goal,2,18,put the wine bottle on top of the cabinet,1,1,95,95
+goal,2,19,put the wine bottle on top of the cabinet,1,1,90,87
+goal,2,20,put the wine bottle on top of the cabinet,1,1,83,82
+goal,2,21,put the wine bottle on top of the cabinet,1,1,82,83
+goal,2,22,put the wine bottle on top of the cabinet,1,1,107,107
+goal,2,23,put the wine bottle on top of the cabinet,1,1,87,86
+goal,2,24,put the wine bottle on top of the cabinet,1,1,95,93
+goal,2,25,put the wine bottle on top of the cabinet,1,1,91,89
+goal,2,26,put the wine bottle on top of the cabinet,1,1,81,81
+goal,2,27,put the wine bottle on top of the cabinet,1,1,85,83
+goal,2,28,put the wine bottle on top of the cabinet,1,1,103,104
+goal,2,29,put the wine bottle on top of the cabinet,1,1,97,90
+goal,2,30,put the wine bottle on top of the cabinet,1,1,99,94
+goal,2,31,put the wine bottle on top of the cabinet,1,1,89,91
+goal,2,32,put the wine bottle on top of the cabinet,1,1,96,101
+goal,2,33,put the wine bottle on top of the cabinet,1,1,93,93
+goal,2,34,put the wine bottle on top of the cabinet,1,1,98,94
+goal,2,35,put the wine bottle on top of the cabinet,1,1,89,92
+goal,2,36,put the wine bottle on top of the cabinet,1,1,95,99
+goal,2,37,put the wine bottle on top of the cabinet,1,1,98,95
+goal,2,38,put the wine bottle on top of the cabinet,1,1,82,82
+goal,2,39,put the wine bottle on top of the cabinet,1,1,97,97
+goal,2,40,put the wine bottle on top of the cabinet,1,1,87,86
+goal,2,41,put the wine bottle on top of the cabinet,1,1,88,88
+goal,2,42,put the wine bottle on top of the cabinet,1,1,88,90
+goal,2,43,put the wine bottle on top of the cabinet,1,1,86,85
+goal,2,44,put the wine bottle on top of the cabinet,1,1,84,83
+goal,2,45,put the wine bottle on top of the cabinet,1,1,85,86
+goal,2,46,put the wine bottle on top of the cabinet,1,1,83,82
+goal,2,47,put the wine bottle on top of the cabinet,1,1,82,82
+goal,2,48,put the wine bottle on top of the cabinet,1,1,97,97
+goal,2,49,put the wine bottle on top of the cabinet,1,1,93,85
+goal,3,0,open the top drawer and put the bowl inside,1,1,217,182
+goal,3,1,open the top drawer and put the bowl inside,1,1,178,189
+goal,3,2,open the top drawer and put the bowl inside,1,1,174,177
+goal,3,3,open the top drawer and put the bowl inside,0,0,600,600
+goal,3,4,open the top drawer and put the bowl inside,1,1,191,191
+goal,3,5,open the top drawer and put the bowl inside,1,1,182,189
+goal,3,6,open the top drawer and put the bowl inside,1,1,184,181
+goal,3,7,open the top drawer and put the bowl inside,1,1,191,187
+goal,3,8,open the top drawer and put the bowl inside,0,0,600,600
+goal,3,9,open the top drawer and put the bowl inside,0,1,600,192
+goal,3,10,open the top drawer and put the bowl inside,1,1,198,187
+goal,3,11,open the top drawer and put the bowl inside,1,1,192,186
+goal,3,12,open the top drawer and put the bowl inside,1,1,175,182
+goal,3,13,open the top drawer and put the bowl inside,1,1,185,177
+goal,3,14,open the top drawer and put the bowl inside,1,1,182,180
+goal,3,15,open the top drawer and put the bowl inside,0,0,600,600
+goal,3,16,open the top drawer and put the bowl inside,1,1,191,191
+goal,3,17,open the top drawer and put the bowl inside,1,1,175,175
+goal,3,18,open the top drawer and put the bowl inside,1,1,177,179
+goal,3,19,open the top drawer and put the bowl inside,1,1,171,173
+goal,3,20,open the top drawer and put the bowl inside,1,0,176,600
+goal,3,21,open the top drawer and put the bowl inside,1,1,190,193
+goal,3,22,open the top drawer and put the bowl inside,1,1,462,231
+goal,3,23,open the top drawer and put the bowl inside,1,1,185,182
+goal,3,24,open the top drawer and put the bowl inside,1,1,191,197
+goal,3,25,open the top drawer and put the bowl inside,1,1,180,179
+goal,3,26,open the top drawer and put the bowl inside,1,1,182,186
+goal,3,27,open the top drawer and put the bowl inside,1,1,176,182
+goal,3,28,open the top drawer and put the bowl inside,1,1,188,189
+goal,3,29,open the top drawer and put the bowl inside,1,1,191,191
+goal,3,30,open the top drawer and put the bowl inside,1,1,189,195
+goal,3,31,open the top drawer and put the bowl inside,1,1,185,182
+goal,3,32,open the top drawer and put the bowl inside,1,1,179,175
+goal,3,33,open the top drawer and put the bowl inside,1,1,179,186
+goal,3,34,open the top drawer and put the bowl inside,1,1,185,183
+goal,3,35,open the top drawer and put the bowl inside,1,1,183,182
+goal,3,36,open the top drawer and put the bowl inside,1,1,191,182
+goal,3,37,open the top drawer and put the bowl inside,1,1,183,180
+goal,3,38,open the top drawer and put the bowl inside,1,1,189,182
+goal,3,39,open the top drawer and put the bowl inside,1,1,183,175
+goal,3,40,open the top drawer and put the bowl inside,1,0,182,600
+goal,3,41,open the top drawer and put the bowl inside,1,1,191,186
+goal,3,42,open the top drawer and put the bowl inside,1,1,185,182
+goal,3,43,open the top drawer and put the bowl inside,1,1,190,188
+goal,3,44,open the top drawer and put the bowl inside,0,1,600,179
+goal,3,45,open the top drawer and put the bowl inside,1,1,198,186
+goal,3,46,open the top drawer and put the bowl inside,1,0,195,600
+goal,3,47,open the top drawer and put the bowl inside,1,1,191,189
+goal,3,48,open the top drawer and put the bowl inside,0,1,600,203
+goal,3,49,open the top drawer and put the bowl inside,1,1,191,259
+goal,4,0,put the bowl on top of the cabinet,1,1,92,92
+goal,4,1,put the bowl on top of the cabinet,1,1,92,89
+goal,4,2,put the bowl on top of the cabinet,1,1,85,83
+goal,4,3,put the bowl on top of the cabinet,1,0,89,600
+goal,4,4,put the bowl on top of the cabinet,1,1,84,84
+goal,4,5,put the bowl on top of the cabinet,1,1,87,85
+goal,4,6,put the bowl on top of the cabinet,1,1,85,79
+goal,4,7,put the bowl on top of the cabinet,1,1,84,84
+goal,4,8,put the bowl on top of the cabinet,0,0,600,600
+goal,4,9,put the bowl on top of the cabinet,1,1,88,88
+goal,4,10,put the bowl on top of the cabinet,1,1,81,83
+goal,4,11,put the bowl on top of the cabinet,1,1,86,89
+goal,4,12,put the bowl on top of the cabinet,1,1,84,83
+goal,4,13,put the bowl on top of the cabinet,1,1,81,80
+goal,4,14,put the bowl on top of the cabinet,1,1,80,79
+goal,4,15,put the bowl on top of the cabinet,1,1,87,83
+goal,4,16,put the bowl on top of the cabinet,1,1,81,89
+goal,4,17,put the bowl on top of the cabinet,1,1,81,80
+goal,4,18,put the bowl on top of the cabinet,1,1,87,86
+goal,4,19,put the bowl on top of the cabinet,1,1,90,90
+goal,4,20,put the bowl on top of the cabinet,1,1,91,89
+goal,4,21,put the bowl on top of the cabinet,1,1,81,80
+goal,4,22,put the bowl on top of the cabinet,1,1,87,90
+goal,4,23,put the bowl on top of the cabinet,1,0,89,600
+goal,4,24,put the bowl on top of the cabinet,1,1,79,79
+goal,4,25,put the bowl on top of the cabinet,1,1,92,99
+goal,4,26,put the bowl on top of the cabinet,1,1,87,88
+goal,4,27,put the bowl on top of the cabinet,1,1,92,93
+goal,4,28,put the bowl on top of the cabinet,1,1,87,85
+goal,4,29,put the bowl on top of the cabinet,1,1,82,84
+goal,4,30,put the bowl on top of the cabinet,1,1,87,84
+goal,4,31,put the bowl on top of the cabinet,1,0,85,600
+goal,4,32,put the bowl on top of the cabinet,1,1,85,85
+goal,4,33,put the bowl on top of the cabinet,1,1,85,87
+goal,4,34,put the bowl on top of the cabinet,1,1,85,85
+goal,4,35,put the bowl on top of the cabinet,1,1,79,79
+goal,4,36,put the bowl on top of the cabinet,1,1,88,86
+goal,4,37,put the bowl on top of the cabinet,1,1,88,91
+goal,4,38,put the bowl on top of the cabinet,1,1,87,87
+goal,4,39,put the bowl on top of the cabinet,1,1,86,89
+goal,4,40,put the bowl on top of the cabinet,1,1,89,91
+goal,4,41,put the bowl on top of the cabinet,1,1,89,89
+goal,4,42,put the bowl on top of the cabinet,1,1,78,84
+goal,4,43,put the bowl on top of the cabinet,1,1,89,87
+goal,4,44,put the bowl on top of the cabinet,1,1,82,80
+goal,4,45,put the bowl on top of the cabinet,1,1,80,75
+goal,4,46,put the bowl on top of the cabinet,1,1,77,75
+goal,4,47,put the bowl on top of the cabinet,1,1,82,80
+goal,4,48,put the bowl on top of the cabinet,1,1,82,92
+goal,4,49,put the bowl on top of the cabinet,1,1,88,88
+goal,5,0,push the plate to the front of the stove,1,1,131,133
+goal,5,1,push the plate to the front of the stove,1,1,150,140
+goal,5,2,push the plate to the front of the stove,1,1,143,137
+goal,5,3,push the plate to the front of the stove,1,1,116,119
+goal,5,4,push the plate to the front of the stove,1,1,121,123
+goal,5,5,push the plate to the front of the stove,0,0,600,600
+goal,5,6,push the plate to the front of the stove,1,1,110,111
+goal,5,7,push the plate to the front of the stove,1,1,116,121
+goal,5,8,push the plate to the front of the stove,1,1,142,149
+goal,5,9,push the plate to the front of the stove,1,1,244,143
+goal,5,10,push the plate to the front of the stove,1,1,123,116
+goal,5,11,push the plate to the front of the stove,0,1,600,184
+goal,5,12,push the plate to the front of the stove,0,1,600,127
+goal,5,13,push the plate to the front of the stove,1,1,133,135
+goal,5,14,push the plate to the front of the stove,0,1,600,279
+goal,5,15,push the plate to the front of the stove,1,1,129,125
+goal,5,16,push the plate to the front of the stove,1,1,124,125
+goal,5,17,push the plate to the front of the stove,1,0,139,600
+goal,5,18,push the plate to the front of the stove,1,1,143,136
+goal,5,19,push the plate to the front of the stove,1,1,133,134
+goal,5,20,push the plate to the front of the stove,1,1,137,133
+goal,5,21,push the plate to the front of the stove,1,1,129,126
+goal,5,22,push the plate to the front of the stove,1,1,130,136
+goal,5,23,push the plate to the front of the stove,1,1,255,155
+goal,5,24,push the plate to the front of the stove,1,1,128,136
+goal,5,25,push the plate to the front of the stove,1,0,121,600
+goal,5,26,push the plate to the front of the stove,1,1,124,125
+goal,5,27,push the plate to the front of the stove,1,1,122,124
+goal,5,28,push the plate to the front of the stove,1,1,127,129
+goal,5,29,push the plate to the front of the stove,1,1,125,124
+goal,5,30,push the plate to the front of the stove,1,1,124,124
+goal,5,31,push the plate to the front of the stove,1,1,138,138
+goal,5,32,push the plate to the front of the stove,1,1,140,136
+goal,5,33,push the plate to the front of the stove,1,1,125,125
+goal,5,34,push the plate to the front of the stove,1,1,135,132
+goal,5,35,push the plate to the front of the stove,0,1,600,250
+goal,5,36,push the plate to the front of the stove,1,1,120,123
+goal,5,37,push the plate to the front of the stove,1,1,142,138
+goal,5,38,push the plate to the front of the stove,1,1,134,131
+goal,5,39,push the plate to the front of the stove,1,1,123,121
+goal,5,40,push the plate to the front of the stove,1,1,402,120
+goal,5,41,push the plate to the front of the stove,1,1,116,257
+goal,5,42,push the plate to the front of the stove,0,1,600,116
+goal,5,43,push the plate to the front of the stove,1,1,135,140
+goal,5,44,push the plate to the front of the stove,1,1,136,132
+goal,5,45,push the plate to the front of the stove,1,0,143,600
+goal,5,46,push the plate to the front of the stove,1,1,142,147
+goal,5,47,push the plate to the front of the stove,1,1,135,128
+goal,5,48,push the plate to the front of the stove,1,1,147,232
+goal,5,49,push the plate to the front of the stove,1,1,131,129
+goal,6,0,put the cream cheese in the bowl,1,1,75,80
+goal,6,1,put the cream cheese in the bowl,1,1,91,94
+goal,6,2,put the cream cheese in the bowl,1,1,94,94
+goal,6,3,put the cream cheese in the bowl,0,0,600,600
+goal,6,4,put the cream cheese in the bowl,1,0,86,600
+goal,6,5,put the cream cheese in the bowl,0,0,600,600
+goal,6,6,put the cream cheese in the bowl,1,1,75,119
+goal,6,7,put the cream cheese in the bowl,1,1,94,91
+goal,6,8,put the cream cheese in the bowl,0,1,600,94
+goal,6,9,put the cream cheese in the bowl,1,1,95,91
+goal,6,10,put the cream cheese in the bowl,1,1,91,88
+goal,6,11,put the cream cheese in the bowl,0,0,600,600
+goal,6,12,put the cream cheese in the bowl,1,1,91,347
+goal,6,13,put the cream cheese in the bowl,1,1,88,87
+goal,6,14,put the cream cheese in the bowl,1,1,86,91
+goal,6,15,put the cream cheese in the bowl,1,1,93,87
+goal,6,16,put the cream cheese in the bowl,1,1,91,108
+goal,6,17,put the cream cheese in the bowl,0,1,600,286
+goal,6,18,put the cream cheese in the bowl,0,0,600,600
+goal,6,19,put the cream cheese in the bowl,1,1,91,94
+goal,6,20,put the cream cheese in the bowl,0,1,600,91
+goal,6,21,put the cream cheese in the bowl,1,1,94,87
+goal,6,22,put the cream cheese in the bowl,1,1,86,91
+goal,6,23,put the cream cheese in the bowl,1,1,94,94
+goal,6,24,put the cream cheese in the bowl,1,0,187,600
+goal,6,25,put the cream cheese in the bowl,1,1,131,129
+goal,6,26,put the cream cheese in the bowl,1,1,87,87
+goal,6,27,put the cream cheese in the bowl,1,1,91,91
+goal,6,28,put the cream cheese in the bowl,1,1,91,94
+goal,6,29,put the cream cheese in the bowl,0,1,600,91
+goal,6,30,put the cream cheese in the bowl,0,0,600,600
+goal,6,31,put the cream cheese in the bowl,1,1,86,91
+goal,6,32,put the cream cheese in the bowl,1,1,86,80
+goal,6,33,put the cream cheese in the bowl,1,1,91,92
+goal,6,34,put the cream cheese in the bowl,1,1,369,84
+goal,6,35,put the cream cheese in the bowl,0,1,600,125
+goal,6,36,put the cream cheese in the bowl,1,1,94,94
+goal,6,37,put the cream cheese in the bowl,1,1,93,99
+goal,6,38,put the cream cheese in the bowl,1,1,97,94
+goal,6,39,put the cream cheese in the bowl,1,1,99,98
+goal,6,40,put the cream cheese in the bowl,1,1,214,90
+goal,6,41,put the cream cheese in the bowl,0,0,600,600
+goal,6,42,put the cream cheese in the bowl,1,1,86,87
+goal,6,43,put the cream cheese in the bowl,1,1,190,94
+goal,6,44,put the cream cheese in the bowl,1,1,99,103
+goal,6,45,put the cream cheese in the bowl,1,1,87,79
+goal,6,46,put the cream cheese in the bowl,1,1,87,259
+goal,6,47,put the cream cheese in the bowl,1,1,195,90
+goal,6,48,put the cream cheese in the bowl,1,1,86,82
+goal,6,49,put the cream cheese in the bowl,1,1,103,99
+goal,7,0,turn on the stove,1,1,73,73
+goal,7,1,turn on the stove,1,1,76,71
+goal,7,2,turn on the stove,1,1,66,66
+goal,7,3,turn on the stove,1,1,73,71
+goal,7,4,turn on the stove,1,1,77,82
+goal,7,5,turn on the stove,1,1,80,81
+goal,7,6,turn on the stove,1,1,81,79
+goal,7,7,turn on the stove,1,1,80,80
+goal,7,8,turn on the stove,1,1,83,77
+goal,7,9,turn on the stove,1,1,75,73
+goal,7,10,turn on the stove,1,1,77,78
+goal,7,11,turn on the stove,1,1,71,78
+goal,7,12,turn on the stove,1,1,79,79
+goal,7,13,turn on the stove,1,1,69,67
+goal,7,14,turn on the stove,1,1,80,80
+goal,7,15,turn on the stove,1,1,67,66
+goal,7,16,turn on the stove,1,1,71,73
+goal,7,17,turn on the stove,1,1,81,81
+goal,7,18,turn on the stove,1,1,80,78
+goal,7,19,turn on the stove,1,1,73,74
+goal,7,20,turn on the stove,1,1,69,68
+goal,7,21,turn on the stove,1,1,64,65
+goal,7,22,turn on the stove,1,1,66,65
+goal,7,23,turn on the stove,1,1,65,65
+goal,7,24,turn on the stove,1,1,81,79
+goal,7,25,turn on the stove,1,1,71,69
+goal,7,26,turn on the stove,1,1,73,84
+goal,7,27,turn on the stove,1,1,67,69
+goal,7,28,turn on the stove,1,1,74,66
+goal,7,29,turn on the stove,1,1,76,80
+goal,7,30,turn on the stove,1,1,75,73
+goal,7,31,turn on the stove,1,1,69,72
+goal,7,32,turn on the stove,1,1,71,71
+goal,7,33,turn on the stove,1,1,73,73
+goal,7,34,turn on the stove,1,1,72,69
+goal,7,35,turn on the stove,1,1,80,84
+goal,7,36,turn on the stove,1,1,79,79
+goal,7,37,turn on the stove,1,1,60,62
+goal,7,38,turn on the stove,1,1,64,66
+goal,7,39,turn on the stove,1,1,64,64
+goal,7,40,turn on the stove,1,1,80,81
+goal,7,41,turn on the stove,1,1,81,81
+goal,7,42,turn on the stove,1,1,77,74
+goal,7,43,turn on the stove,1,1,65,65
+goal,7,44,turn on the stove,1,1,65,65
+goal,7,45,turn on the stove,1,1,76,76
+goal,7,46,turn on the stove,1,1,81,82
+goal,7,47,turn on the stove,1,1,71,73
+goal,7,48,turn on the stove,1,1,83,76
+goal,7,49,turn on the stove,1,1,75,69
+goal,8,0,put the bowl on the plate,1,1,72,72
+goal,8,1,put the bowl on the plate,1,1,118,85
+goal,8,2,put the bowl on the plate,1,1,73,73
+goal,8,3,put the bowl on the plate,1,1,76,76
+goal,8,4,put the bowl on the plate,1,1,85,88
+goal,8,5,put the bowl on the plate,1,1,76,78
+goal,8,6,put the bowl on the plate,1,1,70,76
+goal,8,7,put the bowl on the plate,1,1,145,80
+goal,8,8,put the bowl on the plate,1,1,79,81
+goal,8,9,put the bowl on the plate,1,1,82,83
+goal,8,10,put the bowl on the plate,1,1,75,74
+goal,8,11,put the bowl on the plate,1,1,76,77
+goal,8,12,put the bowl on the plate,1,1,70,70
+goal,8,13,put the bowl on the plate,1,1,72,71
+goal,8,14,put the bowl on the plate,1,1,74,76
+goal,8,15,put the bowl on the plate,1,1,73,72
+goal,8,16,put the bowl on the plate,1,1,75,75
+goal,8,17,put the bowl on the plate,0,1,600,83
+goal,8,18,put the bowl on the plate,1,1,80,81
+goal,8,19,put the bowl on the plate,1,1,77,74
+goal,8,20,put the bowl on the plate,1,1,319,85
+goal,8,21,put the bowl on the plate,1,1,78,77
+goal,8,22,put the bowl on the plate,1,1,75,74
+goal,8,23,put the bowl on the plate,1,1,76,75
+goal,8,24,put the bowl on the plate,1,1,84,83
+goal,8,25,put the bowl on the plate,1,1,75,78
+goal,8,26,put the bowl on the plate,1,1,77,81
+goal,8,27,put the bowl on the plate,1,1,72,72
+goal,8,28,put the bowl on the plate,1,1,73,75
+goal,8,29,put the bowl on the plate,1,1,317,77
+goal,8,30,put the bowl on the plate,1,1,76,78
+goal,8,31,put the bowl on the plate,1,1,73,74
+goal,8,32,put the bowl on the plate,1,1,79,78
+goal,8,33,put the bowl on the plate,1,1,74,75
+goal,8,34,put the bowl on the plate,1,1,75,75
+goal,8,35,put the bowl on the plate,1,1,76,75
+goal,8,36,put the bowl on the plate,1,1,76,75
+goal,8,37,put the bowl on the plate,1,1,73,73
+goal,8,38,put the bowl on the plate,1,1,72,72
+goal,8,39,put the bowl on the plate,1,1,75,75
+goal,8,40,put the bowl on the plate,1,1,75,75
+goal,8,41,put the bowl on the plate,1,1,75,77
+goal,8,42,put the bowl on the plate,1,1,80,84
+goal,8,43,put the bowl on the plate,1,1,79,88
+goal,8,44,put the bowl on the plate,1,1,83,84
+goal,8,45,put the bowl on the plate,1,1,79,81
+goal,8,46,put the bowl on the plate,1,1,79,80
+goal,8,47,put the bowl on the plate,1,1,79,78
+goal,8,48,put the bowl on the plate,1,1,82,78
+goal,8,49,put the bowl on the plate,1,1,81,80
+goal,9,0,put the wine bottle on the rack,1,1,138,137
+goal,9,1,put the wine bottle on the rack,1,1,149,181
+goal,9,2,put the wine bottle on the rack,1,1,458,137
+goal,9,3,put the wine bottle on the rack,1,1,137,139
+goal,9,4,put the wine bottle on the rack,0,0,600,600
+goal,9,5,put the wine bottle on the rack,0,0,600,600
+goal,9,6,put the wine bottle on the rack,0,0,600,600
+goal,9,7,put the wine bottle on the rack,1,1,141,141
+goal,9,8,put the wine bottle on the rack,1,1,146,147
+goal,9,9,put the wine bottle on the rack,1,1,148,141
+goal,9,10,put the wine bottle on the rack,1,1,138,159
+goal,9,11,put the wine bottle on the rack,1,1,134,159
+goal,9,12,put the wine bottle on the rack,1,1,151,158
+goal,9,13,put the wine bottle on the rack,1,1,129,156
+goal,9,14,put the wine bottle on the rack,1,1,132,128
+goal,9,15,put the wine bottle on the rack,0,1,600,127
+goal,9,16,put the wine bottle on the rack,1,1,132,126
+goal,9,17,put the wine bottle on the rack,1,1,129,145
+goal,9,18,put the wine bottle on the rack,0,0,600,600
+goal,9,19,put the wine bottle on the rack,0,0,600,600
+goal,9,20,put the wine bottle on the rack,1,1,129,131
+goal,9,21,put the wine bottle on the rack,1,1,132,133
+goal,9,22,put the wine bottle on the rack,1,1,123,123
+goal,9,23,put the wine bottle on the rack,1,1,133,124
+goal,9,24,put the wine bottle on the rack,0,0,600,600
+goal,9,25,put the wine bottle on the rack,0,0,600,600
+goal,9,26,put the wine bottle on the rack,1,1,128,135
+goal,9,27,put the wine bottle on the rack,1,1,120,120
+goal,9,28,put the wine bottle on the rack,0,1,600,253
+goal,9,29,put the wine bottle on the rack,0,1,600,155
+goal,9,30,put the wine bottle on the rack,1,0,139,600
+goal,9,31,put the wine bottle on the rack,1,1,132,134
+goal,9,32,put the wine bottle on the rack,1,1,118,118
+goal,9,33,put the wine bottle on the rack,1,1,154,165
+goal,9,34,put the wine bottle on the rack,1,1,152,147
+goal,9,35,put the wine bottle on the rack,1,1,133,135
+goal,9,36,put the wine bottle on the rack,0,0,600,600
+goal,9,37,put the wine bottle on the rack,1,1,133,134
+goal,9,38,put the wine bottle on the rack,1,1,134,132
+goal,9,39,put the wine bottle on the rack,1,1,140,142
+goal,9,40,put the wine bottle on the rack,1,1,144,311
+goal,9,41,put the wine bottle on the rack,1,1,151,157
+goal,9,42,put the wine bottle on the rack,0,0,600,600
+goal,9,43,put the wine bottle on the rack,1,1,134,117
+goal,9,44,put the wine bottle on the rack,1,1,500,152
+goal,9,45,put the wine bottle on the rack,1,1,127,132
+goal,9,46,put the wine bottle on the rack,0,0,600,600
+goal,9,47,put the wine bottle on the rack,1,1,133,125
+goal,9,48,put the wine bottle on the rack,1,1,137,135
+goal,9,49,put the wine bottle on the rack,1,1,130,127
+object,0,0,pick up the alphabet soup and place it in the basket,1,1,137,141
+object,0,1,pick up the alphabet soup and place it in the basket,1,1,143,147
+object,0,2,pick up the alphabet soup and place it in the basket,1,1,141,132
+object,0,3,pick up the alphabet soup and place it in the basket,1,1,144,144
+object,0,4,pick up the alphabet soup and place it in the basket,1,1,144,140
+object,0,5,pick up the alphabet soup and place it in the basket,1,1,137,129
+object,0,6,pick up the alphabet soup and place it in the basket,1,1,141,143
+object,0,7,pick up the alphabet soup and place it in the basket,1,1,137,135
+object,0,8,pick up the alphabet soup and place it in the basket,1,1,128,127
+object,0,9,pick up the alphabet soup and place it in the basket,1,1,141,143
+object,0,10,pick up the alphabet soup and place it in the basket,1,1,147,144
+object,0,11,pick up the alphabet soup and place it in the basket,1,1,138,138
+object,0,12,pick up the alphabet soup and place it in the basket,1,1,147,146
+object,0,13,pick up the alphabet soup and place it in the basket,1,1,141,141
+object,0,14,pick up the alphabet soup and place it in the basket,1,1,173,220
+object,0,15,pick up the alphabet soup and place it in the basket,1,1,178,137
+object,0,16,pick up the alphabet soup and place it in the basket,1,1,205,203
+object,0,17,pick up the alphabet soup and place it in the basket,1,1,141,129
+object,0,18,pick up the alphabet soup and place it in the basket,1,1,137,137
+object,0,19,pick up the alphabet soup and place it in the basket,1,1,215,197
+object,0,20,pick up the alphabet soup and place it in the basket,1,1,137,141
+object,0,21,pick up the alphabet soup and place it in the basket,1,1,177,185
+object,0,22,pick up the alphabet soup and place it in the basket,1,0,175,600
+object,0,23,pick up the alphabet soup and place it in the basket,1,1,136,137
+object,0,24,pick up the alphabet soup and place it in the basket,1,1,136,131
+object,0,25,pick up the alphabet soup and place it in the basket,1,1,171,173
+object,0,26,pick up the alphabet soup and place it in the basket,1,1,129,137
+object,0,27,pick up the alphabet soup and place it in the basket,1,1,141,141
+object,0,28,pick up the alphabet soup and place it in the basket,1,1,141,141
+object,0,29,pick up the alphabet soup and place it in the basket,1,1,133,144
+object,0,30,pick up the alphabet soup and place it in the basket,1,1,128,141
+object,0,31,pick up the alphabet soup and place it in the basket,1,0,127,600
+object,0,32,pick up the alphabet soup and place it in the basket,0,1,600,303
+object,0,33,pick up the alphabet soup and place it in the basket,1,1,144,140
+object,0,34,pick up the alphabet soup and place it in the basket,1,1,137,137
+object,0,35,pick up the alphabet soup and place it in the basket,1,1,141,147
+object,0,36,pick up the alphabet soup and place it in the basket,1,1,133,131
+object,0,37,pick up the alphabet soup and place it in the basket,1,1,133,136
+object,0,38,pick up the alphabet soup and place it in the basket,1,1,144,141
+object,0,39,pick up the alphabet soup and place it in the basket,1,1,132,137
+object,0,40,pick up the alphabet soup and place it in the basket,1,1,155,155
+object,0,41,pick up the alphabet soup and place it in the basket,1,1,201,145
+object,0,42,pick up the alphabet soup and place it in the basket,1,1,137,133
+object,0,43,pick up the alphabet soup and place it in the basket,1,1,140,143
+object,0,44,pick up the alphabet soup and place it in the basket,1,1,144,144
+object,0,45,pick up the alphabet soup and place it in the basket,1,1,136,121
+object,0,46,pick up the alphabet soup and place it in the basket,1,1,137,137
+object,0,47,pick up the alphabet soup and place it in the basket,1,1,137,137
+object,0,48,pick up the alphabet soup and place it in the basket,1,1,141,140
+object,0,49,pick up the alphabet soup and place it in the basket,1,1,128,124
+object,1,0,pick up the cream cheese and place it in the basket,1,1,124,120
+object,1,1,pick up the cream cheese and place it in the basket,1,1,126,126
+object,1,2,pick up the cream cheese and place it in the basket,1,1,132,127
+object,1,3,pick up the cream cheese and place it in the basket,1,1,120,126
+object,1,4,pick up the cream cheese and place it in the basket,1,1,131,130
+object,1,5,pick up the cream cheese and place it in the basket,1,1,152,124
+object,1,6,pick up the cream cheese and place it in the basket,1,1,120,119
+object,1,7,pick up the cream cheese and place it in the basket,1,1,123,131
+object,1,8,pick up the cream cheese and place it in the basket,1,1,148,120
+object,1,9,pick up the cream cheese and place it in the basket,1,1,127,123
+object,1,10,pick up the cream cheese and place it in the basket,1,1,124,119
+object,1,11,pick up the cream cheese and place it in the basket,1,1,129,129
+object,1,12,pick up the cream cheese and place it in the basket,1,1,130,127
+object,1,13,pick up the cream cheese and place it in the basket,1,1,119,120
+object,1,14,pick up the cream cheese and place it in the basket,1,1,119,123
+object,1,15,pick up the cream cheese and place it in the basket,1,1,119,115
+object,1,16,pick up the cream cheese and place it in the basket,1,1,521,135
+object,1,17,pick up the cream cheese and place it in the basket,1,1,120,119
+object,1,18,pick up the cream cheese and place it in the basket,1,1,124,120
+object,1,19,pick up the cream cheese and place it in the basket,1,1,123,126
+object,1,20,pick up the cream cheese and place it in the basket,1,1,124,124
+object,1,21,pick up the cream cheese and place it in the basket,1,1,152,120
+object,1,22,pick up the cream cheese and place it in the basket,1,1,120,124
+object,1,23,pick up the cream cheese and place it in the basket,1,1,124,119
+object,1,24,pick up the cream cheese and place it in the basket,1,1,174,175
+object,1,25,pick up the cream cheese and place it in the basket,1,1,127,126
+object,1,26,pick up the cream cheese and place it in the basket,1,1,119,119
+object,1,27,pick up the cream cheese and place it in the basket,1,1,120,120
+object,1,28,pick up the cream cheese and place it in the basket,1,1,124,149
+object,1,29,pick up the cream cheese and place it in the basket,1,1,123,126
+object,1,30,pick up the cream cheese and place it in the basket,1,1,126,126
+object,1,31,pick up the cream cheese and place it in the basket,1,1,120,120
+object,1,32,pick up the cream cheese and place it in the basket,1,1,120,120
+object,1,33,pick up the cream cheese and place it in the basket,1,1,124,127
+object,1,34,pick up the cream cheese and place it in the basket,1,1,127,124
+object,1,35,pick up the cream cheese and place it in the basket,1,1,124,123
+object,1,36,pick up the cream cheese and place it in the basket,1,1,126,131
+object,1,37,pick up the cream cheese and place it in the basket,1,1,119,123
+object,1,38,pick up the cream cheese and place it in the basket,1,1,120,120
+object,1,39,pick up the cream cheese and place it in the basket,1,1,120,124
+object,1,40,pick up the cream cheese and place it in the basket,1,1,127,115
+object,1,41,pick up the cream cheese and place it in the basket,1,1,119,126
+object,1,42,pick up the cream cheese and place it in the basket,1,1,120,124
+object,1,43,pick up the cream cheese and place it in the basket,1,1,121,152
+object,1,44,pick up the cream cheese and place it in the basket,1,1,120,120
+object,1,45,pick up the cream cheese and place it in the basket,1,1,115,126
+object,1,46,pick up the cream cheese and place it in the basket,1,1,191,117
+object,1,47,pick up the cream cheese and place it in the basket,1,1,115,119
+object,1,48,pick up the cream cheese and place it in the basket,1,1,119,119
+object,1,49,pick up the cream cheese and place it in the basket,1,1,120,141
+object,2,0,pick up the salad dressing and place it in the basket,1,1,122,161
+object,2,1,pick up the salad dressing and place it in the basket,1,1,111,117
+object,2,2,pick up the salad dressing and place it in the basket,1,1,107,105
+object,2,3,pick up the salad dressing and place it in the basket,1,1,124,114
+object,2,4,pick up the salad dressing and place it in the basket,1,1,114,112
+object,2,5,pick up the salad dressing and place it in the basket,1,1,110,112
+object,2,6,pick up the salad dressing and place it in the basket,1,1,110,116
+object,2,7,pick up the salad dressing and place it in the basket,1,1,121,118
+object,2,8,pick up the salad dressing and place it in the basket,1,1,124,123
+object,2,9,pick up the salad dressing and place it in the basket,1,1,117,119
+object,2,10,pick up the salad dressing and place it in the basket,1,1,117,115
+object,2,11,pick up the salad dressing and place it in the basket,1,1,117,118
+object,2,12,pick up the salad dressing and place it in the basket,1,1,120,121
+object,2,13,pick up the salad dressing and place it in the basket,1,1,117,115
+object,2,14,pick up the salad dressing and place it in the basket,1,1,110,112
+object,2,15,pick up the salad dressing and place it in the basket,1,1,122,114
+object,2,16,pick up the salad dressing and place it in the basket,1,1,118,117
+object,2,17,pick up the salad dressing and place it in the basket,1,1,119,118
+object,2,18,pick up the salad dressing and place it in the basket,1,1,109,113
+object,2,19,pick up the salad dressing and place it in the basket,1,1,120,119
+object,2,20,pick up the salad dressing and place it in the basket,1,1,124,134
+object,2,21,pick up the salad dressing and place it in the basket,1,1,116,115
+object,2,22,pick up the salad dressing and place it in the basket,1,1,116,112
+object,2,23,pick up the salad dressing and place it in the basket,1,1,119,116
+object,2,24,pick up the salad dressing and place it in the basket,1,1,117,116
+object,2,25,pick up the salad dressing and place it in the basket,1,1,126,122
+object,2,26,pick up the salad dressing and place it in the basket,1,1,115,113
+object,2,27,pick up the salad dressing and place it in the basket,1,1,121,125
+object,2,28,pick up the salad dressing and place it in the basket,1,1,122,121
+object,2,29,pick up the salad dressing and place it in the basket,1,1,116,119
+object,2,30,pick up the salad dressing and place it in the basket,1,1,125,124
+object,2,31,pick up the salad dressing and place it in the basket,1,1,117,118
+object,2,32,pick up the salad dressing and place it in the basket,1,1,110,111
+object,2,33,pick up the salad dressing and place it in the basket,1,1,111,112
+object,2,34,pick up the salad dressing and place it in the basket,1,1,117,116
+object,2,35,pick up the salad dressing and place it in the basket,1,1,122,118
+object,2,36,pick up the salad dressing and place it in the basket,1,1,108,106
+object,2,37,pick up the salad dressing and place it in the basket,1,1,121,116
+object,2,38,pick up the salad dressing and place it in the basket,1,1,122,118
+object,2,39,pick up the salad dressing and place it in the basket,1,1,114,118
+object,2,40,pick up the salad dressing and place it in the basket,1,1,117,124
+object,2,41,pick up the salad dressing and place it in the basket,1,1,117,150
+object,2,42,pick up the salad dressing and place it in the basket,1,1,123,122
+object,2,43,pick up the salad dressing and place it in the basket,1,1,122,115
+object,2,44,pick up the salad dressing and place it in the basket,1,1,114,114
+object,2,45,pick up the salad dressing and place it in the basket,1,1,113,113
+object,2,46,pick up the salad dressing and place it in the basket,1,1,117,114
+object,2,47,pick up the salad dressing and place it in the basket,1,1,117,121
+object,2,48,pick up the salad dressing and place it in the basket,1,1,107,106
+object,2,49,pick up the salad dressing and place it in the basket,1,1,118,111
+object,3,0,pick up the bbq sauce and place it in the basket,1,1,138,129
+object,3,1,pick up the bbq sauce and place it in the basket,1,1,122,125
+object,3,2,pick up the bbq sauce and place it in the basket,1,1,115,120
+object,3,3,pick up the bbq sauce and place it in the basket,1,1,130,129
+object,3,4,pick up the bbq sauce and place it in the basket,1,1,124,128
+object,3,5,pick up the bbq sauce and place it in the basket,0,1,600,133
+object,3,6,pick up the bbq sauce and place it in the basket,1,1,122,128
+object,3,7,pick up the bbq sauce and place it in the basket,1,1,118,118
+object,3,8,pick up the bbq sauce and place it in the basket,1,1,133,133
+object,3,9,pick up the bbq sauce and place it in the basket,1,1,129,133
+object,3,10,pick up the bbq sauce and place it in the basket,1,1,125,128
+object,3,11,pick up the bbq sauce and place it in the basket,1,1,125,128
+object,3,12,pick up the bbq sauce and place it in the basket,1,1,122,128
+object,3,13,pick up the bbq sauce and place it in the basket,1,1,130,126
+object,3,14,pick up the bbq sauce and place it in the basket,1,1,130,538
+object,3,15,pick up the bbq sauce and place it in the basket,1,1,140,141
+object,3,16,pick up the bbq sauce and place it in the basket,1,1,129,125
+object,3,17,pick up the bbq sauce and place it in the basket,0,0,600,600
+object,3,18,pick up the bbq sauce and place it in the basket,1,1,120,128
+object,3,19,pick up the bbq sauce and place it in the basket,1,1,137,140
+object,3,20,pick up the bbq sauce and place it in the basket,1,1,125,122
+object,3,21,pick up the bbq sauce and place it in the basket,1,1,118,122
+object,3,22,pick up the bbq sauce and place it in the basket,0,1,600,162
+object,3,23,pick up the bbq sauce and place it in the basket,1,1,124,125
+object,3,24,pick up the bbq sauce and place it in the basket,1,0,125,600
+object,3,25,pick up the bbq sauce and place it in the basket,1,1,119,123
+object,3,26,pick up the bbq sauce and place it in the basket,1,1,138,130
+object,3,27,pick up the bbq sauce and place it in the basket,1,1,122,122
+object,3,28,pick up the bbq sauce and place it in the basket,1,1,128,128
+object,3,29,pick up the bbq sauce and place it in the basket,1,1,125,128
+object,3,30,pick up the bbq sauce and place it in the basket,1,1,159,176
+object,3,31,pick up the bbq sauce and place it in the basket,1,1,118,118
+object,3,32,pick up the bbq sauce and place it in the basket,1,1,130,171
+object,3,33,pick up the bbq sauce and place it in the basket,1,1,112,122
+object,3,34,pick up the bbq sauce and place it in the basket,1,1,128,134
+object,3,35,pick up the bbq sauce and place it in the basket,1,1,125,130
+object,3,36,pick up the bbq sauce and place it in the basket,1,1,126,133
+object,3,37,pick up the bbq sauce and place it in the basket,1,1,125,289
+object,3,38,pick up the bbq sauce and place it in the basket,1,1,127,125
+object,3,39,pick up the bbq sauce and place it in the basket,1,1,122,122
+object,3,40,pick up the bbq sauce and place it in the basket,1,1,137,137
+object,3,41,pick up the bbq sauce and place it in the basket,1,1,128,124
+object,3,42,pick up the bbq sauce and place it in the basket,1,1,202,173
+object,3,43,pick up the bbq sauce and place it in the basket,1,1,134,133
+object,3,44,pick up the bbq sauce and place it in the basket,1,1,157,162
+object,3,45,pick up the bbq sauce and place it in the basket,1,1,125,128
+object,3,46,pick up the bbq sauce and place it in the basket,0,1,600,134
+object,3,47,pick up the bbq sauce and place it in the basket,0,0,600,600
+object,3,48,pick up the bbq sauce and place it in the basket,1,1,135,122
+object,3,49,pick up the bbq sauce and place it in the basket,1,1,128,138
+object,4,0,pick up the ketchup and place it in the basket,1,1,133,135
+object,4,1,pick up the ketchup and place it in the basket,1,1,135,129
+object,4,2,pick up the ketchup and place it in the basket,1,1,134,128
+object,4,3,pick up the ketchup and place it in the basket,1,1,140,137
+object,4,4,pick up the ketchup and place it in the basket,1,1,144,141
+object,4,5,pick up the ketchup and place it in the basket,1,1,121,123
+object,4,6,pick up the ketchup and place it in the basket,1,1,138,138
+object,4,7,pick up the ketchup and place it in the basket,1,1,137,134
+object,4,8,pick up the ketchup and place it in the basket,1,1,134,150
+object,4,9,pick up the ketchup and place it in the basket,1,1,139,138
+object,4,10,pick up the ketchup and place it in the basket,1,1,136,144
+object,4,11,pick up the ketchup and place it in the basket,1,1,136,136
+object,4,12,pick up the ketchup and place it in the basket,1,1,125,137
+object,4,13,pick up the ketchup and place it in the basket,1,1,134,138
+object,4,14,pick up the ketchup and place it in the basket,1,1,133,136
+object,4,15,pick up the ketchup and place it in the basket,1,1,138,141
+object,4,16,pick up the ketchup and place it in the basket,1,1,141,141
+object,4,17,pick up the ketchup and place it in the basket,1,1,132,137
+object,4,18,pick up the ketchup and place it in the basket,1,1,143,138
+object,4,19,pick up the ketchup and place it in the basket,1,1,139,138
+object,4,20,pick up the ketchup and place it in the basket,1,1,141,141
+object,4,21,pick up the ketchup and place it in the basket,1,1,138,133
+object,4,22,pick up the ketchup and place it in the basket,1,1,136,135
+object,4,23,pick up the ketchup and place it in the basket,1,1,150,141
+object,4,24,pick up the ketchup and place it in the basket,1,1,136,135
+object,4,25,pick up the ketchup and place it in the basket,1,1,146,137
+object,4,26,pick up the ketchup and place it in the basket,1,1,141,134
+object,4,27,pick up the ketchup and place it in the basket,1,1,132,138
+object,4,28,pick up the ketchup and place it in the basket,1,1,134,137
+object,4,29,pick up the ketchup and place it in the basket,1,1,138,134
+object,4,30,pick up the ketchup and place it in the basket,1,1,141,137
+object,4,31,pick up the ketchup and place it in the basket,1,1,134,137
+object,4,32,pick up the ketchup and place it in the basket,1,1,126,123
+object,4,33,pick up the ketchup and place it in the basket,1,1,150,136
+object,4,34,pick up the ketchup and place it in the basket,1,0,134,600
+object,4,35,pick up the ketchup and place it in the basket,1,0,138,600
+object,4,36,pick up the ketchup and place it in the basket,1,1,146,154
+object,4,37,pick up the ketchup and place it in the basket,1,1,154,144
+object,4,38,pick up the ketchup and place it in the basket,1,1,132,138
+object,4,39,pick up the ketchup and place it in the basket,1,1,139,139
+object,4,40,pick up the ketchup and place it in the basket,1,1,127,127
+object,4,41,pick up the ketchup and place it in the basket,1,1,132,128
+object,4,42,pick up the ketchup and place it in the basket,1,1,143,141
+object,4,43,pick up the ketchup and place it in the basket,1,1,132,129
+object,4,44,pick up the ketchup and place it in the basket,1,1,130,133
+object,4,45,pick up the ketchup and place it in the basket,1,1,138,138
+object,4,46,pick up the ketchup and place it in the basket,1,1,154,149
+object,4,47,pick up the ketchup and place it in the basket,1,1,133,144
+object,4,48,pick up the ketchup and place it in the basket,1,1,137,129
+object,4,49,pick up the ketchup and place it in the basket,1,0,137,600
+object,5,0,pick up the tomato sauce and place it in the basket,1,1,139,121
+object,5,1,pick up the tomato sauce and place it in the basket,1,1,125,128
+object,5,2,pick up the tomato sauce and place it in the basket,1,1,125,128
+object,5,3,pick up the tomato sauce and place it in the basket,1,1,121,126
+object,5,4,pick up the tomato sauce and place it in the basket,1,1,122,129
+object,5,5,pick up the tomato sauce and place it in the basket,1,1,125,124
+object,5,6,pick up the tomato sauce and place it in the basket,1,1,139,130
+object,5,7,pick up the tomato sauce and place it in the basket,1,1,107,107
+object,5,8,pick up the tomato sauce and place it in the basket,1,1,160,128
+object,5,9,pick up the tomato sauce and place it in the basket,1,1,128,127
+object,5,10,pick up the tomato sauce and place it in the basket,1,1,121,131
+object,5,11,pick up the tomato sauce and place it in the basket,1,1,108,128
+object,5,12,pick up the tomato sauce and place it in the basket,1,1,128,121
+object,5,13,pick up the tomato sauce and place it in the basket,1,1,163,149
+object,5,14,pick up the tomato sauce and place it in the basket,1,1,225,176
+object,5,15,pick up the tomato sauce and place it in the basket,1,1,128,121
+object,5,16,pick up the tomato sauce and place it in the basket,1,1,142,137
+object,5,17,pick up the tomato sauce and place it in the basket,1,1,133,131
+object,5,18,pick up the tomato sauce and place it in the basket,1,1,128,124
+object,5,19,pick up the tomato sauce and place it in the basket,1,1,121,160
+object,5,20,pick up the tomato sauce and place it in the basket,1,1,122,121
+object,5,21,pick up the tomato sauce and place it in the basket,1,1,145,124
+object,5,22,pick up the tomato sauce and place it in the basket,1,1,132,140
+object,5,23,pick up the tomato sauce and place it in the basket,1,1,160,169
+object,5,24,pick up the tomato sauce and place it in the basket,1,1,122,131
+object,5,25,pick up the tomato sauce and place it in the basket,0,0,600,600
+object,5,26,pick up the tomato sauce and place it in the basket,1,1,124,123
+object,5,27,pick up the tomato sauce and place it in the basket,1,1,127,122
+object,5,28,pick up the tomato sauce and place it in the basket,0,1,600,157
+object,5,29,pick up the tomato sauce and place it in the basket,1,1,125,125
+object,5,30,pick up the tomato sauce and place it in the basket,1,1,137,131
+object,5,31,pick up the tomato sauce and place it in the basket,1,1,185,160
+object,5,32,pick up the tomato sauce and place it in the basket,1,1,125,125
+object,5,33,pick up the tomato sauce and place it in the basket,1,0,153,600
+object,5,34,pick up the tomato sauce and place it in the basket,1,1,131,128
+object,5,35,pick up the tomato sauce and place it in the basket,1,1,129,140
+object,5,36,pick up the tomato sauce and place it in the basket,1,1,163,128
+object,5,37,pick up the tomato sauce and place it in the basket,1,1,131,131
+object,5,38,pick up the tomato sauce and place it in the basket,1,1,128,125
+object,5,39,pick up the tomato sauce and place it in the basket,1,1,165,170
+object,5,40,pick up the tomato sauce and place it in the basket,1,1,141,133
+object,5,41,pick up the tomato sauce and place it in the basket,1,1,185,138
+object,5,42,pick up the tomato sauce and place it in the basket,1,1,131,144
+object,5,43,pick up the tomato sauce and place it in the basket,1,0,137,600
+object,5,44,pick up the tomato sauce and place it in the basket,1,1,128,128
+object,5,45,pick up the tomato sauce and place it in the basket,1,1,121,121
+object,5,46,pick up the tomato sauce and place it in the basket,1,1,128,133
+object,5,47,pick up the tomato sauce and place it in the basket,1,1,122,120
+object,5,48,pick up the tomato sauce and place it in the basket,1,1,204,147
+object,5,49,pick up the tomato sauce and place it in the basket,1,1,111,128
+object,6,0,pick up the butter and place it in the basket,1,1,147,147
+object,6,1,pick up the butter and place it in the basket,1,1,151,155
+object,6,2,pick up the butter and place it in the basket,1,1,144,146
+object,6,3,pick up the butter and place it in the basket,1,1,147,155
+object,6,4,pick up the butter and place it in the basket,1,1,141,135
+object,6,5,pick up the butter and place it in the basket,1,1,155,141
+object,6,6,pick up the butter and place it in the basket,1,1,155,158
+object,6,7,pick up the butter and place it in the basket,1,1,142,139
+object,6,8,pick up the butter and place it in the basket,1,1,142,145
+object,6,9,pick up the butter and place it in the basket,1,1,139,142
+object,6,10,pick up the butter and place it in the basket,1,1,151,151
+object,6,11,pick up the butter and place it in the basket,1,1,145,155
+object,6,12,pick up the butter and place it in the basket,1,1,137,143
+object,6,13,pick up the butter and place it in the basket,1,1,139,142
+object,6,14,pick up the butter and place it in the basket,1,1,139,141
+object,6,15,pick up the butter and place it in the basket,1,1,147,147
+object,6,16,pick up the butter and place it in the basket,1,0,207,600
+object,6,17,pick up the butter and place it in the basket,1,1,148,146
+object,6,18,pick up the butter and place it in the basket,1,1,142,137
+object,6,19,pick up the butter and place it in the basket,1,1,145,161
+object,6,20,pick up the butter and place it in the basket,1,1,146,155
+object,6,21,pick up the butter and place it in the basket,1,1,143,145
+object,6,22,pick up the butter and place it in the basket,1,1,155,147
+object,6,23,pick up the butter and place it in the basket,1,1,142,139
+object,6,24,pick up the butter and place it in the basket,1,1,145,157
+object,6,25,pick up the butter and place it in the basket,1,1,132,133
+object,6,26,pick up the butter and place it in the basket,1,1,145,145
+object,6,27,pick up the butter and place it in the basket,1,1,145,134
+object,6,28,pick up the butter and place it in the basket,1,1,147,148
+object,6,29,pick up the butter and place it in the basket,1,1,142,145
+object,6,30,pick up the butter and place it in the basket,1,1,145,134
+object,6,31,pick up the butter and place it in the basket,1,1,143,162
+object,6,32,pick up the butter and place it in the basket,1,1,147,147
+object,6,33,pick up the butter and place it in the basket,1,1,125,139
+object,6,34,pick up the butter and place it in the basket,1,1,136,145
+object,6,35,pick up the butter and place it in the basket,1,1,155,146
+object,6,36,pick up the butter and place it in the basket,1,1,151,145
+object,6,37,pick up the butter and place it in the basket,1,1,147,144
+object,6,38,pick up the butter and place it in the basket,1,1,147,142
+object,6,39,pick up the butter and place it in the basket,1,1,141,142
+object,6,40,pick up the butter and place it in the basket,1,1,145,144
+object,6,41,pick up the butter and place it in the basket,1,1,231,140
+object,6,42,pick up the butter and place it in the basket,1,1,145,145
+object,6,43,pick up the butter and place it in the basket,1,1,147,145
+object,6,44,pick up the butter and place it in the basket,1,1,147,142
+object,6,45,pick up the butter and place it in the basket,1,1,142,143
+object,6,46,pick up the butter and place it in the basket,1,1,146,141
+object,6,47,pick up the butter and place it in the basket,1,0,155,600
+object,6,48,pick up the butter and place it in the basket,1,1,147,142
+object,6,49,pick up the butter and place it in the basket,1,1,140,137
+object,7,0,pick up the milk and place it in the basket,1,1,127,128
+object,7,1,pick up the milk and place it in the basket,1,1,139,134
+object,7,2,pick up the milk and place it in the basket,1,1,136,164
+object,7,3,pick up the milk and place it in the basket,1,1,135,136
+object,7,4,pick up the milk and place it in the basket,1,1,130,125
+object,7,5,pick up the milk and place it in the basket,1,1,140,124
+object,7,6,pick up the milk and place it in the basket,1,1,126,127
+object,7,7,pick up the milk and place it in the basket,1,1,125,127
+object,7,8,pick up the milk and place it in the basket,1,1,130,137
+object,7,9,pick up the milk and place it in the basket,1,0,120,600
+object,7,10,pick up the milk and place it in the basket,1,1,136,140
+object,7,11,pick up the milk and place it in the basket,1,1,128,128
+object,7,12,pick up the milk and place it in the basket,1,1,129,121
+object,7,13,pick up the milk and place it in the basket,1,1,138,141
+object,7,14,pick up the milk and place it in the basket,1,1,132,129
+object,7,15,pick up the milk and place it in the basket,1,1,125,118
+object,7,16,pick up the milk and place it in the basket,1,1,133,137
+object,7,17,pick up the milk and place it in the basket,1,1,124,125
+object,7,18,pick up the milk and place it in the basket,1,1,133,127
+object,7,19,pick up the milk and place it in the basket,1,1,130,130
+object,7,20,pick up the milk and place it in the basket,1,1,134,129
+object,7,21,pick up the milk and place it in the basket,1,1,129,129
+object,7,22,pick up the milk and place it in the basket,1,1,115,114
+object,7,23,pick up the milk and place it in the basket,1,1,120,120
+object,7,24,pick up the milk and place it in the basket,1,1,138,135
+object,7,25,pick up the milk and place it in the basket,1,1,123,129
+object,7,26,pick up the milk and place it in the basket,1,1,163,135
+object,7,27,pick up the milk and place it in the basket,1,1,128,126
+object,7,28,pick up the milk and place it in the basket,1,1,131,130
+object,7,29,pick up the milk and place it in the basket,1,1,124,125
+object,7,30,pick up the milk and place it in the basket,0,1,600,123
+object,7,31,pick up the milk and place it in the basket,1,1,120,128
+object,7,32,pick up the milk and place it in the basket,1,1,146,162
+object,7,33,pick up the milk and place it in the basket,1,1,133,154
+object,7,34,pick up the milk and place it in the basket,1,1,116,117
+object,7,35,pick up the milk and place it in the basket,1,1,127,141
+object,7,36,pick up the milk and place it in the basket,1,1,125,131
+object,7,37,pick up the milk and place it in the basket,1,1,129,127
+object,7,38,pick up the milk and place it in the basket,1,1,128,127
+object,7,39,pick up the milk and place it in the basket,1,1,129,182
+object,7,40,pick up the milk and place it in the basket,1,1,127,129
+object,7,41,pick up the milk and place it in the basket,1,1,135,139
+object,7,42,pick up the milk and place it in the basket,1,1,124,125
+object,7,43,pick up the milk and place it in the basket,1,1,129,131
+object,7,44,pick up the milk and place it in the basket,1,1,127,128
+object,7,45,pick up the milk and place it in the basket,1,1,139,126
+object,7,46,pick up the milk and place it in the basket,1,1,142,143
+object,7,47,pick up the milk and place it in the basket,1,1,135,126
+object,7,48,pick up the milk and place it in the basket,1,1,131,150
+object,7,49,pick up the milk and place it in the basket,1,1,129,130
+object,8,0,pick up the chocolate pudding and place it in the basket,1,1,139,140
+object,8,1,pick up the chocolate pudding and place it in the basket,1,1,146,147
+object,8,2,pick up the chocolate pudding and place it in the basket,1,1,152,146
+object,8,3,pick up the chocolate pudding and place it in the basket,1,1,143,140
+object,8,4,pick up the chocolate pudding and place it in the basket,1,1,136,136
+object,8,5,pick up the chocolate pudding and place it in the basket,1,1,148,146
+object,8,6,pick up the chocolate pudding and place it in the basket,1,1,143,135
+object,8,7,pick up the chocolate pudding and place it in the basket,1,1,140,142
+object,8,8,pick up the chocolate pudding and place it in the basket,1,1,148,146
+object,8,9,pick up the chocolate pudding and place it in the basket,1,1,143,143
+object,8,10,pick up the chocolate pudding and place it in the basket,1,1,140,146
+object,8,11,pick up the chocolate pudding and place it in the basket,1,1,143,136
+object,8,12,pick up the chocolate pudding and place it in the basket,1,1,145,146
+object,8,13,pick up the chocolate pudding and place it in the basket,1,1,153,169
+object,8,14,pick up the chocolate pudding and place it in the basket,1,1,148,152
+object,8,15,pick up the chocolate pudding and place it in the basket,1,1,147,146
+object,8,16,pick up the chocolate pudding and place it in the basket,1,1,152,152
+object,8,17,pick up the chocolate pudding and place it in the basket,1,1,147,148
+object,8,18,pick up the chocolate pudding and place it in the basket,1,1,140,135
+object,8,19,pick up the chocolate pudding and place it in the basket,1,1,152,157
+object,8,20,pick up the chocolate pudding and place it in the basket,1,1,191,140
+object,8,21,pick up the chocolate pudding and place it in the basket,1,1,146,148
+object,8,22,pick up the chocolate pudding and place it in the basket,1,1,152,152
+object,8,23,pick up the chocolate pudding and place it in the basket,1,1,143,143
+object,8,24,pick up the chocolate pudding and place it in the basket,1,1,152,148
+object,8,25,pick up the chocolate pudding and place it in the basket,1,1,152,148
+object,8,26,pick up the chocolate pudding and place it in the basket,1,1,148,145
+object,8,27,pick up the chocolate pudding and place it in the basket,1,1,145,140
+object,8,28,pick up the chocolate pudding and place it in the basket,1,1,146,147
+object,8,29,pick up the chocolate pudding and place it in the basket,1,1,147,151
+object,8,30,pick up the chocolate pudding and place it in the basket,1,1,152,147
+object,8,31,pick up the chocolate pudding and place it in the basket,1,1,149,161
+object,8,32,pick up the chocolate pudding and place it in the basket,1,1,143,178
+object,8,33,pick up the chocolate pudding and place it in the basket,1,1,152,148
+object,8,34,pick up the chocolate pudding and place it in the basket,1,1,135,136
+object,8,35,pick up the chocolate pudding and place it in the basket,1,1,157,149
+object,8,36,pick up the chocolate pudding and place it in the basket,1,1,152,146
+object,8,37,pick up the chocolate pudding and place it in the basket,1,1,145,147
+object,8,38,pick up the chocolate pudding and place it in the basket,1,1,159,152
+object,8,39,pick up the chocolate pudding and place it in the basket,1,1,148,148
+object,8,40,pick up the chocolate pudding and place it in the basket,1,1,145,140
+object,8,41,pick up the chocolate pudding and place it in the basket,1,1,145,143
+object,8,42,pick up the chocolate pudding and place it in the basket,1,1,146,145
+object,8,43,pick up the chocolate pudding and place it in the basket,1,1,152,152
+object,8,44,pick up the chocolate pudding and place it in the basket,1,1,147,147
+object,8,45,pick up the chocolate pudding and place it in the basket,1,1,143,148
+object,8,46,pick up the chocolate pudding and place it in the basket,1,1,142,143
+object,8,47,pick up the chocolate pudding and place it in the basket,1,1,146,148
+object,8,48,pick up the chocolate pudding and place it in the basket,1,1,178,140
+object,8,49,pick up the chocolate pudding and place it in the basket,1,1,143,141
+object,9,0,pick up the orange juice and place it in the basket,1,1,121,135
+object,9,1,pick up the orange juice and place it in the basket,1,1,119,119
+object,9,2,pick up the orange juice and place it in the basket,1,1,116,118
+object,9,3,pick up the orange juice and place it in the basket,1,1,113,114
+object,9,4,pick up the orange juice and place it in the basket,1,1,122,120
+object,9,5,pick up the orange juice and place it in the basket,1,1,155,116
+object,9,6,pick up the orange juice and place it in the basket,1,1,124,138
+object,9,7,pick up the orange juice and place it in the basket,1,1,107,125
+object,9,8,pick up the orange juice and place it in the basket,1,1,113,117
+object,9,9,pick up the orange juice and place it in the basket,1,1,129,131
+object,9,10,pick up the orange juice and place it in the basket,1,1,119,118
+object,9,11,pick up the orange juice and place it in the basket,1,1,110,115
+object,9,12,pick up the orange juice and place it in the basket,1,1,127,127
+object,9,13,pick up the orange juice and place it in the basket,1,1,122,115
+object,9,14,pick up the orange juice and place it in the basket,1,1,122,121
+object,9,15,pick up the orange juice and place it in the basket,1,1,133,121
+object,9,16,pick up the orange juice and place it in the basket,1,1,126,126
+object,9,17,pick up the orange juice and place it in the basket,1,1,117,117
+object,9,18,pick up the orange juice and place it in the basket,1,1,129,118
+object,9,19,pick up the orange juice and place it in the basket,1,1,117,122
+object,9,20,pick up the orange juice and place it in the basket,1,1,123,120
+object,9,21,pick up the orange juice and place it in the basket,1,1,122,121
+object,9,22,pick up the orange juice and place it in the basket,1,1,115,132
+object,9,23,pick up the orange juice and place it in the basket,1,1,119,118
+object,9,24,pick up the orange juice and place it in the basket,1,1,123,121
+object,9,25,pick up the orange juice and place it in the basket,1,1,114,111
+object,9,26,pick up the orange juice and place it in the basket,1,1,119,120
+object,9,27,pick up the orange juice and place it in the basket,1,1,124,123
+object,9,28,pick up the orange juice and place it in the basket,1,1,123,121
+object,9,29,pick up the orange juice and place it in the basket,1,1,116,115
+object,9,30,pick up the orange juice and place it in the basket,1,1,123,128
+object,9,31,pick up the orange juice and place it in the basket,1,1,120,198
+object,9,32,pick up the orange juice and place it in the basket,1,1,104,105
+object,9,33,pick up the orange juice and place it in the basket,1,1,118,116
+object,9,34,pick up the orange juice and place it in the basket,1,1,121,122
+object,9,35,pick up the orange juice and place it in the basket,1,1,114,119
+object,9,36,pick up the orange juice and place it in the basket,1,1,111,116
+object,9,37,pick up the orange juice and place it in the basket,1,1,128,126
+object,9,38,pick up the orange juice and place it in the basket,1,1,115,117
+object,9,39,pick up the orange juice and place it in the basket,1,1,119,117
+object,9,40,pick up the orange juice and place it in the basket,1,1,141,129
+object,9,41,pick up the orange juice and place it in the basket,1,1,124,123
+object,9,42,pick up the orange juice and place it in the basket,1,1,110,122
+object,9,43,pick up the orange juice and place it in the basket,1,1,115,111
+object,9,44,pick up the orange juice and place it in the basket,1,1,131,120
+object,9,45,pick up the orange juice and place it in the basket,1,1,114,123
+object,9,46,pick up the orange juice and place it in the basket,1,1,111,111
+object,9,47,pick up the orange juice and place it in the basket,1,1,117,117
+object,9,48,pick up the orange juice and place it in the basket,1,1,123,123
+object,9,49,pick up the orange juice and place it in the basket,1,1,123,122
+spatial,0,0,pick up the black bowl between the plate and the ramekin and place it on the plate,1,1,80,118
+spatial,0,1,pick up the black bowl between the plate and the ramekin and place it on the plate,1,1,79,79
+spatial,0,2,pick up the black bowl between the plate and the ramekin and place it on the plate,1,1,80,80
+spatial,0,3,pick up the black bowl between the plate and the ramekin and place it on the plate,1,1,79,79
+spatial,0,4,pick up the black bowl between the plate and the ramekin and place it on the plate,1,1,74,72
+spatial,0,5,pick up the black bowl between the plate and the ramekin and place it on the plate,1,1,76,77
+spatial,0,6,pick up the black bowl between the plate and the ramekin and place it on the plate,1,1,76,78
+spatial,0,7,pick up the black bowl between the plate and the ramekin and place it on the plate,1,1,156,73
+spatial,0,8,pick up the black bowl between the plate and the ramekin and place it on the plate,1,1,79,80
+spatial,0,9,pick up the black bowl between the plate and the ramekin and place it on the plate,1,1,111,76
+spatial,0,10,pick up the black bowl between the plate and the ramekin and place it on the plate,0,1,600,106
+spatial,0,11,pick up the black bowl between the plate and the ramekin and place it on the plate,1,1,138,73
+spatial,0,12,pick up the black bowl between the plate and the ramekin and place it on the plate,1,1,79,76
+spatial,0,13,pick up the black bowl between the plate and the ramekin and place it on the plate,0,0,600,600
+spatial,0,14,pick up the black bowl between the plate and the ramekin and place it on the plate,1,1,78,98
+spatial,0,15,pick up the black bowl between the plate and the ramekin and place it on the plate,1,1,74,68
+spatial,0,16,pick up the black bowl between the plate and the ramekin and place it on the plate,1,1,77,77
+spatial,0,17,pick up the black bowl between the plate and the ramekin and place it on the plate,1,1,73,74
+spatial,0,18,pick up the black bowl between the plate and the ramekin and place it on the plate,1,1,76,77
+spatial,0,19,pick up the black bowl between the plate and the ramekin and place it on the plate,1,1,76,73
+spatial,0,20,pick up the black bowl between the plate and the ramekin and place it on the plate,1,1,80,87
+spatial,0,21,pick up the black bowl between the plate and the ramekin and place it on the plate,1,1,85,83
+spatial,0,22,pick up the black bowl between the plate and the ramekin and place it on the plate,1,1,77,88
+spatial,0,23,pick up the black bowl between the plate and the ramekin and place it on the plate,1,1,73,80
+spatial,0,24,pick up the black bowl between the plate and the ramekin and place it on the plate,1,0,73,600
+spatial,0,25,pick up the black bowl between the plate and the ramekin and place it on the plate,1,1,71,76
+spatial,0,26,pick up the black bowl between the plate and the ramekin and place it on the plate,1,1,80,74
+spatial,0,27,pick up the black bowl between the plate and the ramekin and place it on the plate,1,1,81,74
+spatial,0,28,pick up the black bowl between the plate and the ramekin and place it on the plate,1,1,74,72
+spatial,0,29,pick up the black bowl between the plate and the ramekin and place it on the plate,1,1,75,77
+spatial,0,30,pick up the black bowl between the plate and the ramekin and place it on the plate,1,1,76,81
+spatial,0,31,pick up the black bowl between the plate and the ramekin and place it on the plate,1,1,77,81
+spatial,0,32,pick up the black bowl between the plate and the ramekin and place it on the plate,1,1,81,82
+spatial,0,33,pick up the black bowl between the plate and the ramekin and place it on the plate,1,1,74,85
+spatial,0,34,pick up the black bowl between the plate and the ramekin and place it on the plate,1,1,99,73
+spatial,0,35,pick up the black bowl between the plate and the ramekin and place it on the plate,1,1,215,81
+spatial,0,36,pick up the black bowl between the plate and the ramekin and place it on the plate,1,1,84,112
+spatial,0,37,pick up the black bowl between the plate and the ramekin and place it on the plate,1,1,77,73
+spatial,0,38,pick up the black bowl between the plate and the ramekin and place it on the plate,1,1,82,75
+spatial,0,39,pick up the black bowl between the plate and the ramekin and place it on the plate,1,1,70,73
+spatial,0,40,pick up the black bowl between the plate and the ramekin and place it on the plate,1,1,79,80
+spatial,0,41,pick up the black bowl between the plate and the ramekin and place it on the plate,1,1,80,73
+spatial,0,42,pick up the black bowl between the plate and the ramekin and place it on the plate,1,1,83,75
+spatial,0,43,pick up the black bowl between the plate and the ramekin and place it on the plate,1,1,73,78
+spatial,0,44,pick up the black bowl between the plate and the ramekin and place it on the plate,1,1,73,71
+spatial,0,45,pick up the black bowl between the plate and the ramekin and place it on the plate,1,1,79,79
+spatial,0,46,pick up the black bowl between the plate and the ramekin and place it on the plate,1,1,79,72
+spatial,0,47,pick up the black bowl between the plate and the ramekin and place it on the plate,1,1,117,80
+spatial,0,48,pick up the black bowl between the plate and the ramekin and place it on the plate,1,1,76,82
+spatial,0,49,pick up the black bowl between the plate and the ramekin and place it on the plate,1,1,80,70
+spatial,1,0,pick up the black bowl next to the ramekin and place it on the plate,1,1,109,111
+spatial,1,1,pick up the black bowl next to the ramekin and place it on the plate,1,1,106,105
+spatial,1,2,pick up the black bowl next to the ramekin and place it on the plate,1,1,109,119
+spatial,1,3,pick up the black bowl next to the ramekin and place it on the plate,1,1,112,111
+spatial,1,4,pick up the black bowl next to the ramekin and place it on the plate,1,1,111,109
+spatial,1,5,pick up the black bowl next to the ramekin and place it on the plate,1,1,106,104
+spatial,1,6,pick up the black bowl next to the ramekin and place it on the plate,1,1,109,110
+spatial,1,7,pick up the black bowl next to the ramekin and place it on the plate,1,1,112,110
+spatial,1,8,pick up the black bowl next to the ramekin and place it on the plate,1,1,108,99
+spatial,1,9,pick up the black bowl next to the ramekin and place it on the plate,1,1,107,110
+spatial,1,10,pick up the black bowl next to the ramekin and place it on the plate,1,1,108,124
+spatial,1,11,pick up the black bowl next to the ramekin and place it on the plate,1,1,105,104
+spatial,1,12,pick up the black bowl next to the ramekin and place it on the plate,1,1,105,107
+spatial,1,13,pick up the black bowl next to the ramekin and place it on the plate,1,1,105,110
+spatial,1,14,pick up the black bowl next to the ramekin and place it on the plate,1,1,101,105
+spatial,1,15,pick up the black bowl next to the ramekin and place it on the plate,1,1,108,103
+spatial,1,16,pick up the black bowl next to the ramekin and place it on the plate,1,1,102,103
+spatial,1,17,pick up the black bowl next to the ramekin and place it on the plate,1,1,103,106
+spatial,1,18,pick up the black bowl next to the ramekin and place it on the plate,1,1,104,103
+spatial,1,19,pick up the black bowl next to the ramekin and place it on the plate,1,1,107,101
+spatial,1,20,pick up the black bowl next to the ramekin and place it on the plate,1,1,115,112
+spatial,1,21,pick up the black bowl next to the ramekin and place it on the plate,0,1,600,102
+spatial,1,22,pick up the black bowl next to the ramekin and place it on the plate,1,1,110,111
+spatial,1,23,pick up the black bowl next to the ramekin and place it on the plate,1,1,115,109
+spatial,1,24,pick up the black bowl next to the ramekin and place it on the plate,1,1,111,112
+spatial,1,25,pick up the black bowl next to the ramekin and place it on the plate,1,1,108,103
+spatial,1,26,pick up the black bowl next to the ramekin and place it on the plate,1,1,108,104
+spatial,1,27,pick up the black bowl next to the ramekin and place it on the plate,1,1,108,107
+spatial,1,28,pick up the black bowl next to the ramekin and place it on the plate,1,1,103,104
+spatial,1,29,pick up the black bowl next to the ramekin and place it on the plate,1,1,108,107
+spatial,1,30,pick up the black bowl next to the ramekin and place it on the plate,1,1,111,106
+spatial,1,31,pick up the black bowl next to the ramekin and place it on the plate,1,1,108,106
+spatial,1,32,pick up the black bowl next to the ramekin and place it on the plate,0,1,600,106
+spatial,1,33,pick up the black bowl next to the ramekin and place it on the plate,1,1,111,180
+spatial,1,34,pick up the black bowl next to the ramekin and place it on the plate,1,1,111,105
+spatial,1,35,pick up the black bowl next to the ramekin and place it on the plate,1,1,104,106
+spatial,1,36,pick up the black bowl next to the ramekin and place it on the plate,1,1,110,110
+spatial,1,37,pick up the black bowl next to the ramekin and place it on the plate,1,1,105,103
+spatial,1,38,pick up the black bowl next to the ramekin and place it on the plate,1,1,109,102
+spatial,1,39,pick up the black bowl next to the ramekin and place it on the plate,1,1,103,107
+spatial,1,40,pick up the black bowl next to the ramekin and place it on the plate,1,1,107,106
+spatial,1,41,pick up the black bowl next to the ramekin and place it on the plate,1,1,104,105
+spatial,1,42,pick up the black bowl next to the ramekin and place it on the plate,1,1,106,105
+spatial,1,43,pick up the black bowl next to the ramekin and place it on the plate,1,1,395,141
+spatial,1,44,pick up the black bowl next to the ramekin and place it on the plate,1,1,103,105
+spatial,1,45,pick up the black bowl next to the ramekin and place it on the plate,1,1,109,107
+spatial,1,46,pick up the black bowl next to the ramekin and place it on the plate,1,1,113,265
+spatial,1,47,pick up the black bowl next to the ramekin and place it on the plate,1,1,107,108
+spatial,1,48,pick up the black bowl next to the ramekin and place it on the plate,1,1,126,106
+spatial,1,49,pick up the black bowl next to the ramekin and place it on the plate,1,1,110,109
+spatial,2,0,pick up the black bowl from table center and place it on the plate,1,1,105,102
+spatial,2,1,pick up the black bowl from table center and place it on the plate,1,1,94,95
+spatial,2,2,pick up the black bowl from table center and place it on the plate,1,1,99,93
+spatial,2,3,pick up the black bowl from table center and place it on the plate,1,1,87,87
+spatial,2,4,pick up the black bowl from table center and place it on the plate,1,1,93,97
+spatial,2,5,pick up the black bowl from table center and place it on the plate,1,1,95,96
+spatial,2,6,pick up the black bowl from table center and place it on the plate,1,1,98,96
+spatial,2,7,pick up the black bowl from table center and place it on the plate,1,1,99,99
+spatial,2,8,pick up the black bowl from table center and place it on the plate,1,1,109,100
+spatial,2,9,pick up the black bowl from table center and place it on the plate,1,1,100,98
+spatial,2,10,pick up the black bowl from table center and place it on the plate,1,1,96,95
+spatial,2,11,pick up the black bowl from table center and place it on the plate,1,1,92,90
+spatial,2,12,pick up the black bowl from table center and place it on the plate,1,1,98,98
+spatial,2,13,pick up the black bowl from table center and place it on the plate,1,1,90,88
+spatial,2,14,pick up the black bowl from table center and place it on the plate,1,1,93,92
+spatial,2,15,pick up the black bowl from table center and place it on the plate,1,1,99,98
+spatial,2,16,pick up the black bowl from table center and place it on the plate,1,1,91,96
+spatial,2,17,pick up the black bowl from table center and place it on the plate,1,1,103,111
+spatial,2,18,pick up the black bowl from table center and place it on the plate,1,1,93,92
+spatial,2,19,pick up the black bowl from table center and place it on the plate,1,1,98,96
+spatial,2,20,pick up the black bowl from table center and place it on the plate,1,1,103,100
+spatial,2,21,pick up the black bowl from table center and place it on the plate,1,1,92,91
+spatial,2,22,pick up the black bowl from table center and place it on the plate,1,1,95,99
+spatial,2,23,pick up the black bowl from table center and place it on the plate,1,1,98,101
+spatial,2,24,pick up the black bowl from table center and place it on the plate,1,1,97,95
+spatial,2,25,pick up the black bowl from table center and place it on the plate,1,1,94,105
+spatial,2,26,pick up the black bowl from table center and place it on the plate,1,1,92,95
+spatial,2,27,pick up the black bowl from table center and place it on the plate,1,1,91,94
+spatial,2,28,pick up the black bowl from table center and place it on the plate,1,1,96,95
+spatial,2,29,pick up the black bowl from table center and place it on the plate,1,1,102,103
+spatial,2,30,pick up the black bowl from table center and place it on the plate,1,1,92,101
+spatial,2,31,pick up the black bowl from table center and place it on the plate,1,1,89,90
+spatial,2,32,pick up the black bowl from table center and place it on the plate,1,1,99,94
+spatial,2,33,pick up the black bowl from table center and place it on the plate,1,1,103,104
+spatial,2,34,pick up the black bowl from table center and place it on the plate,1,1,87,85
+spatial,2,35,pick up the black bowl from table center and place it on the plate,1,1,100,97
+spatial,2,36,pick up the black bowl from table center and place it on the plate,1,1,115,116
+spatial,2,37,pick up the black bowl from table center and place it on the plate,1,1,97,94
+spatial,2,38,pick up the black bowl from table center and place it on the plate,1,1,101,98
+spatial,2,39,pick up the black bowl from table center and place it on the plate,1,1,94,96
+spatial,2,40,pick up the black bowl from table center and place it on the plate,1,1,99,98
+spatial,2,41,pick up the black bowl from table center and place it on the plate,1,1,106,106
+spatial,2,42,pick up the black bowl from table center and place it on the plate,1,1,109,110
+spatial,2,43,pick up the black bowl from table center and place it on the plate,1,1,92,92
+spatial,2,44,pick up the black bowl from table center and place it on the plate,1,1,97,94
+spatial,2,45,pick up the black bowl from table center and place it on the plate,1,1,97,99
+spatial,2,46,pick up the black bowl from table center and place it on the plate,1,1,94,93
+spatial,2,47,pick up the black bowl from table center and place it on the plate,1,1,92,94
+spatial,2,48,pick up the black bowl from table center and place it on the plate,1,1,91,89
+spatial,2,49,pick up the black bowl from table center and place it on the plate,1,1,102,97
+spatial,3,0,pick up the black bowl on the cookie box and place it on the plate,1,1,85,83
+spatial,3,1,pick up the black bowl on the cookie box and place it on the plate,1,1,87,83
+spatial,3,2,pick up the black bowl on the cookie box and place it on the plate,1,1,83,82
+spatial,3,3,pick up the black bowl on the cookie box and place it on the plate,1,1,82,82
+spatial,3,4,pick up the black bowl on the cookie box and place it on the plate,1,1,84,87
+spatial,3,5,pick up the black bowl on the cookie box and place it on the plate,1,1,81,80
+spatial,3,6,pick up the black bowl on the cookie box and place it on the plate,1,1,81,80
+spatial,3,7,pick up the black bowl on the cookie box and place it on the plate,1,1,79,80
+spatial,3,8,pick up the black bowl on the cookie box and place it on the plate,1,1,84,83
+spatial,3,9,pick up the black bowl on the cookie box and place it on the plate,1,0,84,600
+spatial,3,10,pick up the black bowl on the cookie box and place it on the plate,1,1,89,87
+spatial,3,11,pick up the black bowl on the cookie box and place it on the plate,1,1,78,91
+spatial,3,12,pick up the black bowl on the cookie box and place it on the plate,1,1,81,86
+spatial,3,13,pick up the black bowl on the cookie box and place it on the plate,1,1,80,80
+spatial,3,14,pick up the black bowl on the cookie box and place it on the plate,1,1,80,82
+spatial,3,15,pick up the black bowl on the cookie box and place it on the plate,1,1,79,80
+spatial,3,16,pick up the black bowl on the cookie box and place it on the plate,1,1,84,84
+spatial,3,17,pick up the black bowl on the cookie box and place it on the plate,1,1,81,80
+spatial,3,18,pick up the black bowl on the cookie box and place it on the plate,1,1,81,81
+spatial,3,19,pick up the black bowl on the cookie box and place it on the plate,1,1,80,79
+spatial,3,20,pick up the black bowl on the cookie box and place it on the plate,1,1,80,80
+spatial,3,21,pick up the black bowl on the cookie box and place it on the plate,1,1,82,82
+spatial,3,22,pick up the black bowl on the cookie box and place it on the plate,1,1,81,80
+spatial,3,23,pick up the black bowl on the cookie box and place it on the plate,1,1,80,80
+spatial,3,24,pick up the black bowl on the cookie box and place it on the plate,1,1,84,84
+spatial,3,25,pick up the black bowl on the cookie box and place it on the plate,1,1,82,81
+spatial,3,26,pick up the black bowl on the cookie box and place it on the plate,1,1,84,83
+spatial,3,27,pick up the black bowl on the cookie box and place it on the plate,1,1,82,84
+spatial,3,28,pick up the black bowl on the cookie box and place it on the plate,1,1,80,82
+spatial,3,29,pick up the black bowl on the cookie box and place it on the plate,1,1,96,93
+spatial,3,30,pick up the black bowl on the cookie box and place it on the plate,1,1,84,87
+spatial,3,31,pick up the black bowl on the cookie box and place it on the plate,1,1,84,86
+spatial,3,32,pick up the black bowl on the cookie box and place it on the plate,1,1,80,83
+spatial,3,33,pick up the black bowl on the cookie box and place it on the plate,1,1,81,85
+spatial,3,34,pick up the black bowl on the cookie box and place it on the plate,1,1,86,85
+spatial,3,35,pick up the black bowl on the cookie box and place it on the plate,1,1,75,76
+spatial,3,36,pick up the black bowl on the cookie box and place it on the plate,1,1,84,81
+spatial,3,37,pick up the black bowl on the cookie box and place it on the plate,1,1,78,77
+spatial,3,38,pick up the black bowl on the cookie box and place it on the plate,1,1,82,82
+spatial,3,39,pick up the black bowl on the cookie box and place it on the plate,1,1,83,84
+spatial,3,40,pick up the black bowl on the cookie box and place it on the plate,1,1,84,90
+spatial,3,41,pick up the black bowl on the cookie box and place it on the plate,1,1,80,79
+spatial,3,42,pick up the black bowl on the cookie box and place it on the plate,1,1,80,84
+spatial,3,43,pick up the black bowl on the cookie box and place it on the plate,1,1,78,79
+spatial,3,44,pick up the black bowl on the cookie box and place it on the plate,1,1,91,84
+spatial,3,45,pick up the black bowl on the cookie box and place it on the plate,1,1,79,80
+spatial,3,46,pick up the black bowl on the cookie box and place it on the plate,1,1,81,81
+spatial,3,47,pick up the black bowl on the cookie box and place it on the plate,1,1,83,82
+spatial,3,48,pick up the black bowl on the cookie box and place it on the plate,1,1,80,81
+spatial,3,49,pick up the black bowl on the cookie box and place it on the plate,1,1,84,82
+spatial,4,0,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,1,1,123,128
+spatial,4,1,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,1,1,134,132
+spatial,4,2,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,1,1,144,126
+spatial,4,3,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,1,0,128,600
+spatial,4,4,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,1,1,128,129
+spatial,4,5,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,1,1,128,122
+spatial,4,6,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,1,1,133,129
+spatial,4,7,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,1,1,122,123
+spatial,4,8,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,1,1,123,125
+spatial,4,9,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,1,1,123,125
+spatial,4,10,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,0,1,600,130
+spatial,4,11,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,1,1,123,131
+spatial,4,12,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,1,1,126,128
+spatial,4,13,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,1,1,128,130
+spatial,4,14,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,1,1,118,120
+spatial,4,15,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,1,1,110,114
+spatial,4,16,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,1,1,123,123
+spatial,4,17,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,1,1,121,122
+spatial,4,18,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,1,1,128,125
+spatial,4,19,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,1,1,124,127
+spatial,4,20,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,1,1,125,123
+spatial,4,21,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,1,1,129,134
+spatial,4,22,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,1,1,137,124
+spatial,4,23,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,1,1,139,134
+spatial,4,24,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,1,1,112,114
+spatial,4,25,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,0,1,600,123
+spatial,4,26,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,1,1,126,125
+spatial,4,27,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,0,1,600,129
+spatial,4,28,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,1,1,124,124
+spatial,4,29,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,0,1,600,123
+spatial,4,30,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,1,1,129,128
+spatial,4,31,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,1,1,134,128
+spatial,4,32,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,1,1,125,121
+spatial,4,33,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,1,1,125,137
+spatial,4,34,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,1,1,121,129
+spatial,4,35,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,1,1,129,133
+spatial,4,36,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,1,1,142,129
+spatial,4,37,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,1,1,128,127
+spatial,4,38,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,1,1,130,124
+spatial,4,39,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,1,1,122,128
+spatial,4,40,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,1,1,139,128
+spatial,4,41,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,1,1,124,134
+spatial,4,42,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,1,1,121,123
+spatial,4,43,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,0,1,600,130
+spatial,4,44,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,1,1,134,127
+spatial,4,45,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,1,1,123,131
+spatial,4,46,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,1,1,119,128
+spatial,4,47,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,1,1,142,133
+spatial,4,48,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,1,1,123,132
+spatial,4,49,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,1,1,117,126
+spatial,5,0,pick up the black bowl on the ramekin and place it on the plate,1,0,100,600
+spatial,5,1,pick up the black bowl on the ramekin and place it on the plate,1,1,239,93
+spatial,5,2,pick up the black bowl on the ramekin and place it on the plate,1,1,86,123
+spatial,5,3,pick up the black bowl on the ramekin and place it on the plate,1,1,86,87
+spatial,5,4,pick up the black bowl on the ramekin and place it on the plate,1,1,91,90
+spatial,5,5,pick up the black bowl on the ramekin and place it on the plate,1,1,86,89
+spatial,5,6,pick up the black bowl on the ramekin and place it on the plate,1,1,92,97
+spatial,5,7,pick up the black bowl on the ramekin and place it on the plate,1,1,96,93
+spatial,5,8,pick up the black bowl on the ramekin and place it on the plate,1,1,92,94
+spatial,5,9,pick up the black bowl on the ramekin and place it on the plate,1,1,94,92
+spatial,5,10,pick up the black bowl on the ramekin and place it on the plate,1,1,90,82
+spatial,5,11,pick up the black bowl on the ramekin and place it on the plate,1,1,107,88
+spatial,5,12,pick up the black bowl on the ramekin and place it on the plate,1,1,91,89
+spatial,5,13,pick up the black bowl on the ramekin and place it on the plate,1,1,88,86
+spatial,5,14,pick up the black bowl on the ramekin and place it on the plate,1,1,96,92
+spatial,5,15,pick up the black bowl on the ramekin and place it on the plate,1,1,96,103
+spatial,5,16,pick up the black bowl on the ramekin and place it on the plate,0,0,600,600
+spatial,5,17,pick up the black bowl on the ramekin and place it on the plate,1,1,92,89
+spatial,5,18,pick up the black bowl on the ramekin and place it on the plate,1,0,93,600
+spatial,5,19,pick up the black bowl on the ramekin and place it on the plate,1,1,90,98
+spatial,5,20,pick up the black bowl on the ramekin and place it on the plate,1,1,164,90
+spatial,5,21,pick up the black bowl on the ramekin and place it on the plate,1,1,92,91
+spatial,5,22,pick up the black bowl on the ramekin and place it on the plate,1,1,94,95
+spatial,5,23,pick up the black bowl on the ramekin and place it on the plate,1,1,100,99
+spatial,5,24,pick up the black bowl on the ramekin and place it on the plate,1,1,85,87
+spatial,5,25,pick up the black bowl on the ramekin and place it on the plate,1,1,93,89
+spatial,5,26,pick up the black bowl on the ramekin and place it on the plate,1,1,91,96
+spatial,5,27,pick up the black bowl on the ramekin and place it on the plate,1,1,88,93
+spatial,5,28,pick up the black bowl on the ramekin and place it on the plate,1,1,92,91
+spatial,5,29,pick up the black bowl on the ramekin and place it on the plate,1,1,88,90
+spatial,5,30,pick up the black bowl on the ramekin and place it on the plate,1,1,89,93
+spatial,5,31,pick up the black bowl on the ramekin and place it on the plate,1,1,91,93
+spatial,5,32,pick up the black bowl on the ramekin and place it on the plate,1,1,90,153
+spatial,5,33,pick up the black bowl on the ramekin and place it on the plate,1,1,240,98
+spatial,5,34,pick up the black bowl on the ramekin and place it on the plate,1,1,97,94
+spatial,5,35,pick up the black bowl on the ramekin and place it on the plate,1,1,88,86
+spatial,5,36,pick up the black bowl on the ramekin and place it on the plate,1,1,91,94
+spatial,5,37,pick up the black bowl on the ramekin and place it on the plate,1,1,86,87
+spatial,5,38,pick up the black bowl on the ramekin and place it on the plate,1,1,114,115
+spatial,5,39,pick up the black bowl on the ramekin and place it on the plate,1,1,247,97
+spatial,5,40,pick up the black bowl on the ramekin and place it on the plate,1,1,92,92
+spatial,5,41,pick up the black bowl on the ramekin and place it on the plate,1,1,93,91
+spatial,5,42,pick up the black bowl on the ramekin and place it on the plate,1,1,96,91
+spatial,5,43,pick up the black bowl on the ramekin and place it on the plate,1,1,90,89
+spatial,5,44,pick up the black bowl on the ramekin and place it on the plate,1,1,92,91
+spatial,5,45,pick up the black bowl on the ramekin and place it on the plate,1,1,87,85
+spatial,5,46,pick up the black bowl on the ramekin and place it on the plate,1,1,89,94
+spatial,5,47,pick up the black bowl on the ramekin and place it on the plate,1,1,93,95
+spatial,5,48,pick up the black bowl on the ramekin and place it on the plate,1,1,86,89
+spatial,5,49,pick up the black bowl on the ramekin and place it on the plate,1,1,91,93
+spatial,6,0,pick up the black bowl next to the cookie box and place it on the plate,1,1,111,108
+spatial,6,1,pick up the black bowl next to the cookie box and place it on the plate,1,1,105,106
+spatial,6,2,pick up the black bowl next to the cookie box and place it on the plate,1,1,102,109
+spatial,6,3,pick up the black bowl next to the cookie box and place it on the plate,1,1,102,103
+spatial,6,4,pick up the black bowl next to the cookie box and place it on the plate,1,1,166,106
+spatial,6,5,pick up the black bowl next to the cookie box and place it on the plate,1,1,105,101
+spatial,6,6,pick up the black bowl next to the cookie box and place it on the plate,1,1,111,120
+spatial,6,7,pick up the black bowl next to the cookie box and place it on the plate,1,1,105,106
+spatial,6,8,pick up the black bowl next to the cookie box and place it on the plate,1,1,107,101
+spatial,6,9,pick up the black bowl next to the cookie box and place it on the plate,1,1,104,106
+spatial,6,10,pick up the black bowl next to the cookie box and place it on the plate,1,1,114,103
+spatial,6,11,pick up the black bowl next to the cookie box and place it on the plate,1,1,103,101
+spatial,6,12,pick up the black bowl next to the cookie box and place it on the plate,1,1,102,105
+spatial,6,13,pick up the black bowl next to the cookie box and place it on the plate,1,1,106,105
+spatial,6,14,pick up the black bowl next to the cookie box and place it on the plate,1,1,103,112
+spatial,6,15,pick up the black bowl next to the cookie box and place it on the plate,1,1,104,104
+spatial,6,16,pick up the black bowl next to the cookie box and place it on the plate,1,1,99,95
+spatial,6,17,pick up the black bowl next to the cookie box and place it on the plate,1,1,100,96
+spatial,6,18,pick up the black bowl next to the cookie box and place it on the plate,1,1,110,108
+spatial,6,19,pick up the black bowl next to the cookie box and place it on the plate,1,1,94,94
+spatial,6,20,pick up the black bowl next to the cookie box and place it on the plate,1,1,108,105
+spatial,6,21,pick up the black bowl next to the cookie box and place it on the plate,0,1,600,104
+spatial,6,22,pick up the black bowl next to the cookie box and place it on the plate,1,1,97,97
+spatial,6,23,pick up the black bowl next to the cookie box and place it on the plate,1,1,106,107
+spatial,6,24,pick up the black bowl next to the cookie box and place it on the plate,1,1,105,102
+spatial,6,25,pick up the black bowl next to the cookie box and place it on the plate,1,1,387,112
+spatial,6,26,pick up the black bowl next to the cookie box and place it on the plate,1,1,103,100
+spatial,6,27,pick up the black bowl next to the cookie box and place it on the plate,1,1,112,111
+spatial,6,28,pick up the black bowl next to the cookie box and place it on the plate,1,1,103,99
+spatial,6,29,pick up the black bowl next to the cookie box and place it on the plate,1,1,109,107
+spatial,6,30,pick up the black bowl next to the cookie box and place it on the plate,1,1,101,109
+spatial,6,31,pick up the black bowl next to the cookie box and place it on the plate,1,1,110,110
+spatial,6,32,pick up the black bowl next to the cookie box and place it on the plate,1,1,97,100
+spatial,6,33,pick up the black bowl next to the cookie box and place it on the plate,1,1,99,100
+spatial,6,34,pick up the black bowl next to the cookie box and place it on the plate,1,1,105,103
+spatial,6,35,pick up the black bowl next to the cookie box and place it on the plate,1,1,109,110
+spatial,6,36,pick up the black bowl next to the cookie box and place it on the plate,1,1,104,107
+spatial,6,37,pick up the black bowl next to the cookie box and place it on the plate,1,1,272,124
+spatial,6,38,pick up the black bowl next to the cookie box and place it on the plate,1,1,108,105
+spatial,6,39,pick up the black bowl next to the cookie box and place it on the plate,1,1,110,108
+spatial,6,40,pick up the black bowl next to the cookie box and place it on the plate,1,1,100,103
+spatial,6,41,pick up the black bowl next to the cookie box and place it on the plate,1,1,110,107
+spatial,6,42,pick up the black bowl next to the cookie box and place it on the plate,1,1,113,112
+spatial,6,43,pick up the black bowl next to the cookie box and place it on the plate,1,1,107,106
+spatial,6,44,pick up the black bowl next to the cookie box and place it on the plate,1,1,97,97
+spatial,6,45,pick up the black bowl next to the cookie box and place it on the plate,1,1,108,102
+spatial,6,46,pick up the black bowl next to the cookie box and place it on the plate,1,1,108,109
+spatial,6,47,pick up the black bowl next to the cookie box and place it on the plate,1,1,107,108
+spatial,6,48,pick up the black bowl next to the cookie box and place it on the plate,1,1,106,100
+spatial,6,49,pick up the black bowl next to the cookie box and place it on the plate,1,1,104,103
+spatial,7,0,pick up the black bowl on the stove and place it on the plate,1,1,126,123
+spatial,7,1,pick up the black bowl on the stove and place it on the plate,1,1,114,112
+spatial,7,2,pick up the black bowl on the stove and place it on the plate,1,1,559,319
+spatial,7,3,pick up the black bowl on the stove and place it on the plate,1,1,113,113
+spatial,7,4,pick up the black bowl on the stove and place it on the plate,1,1,117,109
+spatial,7,5,pick up the black bowl on the stove and place it on the plate,1,1,116,113
+spatial,7,6,pick up the black bowl on the stove and place it on the plate,1,1,110,132
+spatial,7,7,pick up the black bowl on the stove and place it on the plate,1,1,112,115
+spatial,7,8,pick up the black bowl on the stove and place it on the plate,1,1,114,113
+spatial,7,9,pick up the black bowl on the stove and place it on the plate,1,1,116,114
+spatial,7,10,pick up the black bowl on the stove and place it on the plate,0,0,600,600
+spatial,7,11,pick up the black bowl on the stove and place it on the plate,1,1,132,134
+spatial,7,12,pick up the black bowl on the stove and place it on the plate,1,1,112,112
+spatial,7,13,pick up the black bowl on the stove and place it on the plate,1,1,119,118
+spatial,7,14,pick up the black bowl on the stove and place it on the plate,1,1,97,95
+spatial,7,15,pick up the black bowl on the stove and place it on the plate,1,1,118,120
+spatial,7,16,pick up the black bowl on the stove and place it on the plate,1,1,127,113
+spatial,7,17,pick up the black bowl on the stove and place it on the plate,1,1,107,111
+spatial,7,18,pick up the black bowl on the stove and place it on the plate,1,1,107,109
+spatial,7,19,pick up the black bowl on the stove and place it on the plate,0,1,600,101
+spatial,7,20,pick up the black bowl on the stove and place it on the plate,1,1,117,109
+spatial,7,21,pick up the black bowl on the stove and place it on the plate,1,1,107,163
+spatial,7,22,pick up the black bowl on the stove and place it on the plate,1,1,118,108
+spatial,7,23,pick up the black bowl on the stove and place it on the plate,1,1,111,114
+spatial,7,24,pick up the black bowl on the stove and place it on the plate,1,1,114,116
+spatial,7,25,pick up the black bowl on the stove and place it on the plate,1,1,114,119
+spatial,7,26,pick up the black bowl on the stove and place it on the plate,1,1,112,116
+spatial,7,27,pick up the black bowl on the stove and place it on the plate,1,1,134,138
+spatial,7,28,pick up the black bowl on the stove and place it on the plate,1,1,119,116
+spatial,7,29,pick up the black bowl on the stove and place it on the plate,1,0,114,600
+spatial,7,30,pick up the black bowl on the stove and place it on the plate,1,1,109,104
+spatial,7,31,pick up the black bowl on the stove and place it on the plate,1,1,209,116
+spatial,7,32,pick up the black bowl on the stove and place it on the plate,1,1,125,118
+spatial,7,33,pick up the black bowl on the stove and place it on the plate,1,1,152,105
+spatial,7,34,pick up the black bowl on the stove and place it on the plate,1,1,123,117
+spatial,7,35,pick up the black bowl on the stove and place it on the plate,1,1,113,117
+spatial,7,36,pick up the black bowl on the stove and place it on the plate,0,1,600,120
+spatial,7,37,pick up the black bowl on the stove and place it on the plate,1,1,118,126
+spatial,7,38,pick up the black bowl on the stove and place it on the plate,1,0,114,600
+spatial,7,39,pick up the black bowl on the stove and place it on the plate,1,1,120,112
+spatial,7,40,pick up the black bowl on the stove and place it on the plate,1,1,108,110
+spatial,7,41,pick up the black bowl on the stove and place it on the plate,1,1,123,119
+spatial,7,42,pick up the black bowl on the stove and place it on the plate,1,1,141,138
+spatial,7,43,pick up the black bowl on the stove and place it on the plate,1,0,121,600
+spatial,7,44,pick up the black bowl on the stove and place it on the plate,1,1,118,121
+spatial,7,45,pick up the black bowl on the stove and place it on the plate,1,1,110,112
+spatial,7,46,pick up the black bowl on the stove and place it on the plate,1,1,117,129
+spatial,7,47,pick up the black bowl on the stove and place it on the plate,1,1,110,113
+spatial,7,48,pick up the black bowl on the stove and place it on the plate,1,1,111,174
+spatial,7,49,pick up the black bowl on the stove and place it on the plate,1,1,135,132
+spatial,8,0,pick up the black bowl next to the plate and place it on the plate,1,1,96,97
+spatial,8,1,pick up the black bowl next to the plate and place it on the plate,1,1,88,83
+spatial,8,2,pick up the black bowl next to the plate and place it on the plate,1,1,101,250
+spatial,8,3,pick up the black bowl next to the plate and place it on the plate,1,1,91,90
+spatial,8,4,pick up the black bowl next to the plate and place it on the plate,1,0,328,600
+spatial,8,5,pick up the black bowl next to the plate and place it on the plate,1,1,95,111
+spatial,8,6,pick up the black bowl next to the plate and place it on the plate,1,1,94,96
+spatial,8,7,pick up the black bowl next to the plate and place it on the plate,1,1,90,89
+spatial,8,8,pick up the black bowl next to the plate and place it on the plate,1,1,87,91
+spatial,8,9,pick up the black bowl next to the plate and place it on the plate,1,1,96,93
+spatial,8,10,pick up the black bowl next to the plate and place it on the plate,1,1,96,100
+spatial,8,11,pick up the black bowl next to the plate and place it on the plate,1,1,92,92
+spatial,8,12,pick up the black bowl next to the plate and place it on the plate,1,1,91,96
+spatial,8,13,pick up the black bowl next to the plate and place it on the plate,1,1,87,91
+spatial,8,14,pick up the black bowl next to the plate and place it on the plate,1,1,92,89
+spatial,8,15,pick up the black bowl next to the plate and place it on the plate,1,1,88,89
+spatial,8,16,pick up the black bowl next to the plate and place it on the plate,1,1,102,99
+spatial,8,17,pick up the black bowl next to the plate and place it on the plate,1,1,96,97
+spatial,8,18,pick up the black bowl next to the plate and place it on the plate,1,1,95,97
+spatial,8,19,pick up the black bowl next to the plate and place it on the plate,1,1,96,311
+spatial,8,20,pick up the black bowl next to the plate and place it on the plate,1,1,98,101
+spatial,8,21,pick up the black bowl next to the plate and place it on the plate,1,1,95,93
+spatial,8,22,pick up the black bowl next to the plate and place it on the plate,1,1,87,90
+spatial,8,23,pick up the black bowl next to the plate and place it on the plate,1,1,138,92
+spatial,8,24,pick up the black bowl next to the plate and place it on the plate,1,1,92,91
+spatial,8,25,pick up the black bowl next to the plate and place it on the plate,1,1,86,87
+spatial,8,26,pick up the black bowl next to the plate and place it on the plate,1,1,105,104
+spatial,8,27,pick up the black bowl next to the plate and place it on the plate,1,1,91,100
+spatial,8,28,pick up the black bowl next to the plate and place it on the plate,1,1,94,95
+spatial,8,29,pick up the black bowl next to the plate and place it on the plate,1,1,100,97
+spatial,8,30,pick up the black bowl next to the plate and place it on the plate,1,1,128,333
+spatial,8,31,pick up the black bowl next to the plate and place it on the plate,1,1,90,93
+spatial,8,32,pick up the black bowl next to the plate and place it on the plate,1,1,100,92
+spatial,8,33,pick up the black bowl next to the plate and place it on the plate,1,1,99,96
+spatial,8,34,pick up the black bowl next to the plate and place it on the plate,1,1,85,84
+spatial,8,35,pick up the black bowl next to the plate and place it on the plate,1,1,92,91
+spatial,8,36,pick up the black bowl next to the plate and place it on the plate,1,1,90,93
+spatial,8,37,pick up the black bowl next to the plate and place it on the plate,1,1,151,99
+spatial,8,38,pick up the black bowl next to the plate and place it on the plate,1,1,92,96
+spatial,8,39,pick up the black bowl next to the plate and place it on the plate,1,1,90,90
+spatial,8,40,pick up the black bowl next to the plate and place it on the plate,1,1,103,102
+spatial,8,41,pick up the black bowl next to the plate and place it on the plate,1,1,99,97
+spatial,8,42,pick up the black bowl next to the plate and place it on the plate,1,1,97,103
+spatial,8,43,pick up the black bowl next to the plate and place it on the plate,0,0,600,600
+spatial,8,44,pick up the black bowl next to the plate and place it on the plate,1,1,93,93
+spatial,8,45,pick up the black bowl next to the plate and place it on the plate,1,1,105,101
+spatial,8,46,pick up the black bowl next to the plate and place it on the plate,1,1,147,143
+spatial,8,47,pick up the black bowl next to the plate and place it on the plate,1,1,100,99
+spatial,8,48,pick up the black bowl next to the plate and place it on the plate,0,1,600,87
+spatial,8,49,pick up the black bowl next to the plate and place it on the plate,1,1,94,94
+spatial,9,0,pick up the black bowl on the wooden cabinet and place it on the plate,1,1,118,119
+spatial,9,1,pick up the black bowl on the wooden cabinet and place it on the plate,1,1,209,107
+spatial,9,2,pick up the black bowl on the wooden cabinet and place it on the plate,1,1,124,114
+spatial,9,3,pick up the black bowl on the wooden cabinet and place it on the plate,1,1,152,112
+spatial,9,4,pick up the black bowl on the wooden cabinet and place it on the plate,1,1,115,169
+spatial,9,5,pick up the black bowl on the wooden cabinet and place it on the plate,1,1,113,154
+spatial,9,6,pick up the black bowl on the wooden cabinet and place it on the plate,1,1,123,122
+spatial,9,7,pick up the black bowl on the wooden cabinet and place it on the plate,1,1,124,121
+spatial,9,8,pick up the black bowl on the wooden cabinet and place it on the plate,1,1,116,119
+spatial,9,9,pick up the black bowl on the wooden cabinet and place it on the plate,1,1,132,125
+spatial,9,10,pick up the black bowl on the wooden cabinet and place it on the plate,1,1,113,118
+spatial,9,11,pick up the black bowl on the wooden cabinet and place it on the plate,1,1,117,117
+spatial,9,12,pick up the black bowl on the wooden cabinet and place it on the plate,1,1,122,120
+spatial,9,13,pick up the black bowl on the wooden cabinet and place it on the plate,1,0,119,600
+spatial,9,14,pick up the black bowl on the wooden cabinet and place it on the plate,1,1,114,124
+spatial,9,15,pick up the black bowl on the wooden cabinet and place it on the plate,1,0,119,600
+spatial,9,16,pick up the black bowl on the wooden cabinet and place it on the plate,1,1,112,116
+spatial,9,17,pick up the black bowl on the wooden cabinet and place it on the plate,1,0,118,600
+spatial,9,18,pick up the black bowl on the wooden cabinet and place it on the plate,1,1,125,123
+spatial,9,19,pick up the black bowl on the wooden cabinet and place it on the plate,1,1,120,122
+spatial,9,20,pick up the black bowl on the wooden cabinet and place it on the plate,1,1,116,115
+spatial,9,21,pick up the black bowl on the wooden cabinet and place it on the plate,1,1,112,116
+spatial,9,22,pick up the black bowl on the wooden cabinet and place it on the plate,1,1,116,115
+spatial,9,23,pick up the black bowl on the wooden cabinet and place it on the plate,1,1,122,115
+spatial,9,24,pick up the black bowl on the wooden cabinet and place it on the plate,1,1,135,123
+spatial,9,25,pick up the black bowl on the wooden cabinet and place it on the plate,1,1,127,137
+spatial,9,26,pick up the black bowl on the wooden cabinet and place it on the plate,1,1,108,107
+spatial,9,27,pick up the black bowl on the wooden cabinet and place it on the plate,1,1,124,119
+spatial,9,28,pick up the black bowl on the wooden cabinet and place it on the plate,1,1,116,125
+spatial,9,29,pick up the black bowl on the wooden cabinet and place it on the plate,1,0,115,600
+spatial,9,30,pick up the black bowl on the wooden cabinet and place it on the plate,1,1,217,342
+spatial,9,31,pick up the black bowl on the wooden cabinet and place it on the plate,1,1,115,108
+spatial,9,32,pick up the black bowl on the wooden cabinet and place it on the plate,1,1,118,111
+spatial,9,33,pick up the black bowl on the wooden cabinet and place it on the plate,1,1,120,115
+spatial,9,34,pick up the black bowl on the wooden cabinet and place it on the plate,1,1,124,114
+spatial,9,35,pick up the black bowl on the wooden cabinet and place it on the plate,1,1,113,113
+spatial,9,36,pick up the black bowl on the wooden cabinet and place it on the plate,1,1,111,114
+spatial,9,37,pick up the black bowl on the wooden cabinet and place it on the plate,1,1,127,126
+spatial,9,38,pick up the black bowl on the wooden cabinet and place it on the plate,1,1,124,126
+spatial,9,39,pick up the black bowl on the wooden cabinet and place it on the plate,1,1,126,123
+spatial,9,40,pick up the black bowl on the wooden cabinet and place it on the plate,1,1,114,108
+spatial,9,41,pick up the black bowl on the wooden cabinet and place it on the plate,0,0,600,600
+spatial,9,42,pick up the black bowl on the wooden cabinet and place it on the plate,1,1,243,119
+spatial,9,43,pick up the black bowl on the wooden cabinet and place it on the plate,1,1,117,112
+spatial,9,44,pick up the black bowl on the wooden cabinet and place it on the plate,1,1,109,124
+spatial,9,45,pick up the black bowl on the wooden cabinet and place it on the plate,1,1,118,121
+spatial,9,46,pick up the black bowl on the wooden cabinet and place it on the plate,1,0,116,600
+spatial,9,47,pick up the black bowl on the wooden cabinet and place it on the plate,1,1,112,107
+spatial,9,48,pick up the black bowl on the wooden cabinet and place it on the plate,1,1,114,109
+spatial,9,49,pick up the black bowl on the wooden cabinet and place it on the plate,1,1,113,121
+ten,0,0,put both the alphabet soup and the tomato sauce in the basket,1,1,259,249
+ten,0,1,put both the alphabet soup and the tomato sauce in the basket,1,1,261,277
+ten,0,2,put both the alphabet soup and the tomato sauce in the basket,1,1,248,336
+ten,0,3,put both the alphabet soup and the tomato sauce in the basket,1,1,290,274
+ten,0,4,put both the alphabet soup and the tomato sauce in the basket,1,1,275,325
+ten,0,5,put both the alphabet soup and the tomato sauce in the basket,1,1,265,269
+ten,0,6,put both the alphabet soup and the tomato sauce in the basket,1,1,274,272
+ten,0,7,put both the alphabet soup and the tomato sauce in the basket,0,1,600,425
+ten,0,8,put both the alphabet soup and the tomato sauce in the basket,1,1,254,257
+ten,0,9,put both the alphabet soup and the tomato sauce in the basket,1,1,297,312
+ten,0,10,put both the alphabet soup and the tomato sauce in the basket,1,1,268,260
+ten,0,11,put both the alphabet soup and the tomato sauce in the basket,1,1,249,260
+ten,0,12,put both the alphabet soup and the tomato sauce in the basket,1,1,255,252
+ten,0,13,put both the alphabet soup and the tomato sauce in the basket,1,1,256,253
+ten,0,14,put both the alphabet soup and the tomato sauce in the basket,1,1,249,249
+ten,0,15,put both the alphabet soup and the tomato sauce in the basket,1,1,265,265
+ten,0,16,put both the alphabet soup and the tomato sauce in the basket,1,1,265,276
+ten,0,17,put both the alphabet soup and the tomato sauce in the basket,1,1,512,415
+ten,0,18,put both the alphabet soup and the tomato sauce in the basket,1,0,453,600
+ten,0,19,put both the alphabet soup and the tomato sauce in the basket,1,1,280,272
+ten,0,20,put both the alphabet soup and the tomato sauce in the basket,1,1,280,285
+ten,0,21,put both the alphabet soup and the tomato sauce in the basket,1,1,258,269
+ten,0,22,put both the alphabet soup and the tomato sauce in the basket,1,1,344,351
+ten,0,23,put both the alphabet soup and the tomato sauce in the basket,1,1,250,262
+ten,0,24,put both the alphabet soup and the tomato sauce in the basket,1,1,265,255
+ten,0,25,put both the alphabet soup and the tomato sauce in the basket,1,1,347,288
+ten,0,26,put both the alphabet soup and the tomato sauce in the basket,1,1,261,253
+ten,0,27,put both the alphabet soup and the tomato sauce in the basket,1,1,269,261
+ten,0,28,put both the alphabet soup and the tomato sauce in the basket,1,1,259,265
+ten,0,29,put both the alphabet soup and the tomato sauce in the basket,1,1,287,304
+ten,0,30,put both the alphabet soup and the tomato sauce in the basket,1,1,253,253
+ten,0,31,put both the alphabet soup and the tomato sauce in the basket,1,1,251,269
+ten,0,32,put both the alphabet soup and the tomato sauce in the basket,1,1,261,250
+ten,0,33,put both the alphabet soup and the tomato sauce in the basket,1,1,261,253
+ten,0,34,put both the alphabet soup and the tomato sauce in the basket,1,1,260,258
+ten,0,35,put both the alphabet soup and the tomato sauce in the basket,1,1,253,256
+ten,0,36,put both the alphabet soup and the tomato sauce in the basket,1,0,293,600
+ten,0,37,put both the alphabet soup and the tomato sauce in the basket,1,1,313,249
+ten,0,38,put both the alphabet soup and the tomato sauce in the basket,1,1,240,478
+ten,0,39,put both the alphabet soup and the tomato sauce in the basket,1,1,281,268
+ten,0,40,put both the alphabet soup and the tomato sauce in the basket,1,1,265,279
+ten,0,41,put both the alphabet soup and the tomato sauce in the basket,1,1,280,259
+ten,0,42,put both the alphabet soup and the tomato sauce in the basket,1,1,232,240
+ten,0,43,put both the alphabet soup and the tomato sauce in the basket,1,1,269,269
+ten,0,44,put both the alphabet soup and the tomato sauce in the basket,1,1,253,256
+ten,0,45,put both the alphabet soup and the tomato sauce in the basket,1,1,338,272
+ten,0,46,put both the alphabet soup and the tomato sauce in the basket,1,1,217,227
+ten,0,47,put both the alphabet soup and the tomato sauce in the basket,1,1,311,255
+ten,0,48,put both the alphabet soup and the tomato sauce in the basket,1,1,258,257
+ten,0,49,put both the alphabet soup and the tomato sauce in the basket,1,1,400,339
+ten,1,0,put both the cream cheese box and the butter in the basket,1,1,243,282
+ten,1,1,put both the cream cheese box and the butter in the basket,1,1,246,245
+ten,1,2,put both the cream cheese box and the butter in the basket,1,1,234,273
+ten,1,3,put both the cream cheese box and the butter in the basket,1,1,238,246
+ten,1,4,put both the cream cheese box and the butter in the basket,1,0,257,600
+ten,1,5,put both the cream cheese box and the butter in the basket,1,1,256,251
+ten,1,6,put both the cream cheese box and the butter in the basket,1,1,255,254
+ten,1,7,put both the cream cheese box and the butter in the basket,1,1,243,247
+ten,1,8,put both the cream cheese box and the butter in the basket,1,1,247,263
+ten,1,9,put both the cream cheese box and the butter in the basket,1,1,237,242
+ten,1,10,put both the cream cheese box and the butter in the basket,1,1,224,257
+ten,1,11,put both the cream cheese box and the butter in the basket,1,1,253,270
+ten,1,12,put both the cream cheese box and the butter in the basket,1,1,237,238
+ten,1,13,put both the cream cheese box and the butter in the basket,1,1,230,225
+ten,1,14,put both the cream cheese box and the butter in the basket,1,1,243,256
+ten,1,15,put both the cream cheese box and the butter in the basket,1,1,246,243
+ten,1,16,put both the cream cheese box and the butter in the basket,1,1,230,247
+ten,1,17,put both the cream cheese box and the butter in the basket,1,1,235,241
+ten,1,18,put both the cream cheese box and the butter in the basket,1,1,235,235
+ten,1,19,put both the cream cheese box and the butter in the basket,1,1,251,241
+ten,1,20,put both the cream cheese box and the butter in the basket,1,1,242,238
+ten,1,21,put both the cream cheese box and the butter in the basket,1,1,246,246
+ten,1,22,put both the cream cheese box and the butter in the basket,1,1,241,235
+ten,1,23,put both the cream cheese box and the butter in the basket,1,0,244,600
+ten,1,24,put both the cream cheese box and the butter in the basket,1,1,240,237
+ten,1,25,put both the cream cheese box and the butter in the basket,1,1,241,240
+ten,1,26,put both the cream cheese box and the butter in the basket,0,0,600,600
+ten,1,27,put both the cream cheese box and the butter in the basket,1,1,237,243
+ten,1,28,put both the cream cheese box and the butter in the basket,1,0,359,600
+ten,1,29,put both the cream cheese box and the butter in the basket,1,1,241,244
+ten,1,30,put both the cream cheese box and the butter in the basket,1,1,255,251
+ten,1,31,put both the cream cheese box and the butter in the basket,1,1,238,241
+ten,1,32,put both the cream cheese box and the butter in the basket,1,1,238,279
+ten,1,33,put both the cream cheese box and the butter in the basket,1,1,302,243
+ten,1,34,put both the cream cheese box and the butter in the basket,0,0,600,600
+ten,1,35,put both the cream cheese box and the butter in the basket,1,1,238,244
+ten,1,36,put both the cream cheese box and the butter in the basket,1,1,240,242
+ten,1,37,put both the cream cheese box and the butter in the basket,1,1,230,234
+ten,1,38,put both the cream cheese box and the butter in the basket,1,1,230,230
+ten,1,39,put both the cream cheese box and the butter in the basket,1,1,247,263
+ten,1,40,put both the cream cheese box and the butter in the basket,0,1,600,242
+ten,1,41,put both the cream cheese box and the butter in the basket,1,1,256,251
+ten,1,42,put both the cream cheese box and the butter in the basket,1,1,283,238
+ten,1,43,put both the cream cheese box and the butter in the basket,1,1,254,241
+ten,1,44,put both the cream cheese box and the butter in the basket,1,1,237,243
+ten,1,45,put both the cream cheese box and the butter in the basket,0,0,600,600
+ten,1,46,put both the cream cheese box and the butter in the basket,0,1,600,243
+ten,1,47,put both the cream cheese box and the butter in the basket,1,1,254,243
+ten,1,48,put both the cream cheese box and the butter in the basket,1,1,247,235
+ten,1,49,put both the cream cheese box and the butter in the basket,1,1,243,241
+ten,2,0,turn on the stove and put the moka pot on it,1,1,218,220
+ten,2,1,turn on the stove and put the moka pot on it,1,1,230,228
+ten,2,2,turn on the stove and put the moka pot on it,1,1,251,263
+ten,2,3,turn on the stove and put the moka pot on it,1,1,243,240
+ten,2,4,turn on the stove and put the moka pot on it,0,1,600,229
+ten,2,5,turn on the stove and put the moka pot on it,1,1,236,245
+ten,2,6,turn on the stove and put the moka pot on it,0,0,600,600
+ten,2,7,turn on the stove and put the moka pot on it,1,1,227,238
+ten,2,8,turn on the stove and put the moka pot on it,1,1,233,257
+ten,2,9,turn on the stove and put the moka pot on it,1,0,235,600
+ten,2,10,turn on the stove and put the moka pot on it,1,1,245,234
+ten,2,11,turn on the stove and put the moka pot on it,1,1,228,228
+ten,2,12,turn on the stove and put the moka pot on it,1,1,230,228
+ten,2,13,turn on the stove and put the moka pot on it,1,1,227,235
+ten,2,14,turn on the stove and put the moka pot on it,1,1,235,231
+ten,2,15,turn on the stove and put the moka pot on it,1,1,210,222
+ten,2,16,turn on the stove and put the moka pot on it,1,1,231,240
+ten,2,17,turn on the stove and put the moka pot on it,1,1,261,240
+ten,2,18,turn on the stove and put the moka pot on it,1,1,278,256
+ten,2,19,turn on the stove and put the moka pot on it,1,1,226,233
+ten,2,20,turn on the stove and put the moka pot on it,1,0,237,600
+ten,2,21,turn on the stove and put the moka pot on it,1,1,218,219
+ten,2,22,turn on the stove and put the moka pot on it,1,1,212,218
+ten,2,23,turn on the stove and put the moka pot on it,1,1,260,274
+ten,2,24,turn on the stove and put the moka pot on it,1,1,243,240
+ten,2,25,turn on the stove and put the moka pot on it,1,1,232,234
+ten,2,26,turn on the stove and put the moka pot on it,1,1,292,267
+ten,2,27,turn on the stove and put the moka pot on it,1,1,215,228
+ten,2,28,turn on the stove and put the moka pot on it,1,1,253,245
+ten,2,29,turn on the stove and put the moka pot on it,1,1,224,228
+ten,2,30,turn on the stove and put the moka pot on it,1,1,230,217
+ten,2,31,turn on the stove and put the moka pot on it,1,1,232,223
+ten,2,32,turn on the stove and put the moka pot on it,1,0,223,600
+ten,2,33,turn on the stove and put the moka pot on it,1,1,224,224
+ten,2,34,turn on the stove and put the moka pot on it,1,1,236,244
+ten,2,35,turn on the stove and put the moka pot on it,1,1,248,246
+ten,2,36,turn on the stove and put the moka pot on it,1,1,217,227
+ten,2,37,turn on the stove and put the moka pot on it,1,1,250,255
+ten,2,38,turn on the stove and put the moka pot on it,1,1,222,243
+ten,2,39,turn on the stove and put the moka pot on it,1,1,224,230
+ten,2,40,turn on the stove and put the moka pot on it,1,1,251,263
+ten,2,41,turn on the stove and put the moka pot on it,1,1,244,229
+ten,2,42,turn on the stove and put the moka pot on it,1,1,282,292
+ten,2,43,turn on the stove and put the moka pot on it,1,1,234,238
+ten,2,44,turn on the stove and put the moka pot on it,1,1,225,232
+ten,2,45,turn on the stove and put the moka pot on it,1,1,225,237
+ten,2,46,turn on the stove and put the moka pot on it,1,1,254,272
+ten,2,47,turn on the stove and put the moka pot on it,1,1,248,243
+ten,2,48,turn on the stove and put the moka pot on it,1,1,267,240
+ten,2,49,turn on the stove and put the moka pot on it,1,1,239,245
+ten,3,0,put the black bowl in the bottom drawer of the cabinet and close it,0,0,600,600
+ten,3,1,put the black bowl in the bottom drawer of the cabinet and close it,1,1,211,220
+ten,3,2,put the black bowl in the bottom drawer of the cabinet and close it,1,1,220,221
+ten,3,3,put the black bowl in the bottom drawer of the cabinet and close it,1,1,229,223
+ten,3,4,put the black bowl in the bottom drawer of the cabinet and close it,1,1,225,213
+ten,3,5,put the black bowl in the bottom drawer of the cabinet and close it,1,1,209,218
+ten,3,6,put the black bowl in the bottom drawer of the cabinet and close it,1,1,207,221
+ten,3,7,put the black bowl in the bottom drawer of the cabinet and close it,1,1,212,216
+ten,3,8,put the black bowl in the bottom drawer of the cabinet and close it,1,0,331,600
+ten,3,9,put the black bowl in the bottom drawer of the cabinet and close it,1,1,205,218
+ten,3,10,put the black bowl in the bottom drawer of the cabinet and close it,1,1,210,214
+ten,3,11,put the black bowl in the bottom drawer of the cabinet and close it,1,1,211,221
+ten,3,12,put the black bowl in the bottom drawer of the cabinet and close it,1,1,216,222
+ten,3,13,put the black bowl in the bottom drawer of the cabinet and close it,1,1,225,259
+ten,3,14,put the black bowl in the bottom drawer of the cabinet and close it,1,1,221,237
+ten,3,15,put the black bowl in the bottom drawer of the cabinet and close it,1,1,218,213
+ten,3,16,put the black bowl in the bottom drawer of the cabinet and close it,0,0,600,600
+ten,3,17,put the black bowl in the bottom drawer of the cabinet and close it,1,1,234,218
+ten,3,18,put the black bowl in the bottom drawer of the cabinet and close it,1,1,213,225
+ten,3,19,put the black bowl in the bottom drawer of the cabinet and close it,1,1,213,224
+ten,3,20,put the black bowl in the bottom drawer of the cabinet and close it,1,1,213,210
+ten,3,21,put the black bowl in the bottom drawer of the cabinet and close it,1,1,236,217
+ten,3,22,put the black bowl in the bottom drawer of the cabinet and close it,1,1,220,210
+ten,3,23,put the black bowl in the bottom drawer of the cabinet and close it,1,1,218,206
+ten,3,24,put the black bowl in the bottom drawer of the cabinet and close it,1,0,270,600
+ten,3,25,put the black bowl in the bottom drawer of the cabinet and close it,1,1,217,216
+ten,3,26,put the black bowl in the bottom drawer of the cabinet and close it,1,0,220,600
+ten,3,27,put the black bowl in the bottom drawer of the cabinet and close it,1,1,221,217
+ten,3,28,put the black bowl in the bottom drawer of the cabinet and close it,1,1,212,202
+ten,3,29,put the black bowl in the bottom drawer of the cabinet and close it,1,1,222,230
+ten,3,30,put the black bowl in the bottom drawer of the cabinet and close it,1,1,211,224
+ten,3,31,put the black bowl in the bottom drawer of the cabinet and close it,1,0,209,600
+ten,3,32,put the black bowl in the bottom drawer of the cabinet and close it,1,1,290,216
+ten,3,33,put the black bowl in the bottom drawer of the cabinet and close it,1,1,216,217
+ten,3,34,put the black bowl in the bottom drawer of the cabinet and close it,1,1,219,257
+ten,3,35,put the black bowl in the bottom drawer of the cabinet and close it,1,1,214,216
+ten,3,36,put the black bowl in the bottom drawer of the cabinet and close it,1,1,218,212
+ten,3,37,put the black bowl in the bottom drawer of the cabinet and close it,1,1,223,208
+ten,3,38,put the black bowl in the bottom drawer of the cabinet and close it,1,1,223,229
+ten,3,39,put the black bowl in the bottom drawer of the cabinet and close it,1,1,203,211
+ten,3,40,put the black bowl in the bottom drawer of the cabinet and close it,1,1,220,219
+ten,3,41,put the black bowl in the bottom drawer of the cabinet and close it,1,1,201,203
+ten,3,42,put the black bowl in the bottom drawer of the cabinet and close it,1,1,223,244
+ten,3,43,put the black bowl in the bottom drawer of the cabinet and close it,0,1,600,227
+ten,3,44,put the black bowl in the bottom drawer of the cabinet and close it,1,1,213,214
+ten,3,45,put the black bowl in the bottom drawer of the cabinet and close it,1,1,204,216
+ten,3,46,put the black bowl in the bottom drawer of the cabinet and close it,1,1,230,221
+ten,3,47,put the black bowl in the bottom drawer of the cabinet and close it,1,1,218,223
+ten,3,48,put the black bowl in the bottom drawer of the cabinet and close it,1,1,245,239
+ten,3,49,put the black bowl in the bottom drawer of the cabinet and close it,1,1,206,197
+ten,4,0,put the white mug on the left plate and put the yellow and white mug on the right plate,1,1,225,220
+ten,4,1,put the white mug on the left plate and put the yellow and white mug on the right plate,1,1,234,228
+ten,4,2,put the white mug on the left plate and put the yellow and white mug on the right plate,0,0,600,600
+ten,4,3,put the white mug on the left plate and put the yellow and white mug on the right plate,1,1,225,213
+ten,4,4,put the white mug on the left plate and put the yellow and white mug on the right plate,1,1,212,206
+ten,4,5,put the white mug on the left plate and put the yellow and white mug on the right plate,1,1,214,210
+ten,4,6,put the white mug on the left plate and put the yellow and white mug on the right plate,1,1,241,238
+ten,4,7,put the white mug on the left plate and put the yellow and white mug on the right plate,1,0,225,600
+ten,4,8,put the white mug on the left plate and put the yellow and white mug on the right plate,1,1,209,221
+ten,4,9,put the white mug on the left plate and put the yellow and white mug on the right plate,1,1,202,242
+ten,4,10,put the white mug on the left plate and put the yellow and white mug on the right plate,1,1,223,225
+ten,4,11,put the white mug on the left plate and put the yellow and white mug on the right plate,0,1,600,250
+ten,4,12,put the white mug on the left plate and put the yellow and white mug on the right plate,1,1,234,223
+ten,4,13,put the white mug on the left plate and put the yellow and white mug on the right plate,1,1,209,203
+ten,4,14,put the white mug on the left plate and put the yellow and white mug on the right plate,1,1,206,222
+ten,4,15,put the white mug on the left plate and put the yellow and white mug on the right plate,1,1,242,234
+ten,4,16,put the white mug on the left plate and put the yellow and white mug on the right plate,1,1,226,234
+ten,4,17,put the white mug on the left plate and put the yellow and white mug on the right plate,1,1,215,209
+ten,4,18,put the white mug on the left plate and put the yellow and white mug on the right plate,1,1,227,237
+ten,4,19,put the white mug on the left plate and put the yellow and white mug on the right plate,1,1,241,226
+ten,4,20,put the white mug on the left plate and put the yellow and white mug on the right plate,1,1,232,239
+ten,4,21,put the white mug on the left plate and put the yellow and white mug on the right plate,1,1,218,207
+ten,4,22,put the white mug on the left plate and put the yellow and white mug on the right plate,1,1,231,212
+ten,4,23,put the white mug on the left plate and put the yellow and white mug on the right plate,1,1,228,219
+ten,4,24,put the white mug on the left plate and put the yellow and white mug on the right plate,0,0,600,600
+ten,4,25,put the white mug on the left plate and put the yellow and white mug on the right plate,0,1,600,197
+ten,4,26,put the white mug on the left plate and put the yellow and white mug on the right plate,1,1,231,233
+ten,4,27,put the white mug on the left plate and put the yellow and white mug on the right plate,1,1,224,222
+ten,4,28,put the white mug on the left plate and put the yellow and white mug on the right plate,1,1,202,210
+ten,4,29,put the white mug on the left plate and put the yellow and white mug on the right plate,1,1,228,232
+ten,4,30,put the white mug on the left plate and put the yellow and white mug on the right plate,1,1,216,219
+ten,4,31,put the white mug on the left plate and put the yellow and white mug on the right plate,1,1,228,220
+ten,4,32,put the white mug on the left plate and put the yellow and white mug on the right plate,1,1,208,213
+ten,4,33,put the white mug on the left plate and put the yellow and white mug on the right plate,1,1,218,234
+ten,4,34,put the white mug on the left plate and put the yellow and white mug on the right plate,1,0,242,600
+ten,4,35,put the white mug on the left plate and put the yellow and white mug on the right plate,1,1,219,220
+ten,4,36,put the white mug on the left plate and put the yellow and white mug on the right plate,1,1,220,219
+ten,4,37,put the white mug on the left plate and put the yellow and white mug on the right plate,1,0,261,600
+ten,4,38,put the white mug on the left plate and put the yellow and white mug on the right plate,1,1,203,210
+ten,4,39,put the white mug on the left plate and put the yellow and white mug on the right plate,1,1,210,224
+ten,4,40,put the white mug on the left plate and put the yellow and white mug on the right plate,1,1,229,221
+ten,4,41,put the white mug on the left plate and put the yellow and white mug on the right plate,0,1,600,228
+ten,4,42,put the white mug on the left plate and put the yellow and white mug on the right plate,1,1,219,214
+ten,4,43,put the white mug on the left plate and put the yellow and white mug on the right plate,1,1,214,215
+ten,4,44,put the white mug on the left plate and put the yellow and white mug on the right plate,0,0,600,600
+ten,4,45,put the white mug on the left plate and put the yellow and white mug on the right plate,1,1,221,228
+ten,4,46,put the white mug on the left plate and put the yellow and white mug on the right plate,1,1,226,220
+ten,4,47,put the white mug on the left plate and put the yellow and white mug on the right plate,1,1,213,225
+ten,4,48,put the white mug on the left plate and put the yellow and white mug on the right plate,1,1,208,229
+ten,4,49,put the white mug on the left plate and put the yellow and white mug on the right plate,1,0,258,600
+ten,5,0,pick up the book and place it in the back compartment of the caddy,1,1,187,181
+ten,5,1,pick up the book and place it in the back compartment of the caddy,1,1,369,217
+ten,5,2,pick up the book and place it in the back compartment of the caddy,1,1,159,168
+ten,5,3,pick up the book and place it in the back compartment of the caddy,1,1,147,145
+ten,5,4,pick up the book and place it in the back compartment of the caddy,1,1,160,165
+ten,5,5,pick up the book and place it in the back compartment of the caddy,1,1,152,158
+ten,5,6,pick up the book and place it in the back compartment of the caddy,1,1,159,172
+ten,5,7,pick up the book and place it in the back compartment of the caddy,1,1,180,288
+ten,5,8,pick up the book and place it in the back compartment of the caddy,1,1,164,176
+ten,5,9,pick up the book and place it in the back compartment of the caddy,1,1,177,167
+ten,5,10,pick up the book and place it in the back compartment of the caddy,1,1,150,152
+ten,5,11,pick up the book and place it in the back compartment of the caddy,1,1,174,177
+ten,5,12,pick up the book and place it in the back compartment of the caddy,1,1,173,174
+ten,5,13,pick up the book and place it in the back compartment of the caddy,1,1,152,164
+ten,5,14,pick up the book and place it in the back compartment of the caddy,1,1,186,196
+ten,5,15,pick up the book and place it in the back compartment of the caddy,1,1,158,159
+ten,5,16,pick up the book and place it in the back compartment of the caddy,1,1,160,161
+ten,5,17,pick up the book and place it in the back compartment of the caddy,1,1,370,176
+ten,5,18,pick up the book and place it in the back compartment of the caddy,1,1,169,165
+ten,5,19,pick up the book and place it in the back compartment of the caddy,1,1,175,176
+ten,5,20,pick up the book and place it in the back compartment of the caddy,1,1,236,223
+ten,5,21,pick up the book and place it in the back compartment of the caddy,1,1,158,164
+ten,5,22,pick up the book and place it in the back compartment of the caddy,1,1,174,163
+ten,5,23,pick up the book and place it in the back compartment of the caddy,1,1,171,151
+ten,5,24,pick up the book and place it in the back compartment of the caddy,1,1,195,198
+ten,5,25,pick up the book and place it in the back compartment of the caddy,1,1,157,168
+ten,5,26,pick up the book and place it in the back compartment of the caddy,1,1,191,465
+ten,5,27,pick up the book and place it in the back compartment of the caddy,1,1,194,202
+ten,5,28,pick up the book and place it in the back compartment of the caddy,1,1,175,162
+ten,5,29,pick up the book and place it in the back compartment of the caddy,1,1,190,174
+ten,5,30,pick up the book and place it in the back compartment of the caddy,1,1,180,211
+ten,5,31,pick up the book and place it in the back compartment of the caddy,1,1,193,182
+ten,5,32,pick up the book and place it in the back compartment of the caddy,1,1,177,163
+ten,5,33,pick up the book and place it in the back compartment of the caddy,1,1,170,163
+ten,5,34,pick up the book and place it in the back compartment of the caddy,1,0,156,600
+ten,5,35,pick up the book and place it in the back compartment of the caddy,1,1,178,178
+ten,5,36,pick up the book and place it in the back compartment of the caddy,1,1,187,185
+ten,5,37,pick up the book and place it in the back compartment of the caddy,1,1,171,158
+ten,5,38,pick up the book and place it in the back compartment of the caddy,1,1,175,160
+ten,5,39,pick up the book and place it in the back compartment of the caddy,1,1,206,236
+ten,5,40,pick up the book and place it in the back compartment of the caddy,1,1,423,179
+ten,5,41,pick up the book and place it in the back compartment of the caddy,1,1,325,195
+ten,5,42,pick up the book and place it in the back compartment of the caddy,1,1,148,205
+ten,5,43,pick up the book and place it in the back compartment of the caddy,1,1,161,347
+ten,5,44,pick up the book and place it in the back compartment of the caddy,1,1,175,161
+ten,5,45,pick up the book and place it in the back compartment of the caddy,0,0,600,600
+ten,5,46,pick up the book and place it in the back compartment of the caddy,1,1,174,160
+ten,5,47,pick up the book and place it in the back compartment of the caddy,0,0,600,600
+ten,5,48,pick up the book and place it in the back compartment of the caddy,1,1,192,195
+ten,5,49,pick up the book and place it in the back compartment of the caddy,1,1,271,193
+ten,6,0,put the white mug on the plate and put the chocolate pudding to the right of the plate,1,0,336,600
+ten,6,1,put the white mug on the plate and put the chocolate pudding to the right of the plate,1,1,211,223
+ten,6,2,put the white mug on the plate and put the chocolate pudding to the right of the plate,1,0,204,600
+ten,6,3,put the white mug on the plate and put the chocolate pudding to the right of the plate,1,1,214,215
+ten,6,4,put the white mug on the plate and put the chocolate pudding to the right of the plate,1,0,261,600
+ten,6,5,put the white mug on the plate and put the chocolate pudding to the right of the plate,1,1,208,221
+ten,6,6,put the white mug on the plate and put the chocolate pudding to the right of the plate,1,1,228,226
+ten,6,7,put the white mug on the plate and put the chocolate pudding to the right of the plate,1,1,220,219
+ten,6,8,put the white mug on the plate and put the chocolate pudding to the right of the plate,1,1,215,216
+ten,6,9,put the white mug on the plate and put the chocolate pudding to the right of the plate,1,1,207,206
+ten,6,10,put the white mug on the plate and put the chocolate pudding to the right of the plate,1,1,215,210
+ten,6,11,put the white mug on the plate and put the chocolate pudding to the right of the plate,0,1,600,251
+ten,6,12,put the white mug on the plate and put the chocolate pudding to the right of the plate,1,1,367,207
+ten,6,13,put the white mug on the plate and put the chocolate pudding to the right of the plate,1,1,319,196
+ten,6,14,put the white mug on the plate and put the chocolate pudding to the right of the plate,1,0,231,600
+ten,6,15,put the white mug on the plate and put the chocolate pudding to the right of the plate,0,1,600,232
+ten,6,16,put the white mug on the plate and put the chocolate pudding to the right of the plate,0,1,600,370
+ten,6,17,put the white mug on the plate and put the chocolate pudding to the right of the plate,1,1,206,223
+ten,6,18,put the white mug on the plate and put the chocolate pudding to the right of the plate,1,0,401,600
+ten,6,19,put the white mug on the plate and put the chocolate pudding to the right of the plate,0,1,600,389
+ten,6,20,put the white mug on the plate and put the chocolate pudding to the right of the plate,1,1,217,368
+ten,6,21,put the white mug on the plate and put the chocolate pudding to the right of the plate,1,0,322,600
+ten,6,22,put the white mug on the plate and put the chocolate pudding to the right of the plate,1,1,222,220
+ten,6,23,put the white mug on the plate and put the chocolate pudding to the right of the plate,1,0,457,600
+ten,6,24,put the white mug on the plate and put the chocolate pudding to the right of the plate,0,1,600,209
+ten,6,25,put the white mug on the plate and put the chocolate pudding to the right of the plate,1,1,269,265
+ten,6,26,put the white mug on the plate and put the chocolate pudding to the right of the plate,1,0,264,600
+ten,6,27,put the white mug on the plate and put the chocolate pudding to the right of the plate,0,0,600,600
+ten,6,28,put the white mug on the plate and put the chocolate pudding to the right of the plate,1,1,210,271
+ten,6,29,put the white mug on the plate and put the chocolate pudding to the right of the plate,1,1,206,207
+ten,6,30,put the white mug on the plate and put the chocolate pudding to the right of the plate,1,1,212,214
+ten,6,31,put the white mug on the plate and put the chocolate pudding to the right of the plate,1,1,223,214
+ten,6,32,put the white mug on the plate and put the chocolate pudding to the right of the plate,1,1,217,243
+ten,6,33,put the white mug on the plate and put the chocolate pudding to the right of the plate,1,0,232,600
+ten,6,34,put the white mug on the plate and put the chocolate pudding to the right of the plate,1,1,202,203
+ten,6,35,put the white mug on the plate and put the chocolate pudding to the right of the plate,0,0,600,600
+ten,6,36,put the white mug on the plate and put the chocolate pudding to the right of the plate,0,0,600,600
+ten,6,37,put the white mug on the plate and put the chocolate pudding to the right of the plate,1,1,207,206
+ten,6,38,put the white mug on the plate and put the chocolate pudding to the right of the plate,1,1,439,215
+ten,6,39,put the white mug on the plate and put the chocolate pudding to the right of the plate,1,1,203,211
+ten,6,40,put the white mug on the plate and put the chocolate pudding to the right of the plate,1,1,238,275
+ten,6,41,put the white mug on the plate and put the chocolate pudding to the right of the plate,1,1,309,221
+ten,6,42,put the white mug on the plate and put the chocolate pudding to the right of the plate,1,0,214,600
+ten,6,43,put the white mug on the plate and put the chocolate pudding to the right of the plate,1,1,209,206
+ten,6,44,put the white mug on the plate and put the chocolate pudding to the right of the plate,1,1,256,230
+ten,6,45,put the white mug on the plate and put the chocolate pudding to the right of the plate,1,1,213,209
+ten,6,46,put the white mug on the plate and put the chocolate pudding to the right of the plate,1,1,255,202
+ten,6,47,put the white mug on the plate and put the chocolate pudding to the right of the plate,1,1,218,211
+ten,6,48,put the white mug on the plate and put the chocolate pudding to the right of the plate,1,1,208,224
+ten,6,49,put the white mug on the plate and put the chocolate pudding to the right of the plate,1,1,206,432
+ten,7,0,put both the alphabet soup and the cream cheese box in the basket,1,1,251,267
+ten,7,1,put both the alphabet soup and the cream cheese box in the basket,1,1,243,243
+ten,7,2,put both the alphabet soup and the cream cheese box in the basket,1,1,235,238
+ten,7,3,put both the alphabet soup and the cream cheese box in the basket,1,1,247,232
+ten,7,4,put both the alphabet soup and the cream cheese box in the basket,1,1,251,259
+ten,7,5,put both the alphabet soup and the cream cheese box in the basket,0,1,600,247
+ten,7,6,put both the alphabet soup and the cream cheese box in the basket,1,1,267,231
+ten,7,7,put both the alphabet soup and the cream cheese box in the basket,1,0,219,600
+ten,7,8,put both the alphabet soup and the cream cheese box in the basket,1,1,244,231
+ten,7,9,put both the alphabet soup and the cream cheese box in the basket,1,1,238,255
+ten,7,10,put both the alphabet soup and the cream cheese box in the basket,1,1,235,243
+ten,7,11,put both the alphabet soup and the cream cheese box in the basket,0,1,600,251
+ten,7,12,put both the alphabet soup and the cream cheese box in the basket,1,1,254,251
+ten,7,13,put both the alphabet soup and the cream cheese box in the basket,1,1,238,241
+ten,7,14,put both the alphabet soup and the cream cheese box in the basket,1,1,251,235
+ten,7,15,put both the alphabet soup and the cream cheese box in the basket,1,1,236,234
+ten,7,16,put both the alphabet soup and the cream cheese box in the basket,1,1,267,241
+ten,7,17,put both the alphabet soup and the cream cheese box in the basket,1,1,280,227
+ten,7,18,put both the alphabet soup and the cream cheese box in the basket,1,1,276,251
+ten,7,19,put both the alphabet soup and the cream cheese box in the basket,1,1,241,243
+ten,7,20,put both the alphabet soup and the cream cheese box in the basket,1,1,241,274
+ten,7,21,put both the alphabet soup and the cream cheese box in the basket,1,0,242,600
+ten,7,22,put both the alphabet soup and the cream cheese box in the basket,1,1,239,242
+ten,7,23,put both the alphabet soup and the cream cheese box in the basket,1,1,247,251
+ten,7,24,put both the alphabet soup and the cream cheese box in the basket,1,1,231,242
+ten,7,25,put both the alphabet soup and the cream cheese box in the basket,0,1,600,295
+ten,7,26,put both the alphabet soup and the cream cheese box in the basket,0,1,600,239
+ten,7,27,put both the alphabet soup and the cream cheese box in the basket,1,1,290,253
+ten,7,28,put both the alphabet soup and the cream cheese box in the basket,1,1,237,241
+ten,7,29,put both the alphabet soup and the cream cheese box in the basket,1,1,251,238
+ten,7,30,put both the alphabet soup and the cream cheese box in the basket,1,1,223,236
+ten,7,31,put both the alphabet soup and the cream cheese box in the basket,1,0,255,600
+ten,7,32,put both the alphabet soup and the cream cheese box in the basket,1,1,238,241
+ten,7,33,put both the alphabet soup and the cream cheese box in the basket,1,1,270,254
+ten,7,34,put both the alphabet soup and the cream cheese box in the basket,1,1,254,257
+ten,7,35,put both the alphabet soup and the cream cheese box in the basket,1,1,247,243
+ten,7,36,put both the alphabet soup and the cream cheese box in the basket,1,1,259,251
+ten,7,37,put both the alphabet soup and the cream cheese box in the basket,1,1,235,252
+ten,7,38,put both the alphabet soup and the cream cheese box in the basket,0,1,600,238
+ten,7,39,put both the alphabet soup and the cream cheese box in the basket,1,1,242,243
+ten,7,40,put both the alphabet soup and the cream cheese box in the basket,1,1,247,243
+ten,7,41,put both the alphabet soup and the cream cheese box in the basket,1,1,253,258
+ten,7,42,put both the alphabet soup and the cream cheese box in the basket,1,1,291,230
+ten,7,43,put both the alphabet soup and the cream cheese box in the basket,1,1,257,238
+ten,7,44,put both the alphabet soup and the cream cheese box in the basket,1,1,254,257
+ten,7,45,put both the alphabet soup and the cream cheese box in the basket,1,1,252,274
+ten,7,46,put both the alphabet soup and the cream cheese box in the basket,1,1,252,251
+ten,7,47,put both the alphabet soup and the cream cheese box in the basket,1,1,238,235
+ten,7,48,put both the alphabet soup and the cream cheese box in the basket,1,1,238,237
+ten,7,49,put both the alphabet soup and the cream cheese box in the basket,0,1,600,231
+ten,8,0,put both moka pots on the stove,0,0,600,600
+ten,8,1,put both moka pots on the stove,1,1,355,351
+ten,8,2,put both moka pots on the stove,1,1,359,379
+ten,8,3,put both moka pots on the stove,1,1,368,381
+ten,8,4,put both moka pots on the stove,1,1,510,385
+ten,8,5,put both moka pots on the stove,1,1,404,376
+ten,8,6,put both moka pots on the stove,1,1,381,367
+ten,8,7,put both moka pots on the stove,1,1,388,373
+ten,8,8,put both moka pots on the stove,0,0,600,600
+ten,8,9,put both moka pots on the stove,0,1,600,370
+ten,8,10,put both moka pots on the stove,1,0,520,600
+ten,8,11,put both moka pots on the stove,1,1,350,392
+ten,8,12,put both moka pots on the stove,1,1,372,375
+ten,8,13,put both moka pots on the stove,1,1,348,339
+ten,8,14,put both moka pots on the stove,1,1,359,381
+ten,8,15,put both moka pots on the stove,1,1,398,388
+ten,8,16,put both moka pots on the stove,1,1,347,369
+ten,8,17,put both moka pots on the stove,1,1,367,403
+ten,8,18,put both moka pots on the stove,1,1,408,426
+ten,8,19,put both moka pots on the stove,1,1,377,373
+ten,8,20,put both moka pots on the stove,1,0,396,600
+ten,8,21,put both moka pots on the stove,0,1,600,364
+ten,8,22,put both moka pots on the stove,1,1,395,406
+ten,8,23,put both moka pots on the stove,1,1,385,503
+ten,8,24,put both moka pots on the stove,1,1,379,376
+ten,8,25,put both moka pots on the stove,1,0,426,600
+ten,8,26,put both moka pots on the stove,1,1,388,389
+ten,8,27,put both moka pots on the stove,1,1,368,381
+ten,8,28,put both moka pots on the stove,1,1,384,392
+ten,8,29,put both moka pots on the stove,0,1,600,388
+ten,8,30,put both moka pots on the stove,0,1,600,389
+ten,8,31,put both moka pots on the stove,1,1,372,382
+ten,8,32,put both moka pots on the stove,1,1,407,398
+ten,8,33,put both moka pots on the stove,1,1,410,385
+ten,8,34,put both moka pots on the stove,1,1,364,367
+ten,8,35,put both moka pots on the stove,1,0,410,600
+ten,8,36,put both moka pots on the stove,0,1,600,385
+ten,8,37,put both moka pots on the stove,1,1,399,389
+ten,8,38,put both moka pots on the stove,0,1,600,362
+ten,8,39,put both moka pots on the stove,1,1,365,499
+ten,8,40,put both moka pots on the stove,1,1,392,382
+ten,8,41,put both moka pots on the stove,1,1,381,376
+ten,8,42,put both moka pots on the stove,1,0,422,600
+ten,8,43,put both moka pots on the stove,1,1,397,377
+ten,8,44,put both moka pots on the stove,0,1,600,396
+ten,8,45,put both moka pots on the stove,1,1,392,381
+ten,8,46,put both moka pots on the stove,0,1,600,380
+ten,8,47,put both moka pots on the stove,1,1,411,400
+ten,8,48,put both moka pots on the stove,1,1,392,397
+ten,8,49,put both moka pots on the stove,1,1,363,344
+ten,9,0,put the yellow and white mug in the microwave and close it,1,1,259,253
+ten,9,1,put the yellow and white mug in the microwave and close it,1,1,242,250
+ten,9,2,put the yellow and white mug in the microwave and close it,1,1,236,253
+ten,9,3,put the yellow and white mug in the microwave and close it,1,1,232,291
+ten,9,4,put the yellow and white mug in the microwave and close it,1,1,259,505
+ten,9,5,put the yellow and white mug in the microwave and close it,1,1,245,260
+ten,9,6,put the yellow and white mug in the microwave and close it,1,1,246,244
+ten,9,7,put the yellow and white mug in the microwave and close it,1,0,264,600
+ten,9,8,put the yellow and white mug in the microwave and close it,1,0,236,600
+ten,9,9,put the yellow and white mug in the microwave and close it,1,0,235,600
+ten,9,10,put the yellow and white mug in the microwave and close it,1,1,269,254
+ten,9,11,put the yellow and white mug in the microwave and close it,1,1,247,245
+ten,9,12,put the yellow and white mug in the microwave and close it,1,0,283,600
+ten,9,13,put the yellow and white mug in the microwave and close it,1,1,248,239
+ten,9,14,put the yellow and white mug in the microwave and close it,1,1,228,254
+ten,9,15,put the yellow and white mug in the microwave and close it,1,1,266,270
+ten,9,16,put the yellow and white mug in the microwave and close it,1,1,244,254
+ten,9,17,put the yellow and white mug in the microwave and close it,1,1,233,234
+ten,9,18,put the yellow and white mug in the microwave and close it,0,1,600,366
+ten,9,19,put the yellow and white mug in the microwave and close it,0,1,600,264
+ten,9,20,put the yellow and white mug in the microwave and close it,0,0,600,600
+ten,9,21,put the yellow and white mug in the microwave and close it,1,1,235,242
+ten,9,22,put the yellow and white mug in the microwave and close it,0,1,600,250
+ten,9,23,put the yellow and white mug in the microwave and close it,1,1,253,241
+ten,9,24,put the yellow and white mug in the microwave and close it,1,1,250,247
+ten,9,25,put the yellow and white mug in the microwave and close it,0,1,600,250
+ten,9,26,put the yellow and white mug in the microwave and close it,1,1,241,247
+ten,9,27,put the yellow and white mug in the microwave and close it,1,1,280,249
+ten,9,28,put the yellow and white mug in the microwave and close it,1,1,234,253
+ten,9,29,put the yellow and white mug in the microwave and close it,1,0,501,600
+ten,9,30,put the yellow and white mug in the microwave and close it,0,1,600,250
+ten,9,31,put the yellow and white mug in the microwave and close it,1,0,243,600
+ten,9,32,put the yellow and white mug in the microwave and close it,1,1,247,251
+ten,9,33,put the yellow and white mug in the microwave and close it,1,1,236,233
+ten,9,34,put the yellow and white mug in the microwave and close it,1,0,283,600
+ten,9,35,put the yellow and white mug in the microwave and close it,1,0,325,600
+ten,9,36,put the yellow and white mug in the microwave and close it,1,1,270,266
+ten,9,37,put the yellow and white mug in the microwave and close it,1,1,250,249
+ten,9,38,put the yellow and white mug in the microwave and close it,1,1,239,267
+ten,9,39,put the yellow and white mug in the microwave and close it,1,1,255,255
+ten,9,40,put the yellow and white mug in the microwave and close it,0,0,600,600
+ten,9,41,put the yellow and white mug in the microwave and close it,1,1,253,253
+ten,9,42,put the yellow and white mug in the microwave and close it,1,1,419,266
+ten,9,43,put the yellow and white mug in the microwave and close it,1,1,247,248
+ten,9,44,put the yellow and white mug in the microwave and close it,0,0,600,600
+ten,9,45,put the yellow and white mug in the microwave and close it,1,0,468,600
+ten,9,46,put the yellow and white mug in the microwave and close it,1,1,244,242
+ten,9,47,put the yellow and white mug in the microwave and close it,1,1,235,240
+ten,9,48,put the yellow and white mug in the microwave and close it,1,1,264,252
+ten,9,49,put the yellow and white mug in the microwave and close it,1,1,248,239

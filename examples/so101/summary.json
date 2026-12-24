@@ -1,0 +1,16 @@
+{
+ "n_train_scenes": 256,
+ "seed": 9,
+ "epochs": 1200,
+ "n_test_scenes": 50,
+ "n_test_commands": 100,
+ "threshold_mm": 15,
+ "parameters": 4612,
+ "successes": 100,
+ "swapped_successes": 0,
+ "median_error_mm": 1.1980067098769474,
+ "p95_error_mm": 2.6136850679985866,
+ "max_error_mm": 3.2218798334450716,
+ "mujoco": "3.2.6",
+ "source": "141aea7bcac2744d92998e30268c413202a56f96"
+}

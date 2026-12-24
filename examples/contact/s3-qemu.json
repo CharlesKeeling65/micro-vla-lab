@@ -1,0 +1,35 @@
+{
+ "board": "esp32-s3-devkitc-1",
+ "framework": "s3_idf",
+ "emulator": "QEMU emulator version 9.2.2 (esp_develop_9.2.2_20260417)",
+ "emulator_hash": "50813d894756c1448b8742e1d8db21e3cce0f4e85b56fe53e36760b941cb7f17",
+ "images": {
+  "bootloader.bin": {
+   "start": "0x0",
+   "bytes": 21088,
+   "sha256": "2f7a6e411ac7b7f18605095b08c54dca5f7fdd817eb6ad1a563a64f3a1c78895"
+  },
+  "partitions.bin": {
+   "start": "0x8000",
+   "bytes": 3072,
+   "sha256": "73c0b5c3e5fcba3a151cc70c453c93dd5f4798899e7f2f8cca76da1f32ffc501"
+  },
+  "firmware.bin": {
+   "start": "0x10000",
+   "bytes": 271312,
+   "sha256": "ad73f96e046c74e0e0bc12fb1abdc870a766772d870c6566942896f04fcabe90"
+  }
+ },
+ "results": [
+  {
+   "command": 0,
+   "max_abs_error": 6e-08
+  },
+  {
+   "command": 1,
+   "max_abs_error": 1.79e-07
+  }
+ ],
+ "physical_board_tested": false,
+ "timing_interpretation": "Simulated timer readings, not device latency"
+}

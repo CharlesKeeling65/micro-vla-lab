@@ -1,0 +1,111 @@
+{
+ "a": "runs/robust/reference",
+ "b": "runs/robust/k4",
+ "n_all_a": 200,
+ "n_all_b": 200,
+ "protocol_differences": {
+  "execute": [
+   16,
+   4
+  ]
+ },
+ "matching_initial_hashes": {
+  "init_file_state": 200,
+  "nullspace": 200,
+  "settled_observation": 191,
+  "comparable": 200,
+  "missing": 0
+ },
+ "overall": {
+  "n": 200,
+  "a_wins": 191,
+  "b_wins": 183,
+  "both_fail": 2,
+  "both_win": 176,
+  "a_only": 15,
+  "b_only": 7,
+  "delta_b_minus_a": -0.04,
+  "descriptive_task_bootstrap95": [
+   -0.085,
+   0.005
+  ],
+  "exploratory_p_mcnemar_exact": 0.13380050659179688
+ },
+ "per_suite": {
+  "spatial": {
+   "n": 50,
+   "a_wins": 50,
+   "b_wins": 50,
+   "both_fail": 0,
+   "both_win": 50,
+   "a_only": 0,
+   "b_only": 0,
+   "delta_b_minus_a": 0.0,
+   "descriptive_task_bootstrap95": [
+    0.0,
+    0.0
+   ],
+   "exploratory_p_mcnemar_exact": 1.0
+  },
+  "object": {
+   "n": 50,
+   "a_wins": 50,
+   "b_wins": 47,
+   "both_fail": 0,
+   "both_win": 47,
+   "a_only": 3,
+   "b_only": 0,
+   "delta_b_minus_a": -0.06,
+   "descriptive_task_bootstrap95": [
+    -0.12,
+    0.0
+   ],
+   "exploratory_p_mcnemar_exact": 0.25
+  },
+  "goal": {
+   "n": 50,
+   "a_wins": 45,
+   "b_wins": 44,
+   "both_fail": 2,
+   "both_win": 41,
+   "a_only": 4,
+   "b_only": 3,
+   "delta_b_minus_a": -0.02,
+   "descriptive_task_bootstrap95": [
+    -0.14,
+    0.1
+   ],
+   "exploratory_p_mcnemar_exact": 1.0
+  },
+  "ten": {
+   "n": 50,
+   "a_wins": 46,
+   "b_wins": 42,
+   "both_fail": 0,
+   "both_win": 38,
+   "a_only": 8,
+   "b_only": 4,
+   "delta_b_minus_a": -0.08,
+   "descriptive_task_bootstrap95": [
+    -0.2,
+    0.04
+   ],
+   "exploratory_p_mcnemar_exact": 0.3876953125
+  }
+ },
+ "identical_initial": {
+  "n": 191,
+  "a_wins": 183,
+  "b_wins": 175,
+  "both_fail": 1,
+  "both_win": 168,
+  "a_only": 15,
+  "b_only": 7,
+  "delta_b_minus_a": -0.041884816753926704,
+  "descriptive_task_bootstrap95": [
+   -0.08808290155440414,
+   0.00510204081632653
+  ],
+  "exploratory_p_mcnemar_exact": 0.13380050659179688
+ }
+}

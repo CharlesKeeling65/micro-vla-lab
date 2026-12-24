@@ -1,0 +1,13 @@
+{
+ "success": true,
+ "steps": 137,
+ "queries": 9,
+ "seconds": 3.9429136887192726,
+ "policy_seconds": 0.12301186844706535,
+ "suite": "object",
+ "task": 0,
+ "episode": 0,
+ "language": "pick up the alphabet soup and place it in the basket",
+ "prompt": "pick up the alphabet soup and place it in the basket",
+ "video": "object_00_00.mp4"
+}

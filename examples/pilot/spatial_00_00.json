@@ -1,0 +1,13 @@
+{
+ "success": true,
+ "steps": 80,
+ "queries": 5,
+ "seconds": 3.0302618769928813,
+ "policy_seconds": 0.2792323976755142,
+ "suite": "spatial",
+ "task": 0,
+ "episode": 0,
+ "language": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+ "prompt": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+ "video": "spatial_00_00.mp4"
+}
