@@ -196,14 +196,24 @@ print(x['step'],x['training']['steps'],x['training']['batch'])
 PY
 ```
 
-当需要继续现有长训，且该目录已经没有写入者时，执行下面的命令。`STOP_AT` 是目标总步数，写 400000 会运行很久。可以设为比当前高 500 或 1000 的数先估算速度。若显存紧张，改为 `CACHE_SLICE=16 CHECKPOINT_BLOCKS=0`。不要修改同一实验的学习率、split、seed 或 batch。
+本课程本轮把训练预算定为 **40,000 步**，占原计划的 10%。`STOP_AT` 是累计更新次数。最后一步仍接近学习率高点，不能把日程缩成 40,000 步余弦退火再与这次直接对照。下列命令可用于重建或从原目录的 `resume.pt` 接续。确保目录没有其他写入者。显存紧张时改用 `CACHE_SLICE=16 CHECKPOINT_BLOCKS=0`。不要修改同一实验的学习率、split、seed 或 batch。
 
 ```bash
-STOP_AT=400000 CACHE_SLICE=0 CHECKPOINT_BLOCKS=4 DATA_WORKERS=6 \
+STOP_AT=40000 CACHE_SLICE=0 CHECKPOINT_BLOCKS=4 DATA_WORKERS=6 \
   bash scripts/paper_train.sh runs/atc_b128
 ```
 
-即便完成这条命令也只是本地独立实现的 400k 训练。原作缺失的参数和模型差异见[论文精读](03-paper.md)。评测必须指向一份不会被训练进程替换的文件。取 `step_005000.pt` 可以有意观察早期策略。
+达到计划的 40,000 步后，下面的第一行只在 CPU 恢复、核验，并另存一份 `resume_040000.pt` 和 JSON 摘要。第二行读取同一份文件重新核验。程序比对推理与续训文件中 281 个策略张量的值，恢复 4 个投影头张量和共 285 组优化器状态，核查两个学习率、步数、有限值与张量形状，另外核对恢复后两个样本的双摄、标签、掩码和时序位置，并做无更新前向。复现依赖原始索引、Theia 与固定词表，跨设备不保证逐位相同。
+
+```bash
+source env.sh
+python scripts/preserve.py --step 40000 --save
+python scripts/preserve.py --step 40000
+```
+
+**如何理解文件**　`step_040000.pt` 用于评测与导出。`resume.pt` 还包含 AdamW 的矩与投影头，是训练脚本默认读取的文件。额外快照防止继续训练时被新步数替换。保留一份独立介质备份更稳妥。将来如果决定续训，在确定写入目录后显式设置新的累计目标，例如 `STOP_AT=40500` 表示另外 500 步。直接省略 `STOP_AT` 时脚本的原始默认上限是 400,000。此处没有要求继续到这个上限。
+
+原作缺失的参数和模型差异见[论文精读](03-paper.md)。评测必须指向一份不会被训练进程替换的文件。取 `step_005000.pt` 可以有意观察早期策略。
 
 ```bash
 WORKERS=5 bash scripts/full_eval.sh runs/my_trained_eval --device cuda \

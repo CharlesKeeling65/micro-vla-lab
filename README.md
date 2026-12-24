@@ -20,6 +20,7 @@
 | 作者后续的 [seqGRU](https://huggingface.co/Ngseo/microvla-seqgru-libero) | 重建推理，每组 2,000 回合 | [外部相机裁剪 94.00%](examples/full/summary.json)，[全图 93.45%](examples/seq_nocrop/summary.json) |
 | 作者公开的 [Big BC](https://huggingface.co/Ngseo/microvla-bigmodel-400k) | 同一套评测器 | [裁剪 91.35%](examples/big/summary.json)，[全图 94.65%](examples/big_nocrop/summary.json) |
 | 课程独立实现的 8 查询策略 | 按实际完成的训练步数和评测规模报告 | [实测与限制](docs/05-results.md)，未完成与原文等价的 400,000 步训练 |
+| 冻结视觉的三种训练目标 | [三种子，每任务 50 个起点](docs/13-frozen.md)，每组 6,000 次 | [BC 79.53%、时间对比 80.03%、预测未来 80.55%](examples/analysis/extended.json)。区间仍含零 |
 | 语言、表征和控制实验 | 教学对照及迁移研究 | [物理仿真](docs/15-contact.md)、[指令顺序](docs/17-roles.md)与[真机数据离线评测](docs/11-jepa-results.md)分开解释 |
 
 ## 三分钟算一遍
@@ -28,6 +29,8 @@
 
 ```bash
 python3 scripts/first_steps.py
+# 再从 CSV 逐行检查训练种子、起点编号和两边都成功的次数
+python3 scripts/check_tables.py
 uv run --no-project --python 3.11 --with numpy==1.26.4 python scripts/first_steps.py --arrays
 ```
 

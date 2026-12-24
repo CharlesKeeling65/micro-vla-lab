@@ -94,10 +94,10 @@ function lesson(id){
 }
 
 function replay(){
-  $('main').innerHTML=header('实验 01　/　LIBERO · seqGRU','拆解一个动作块','拖动时间轴，比较当前画面和最近一次策略观测。点击矩阵中已执行的行，可以回到动作发出前。')+
+  $('main').innerHTML=header('实验 01　/　LIBERO 控制','拆解一个动作块','拖动时间轴，比较当前画面和最近一次策略观测。点击矩阵中已执行的行，可以回到动作发出前。')+
   `<div class="row toolbar">${controls('任务录像','clip',db.clips.map((c,i)=>[i,c.title]),0)}
   <div id="clipInfo"></div><button id="event">跳到 t = 42</button></div>
-  <p id="prompt" lang="en"></p>
+  <div class="row" id="clipMatch"></div><p id="prompt" lang="en"></p>
   <div class="twocol trace">
     <section>
       <div class="viewer">
@@ -181,8 +181,13 @@ function replay(){
     $('prompt').textContent=clip.text;
     $('scrub').max=clip.n;
     $('hint').textContent=clip.hint;
-    $('event').textContent=idx===0?'跳到 t = 42':idx>3?'切换成功与失败':'第一次夹爪切换';
-    $('event').disabled=idx<=3&&!clip.sent.some((v,i)=>i>0&&v[6]!==clip.sent[i-1][6]);
+    const same=db.clips.map((c,i)=>({...c,i})).filter(x=>x.name.split('/').at(-1)===clip.name.split('/').at(-1));
+    $('clipMatch').innerHTML=`<span class="small">${e(clip.source)}</span>`;
+    if(same.length>1 && (idx<4||idx>=6)){
+      $('clipMatch').innerHTML+=`<span class="small">同编号保留步数</span>`+same.filter(x=>x.i!==idx).map(x=>`<button data-clip="${x.i}">${x.i<4?'seqGRU':e(x.title.split(' · ')[0])} ↗</button>`).join('');
+    }
+    $('event').textContent=idx===0?'跳到 t = 42':[4,5].includes(idx)?'切换成功与失败':'第一次夹爪切换';
+    $('event').disabled=![4,5].includes(idx)&&!clip.sent.some((v,i)=>i>0&&v[6]!==clip.sent[i-1][6]);
     $('sources').innerHTML=`<a href="${clip.video}">录像 ↗</a>　<a href="examples/${clip.name}.npz" download>数值 NPZ ↓</a>　${chapter('00','跟着算一次')}　${chapter('05','抽屉案例')}`;
     vid.hidden=false;$('fallback').hidden=true;$('play').disabled=false;
     vid.poster=clip.frames[0];vid.src=clip.video;vid.defaultPlaybackRate=Number($('speed').value);vid.load();render(0);
@@ -201,8 +206,16 @@ function replay(){
   $('scrub').oninput=ev=>seek(Number(ev.target.value));
   $('clip').onchange=ev=>loadClip(ev.target.value);
   $('matrix').onclick=ev=>{const t=ev.target.closest('button')?.dataset.t;if(t)seek(+t)};
+  $('clipMatch').onclick=ev=>{
+    const b=ev.target.closest('[data-clip]');
+    if(!b)return;
+    const t=frame;
+    $('clip').value=b.dataset.clip;
+    loadClip(b.dataset.clip);
+    seek(Math.min(clip.n,t));
+  };
   $('event').onclick=()=>{
-    if(idx<=3)seek(clip.sent.findIndex((v,i)=>i>0&&v[6]!==clip.sent[i-1][6]));
+    if(![4,5].includes(idx))seek(clip.sent.findIndex((v,i)=>i>0&&v[6]!==clip.sent[i-1][6]));
     else{let t=frame;$('clip').value=idx===4?'5':'4';loadClip($('clip').value);seek(t);}
   };
   loadClip(0);
@@ -247,6 +260,7 @@ function train(){
   <p>每个检查点固定 40 个任务，每个任务前 5 个起点。跳过策略读不到的中间画面。点步数可打开对应汇总。每套件分母 50，合计分母 200。</p>
   <div class="table-scroll"><table id="history"><thead><tr><th>训练步数</th><th>空间</th><th>对象</th><th>目标</th><th>长程</th><th>合计</th><th>成功率</th></tr></thead>
   <tbody>${db.checkpoints.map(d=>`<tr><td><a href="${d.url}">${fmt(d.step)}</a></td>${d.suites.map(w=>`<td>${w}</td>`).join('')}<td>${d.wins}</td><td><strong>${pct(d.wins,200)}</strong></td></tr>`).join('')}</tbody></table></div>
+  <div id="fullCurve"></div>
   <h2>量化后仍能完成任务吗？</h2>
   <p>同一个 seqGRU，先用 424 个观测检查动作符号，再让每个版本在仿真里独立走 200 局。图文件大小不含指令缓存和运行时。</p>
   <div class="table-scroll"><table><thead><tr><th>计算方式</th><th>ONNX · MB</th><th>相对 PyTorch 的夹爪翻转 / 6,784</th><th>成功 / 200</th></tr></thead>
@@ -259,6 +273,14 @@ function train(){
     <div id="budget" class="note compact"></div>
     <p class="small">每 K 步一组的匀速消费预算，假设流水线能并发取图和执行命令。同步停等、队列里的旧动作和最坏延迟另算。此处只做算术估计。</p>
     ${chapter('09','端侧评测与时延边界')}　${chapter('05','改变 K 的闭环结果')}</div>`;
+  const completed=db.results.models.filter(v=>v.tag.startsWith('local'));
+  if(completed.length){
+    $('fullCurve').innerHTML=`<h3>换成每任务 50 个起点、每一步都渲染</h3>
+      <div class="table-scroll"><table><thead><tr><th>同一条训练轨迹</th><th>空间</th><th>对象</th><th>目标</th><th>长程</th><th>合计</th><th>成功率</th></tr></thead><tbody>
+      ${completed.map(v=>`<tr><td><a href="examples/${v.tag}/summary.json">${v.title}</a></td>${tags.map((t,i)=>`<td>${v.wins.slice(10*i,10*i+10).reduce((x,y)=>x+y,0)}</td>`).join('')}<td>${v.total}</td><td><strong>${pct(v.total,2000,2)}</strong></td></tr>`).join('')}
+      </tbody></table></div>
+      <p class="small">每套件 500 回合。上方抽查的前五个起点也在这组编号内。两个表使用不同渲染策略，不能直接合并当作更多独立起点。<a href="#results">切换检查点逐任务比较 ↗</a>　<a href="#replay">同编号换模型回放 ↗</a></p>`;
+  }
   function curve(){
     const j=+$('metric').value,i=+$('cursor').value,point=data[i],last=data.at(-1)[0];
     const max=Math.max(...data.map(r=>r[j]))*1.05||1,digits=[0,4,4,8,0,1][j];
@@ -292,6 +314,31 @@ const methods={
   bc:'动作监督 BC', temporal:'时间对比', jepa:'预测未来', jepa_ac:'动作条件预测',static:'重建当前',
   shuffled:'打乱未来',jepa_res:'预测变化量',jepa_ac_res:'动作条件变化量'
 };
+function moreStarts(){
+  const data=db.extended,first=data.first5.groups;
+  const choices=Object.entries(data.all.pairs).map(([k,r])=>[k,methods[r.left]+' → '+methods[r.right]]);
+  $('expandedJepa').innerHTML=`<section class="panel">
+   <div class="overline">40 个任务　/　增加起点</div>
+   <h3>只测前五个起点，结论会变吗？</h3>
+   <p>冻结同一批 12,000 步模型，把 3 个主对照从每任务 5 个起点扩展到 50 个。先预测哪一组变化最大，再切换起点范围。</p>
+   <div class="row toolbar">${controls('每个任务的起点','startsJ',[['first5','原来 5 个 · 0–4'],['added45','新增 45 个 · 5–49'],['all','全部 50 个 · 0–49']],'added45')}
+   ${controls('成对比较','pairJ',choices,'jepa_minus_bc')}</div>
+   <div class="table-scroll"><table><thead><tr><th>训练目标</th><th>种子 7</th><th>19</th><th>53</th><th>合计成功</th><th>成功率</th></tr></thead><tbody id="scoresJ"></tbody></table></div>
+   <div id="contrastJ" class="note compact" aria-live="polite"></div>
+   <p class="small">种子是训练初始化。各组都有三次训练，复用相同任务与起点。共 18,000 个记录，其中 1,800 来自上一节。按共同训练种子及套件内任务重抽。预测未来采用冻结的 Theia 特征目标，非官方 V-JEPA 编码器。</p>
+   ${chapter('13','逐项复核起点差异')}　<a href="examples/analysis/extended.csv">逐回合表 ↓</a>　<a href="examples/analysis/extended.json">统计 JSON ↓</a></section>`;
+  function update(){
+    const cut=data[$('startsJ').value];
+    $('scoresJ').innerHTML=Object.entries(cut.groups).map(([k,g])=>`<tr><th>${methods[k]}</th>${g.by_seed.map(v=>`<td>${v}</td>`).join('')}<td>${g.successes} / ${g.episodes}</td><td>${pct(g.rate,1,2)}</td></tr>`).join('');
+    const r=cut.pairs[$('pairJ').value],a=r.by_id,b=r.matched;
+    const gap=first[r.right].rate-first[r.left].rate;
+    $('contrastJ').innerHTML=`<strong>${methods[r.right]}减${methods[r.left]}　${signed(100*a.delta)} 个百分点</strong>
+    <p>原先五个起点为 ${signed(100*gap)} 个百分点。当前选择中，只有左组成功 ${a.a_only} 次，只有右组成功 ${a.b_only} 次。95% 描述区间 [${a.bootstrap95.map(v=>signed(100*v)).join(', ')}] 个百分点。</p>
+    <p>进一步要求初始化状态、控制器和首帧指纹一致，剩 ${b.n} / ${a.n} 对，差值 ${signed(100*b.delta)} 个百分点。${a.bootstrap95[0]<=0&&a.bootstrap95[1]>=0?'按任务与种子考虑不确定性后，仍无法把微小差异解释为稳定提升。':'还需看不同任务和新训练种子的独立验证。'}</p>`;
+  }
+  $('startsJ').onchange=$('pairJ').onchange=update;
+  update();
+}
 function jepa(){
   const metrics=[['vla','动作误差 · 按有效步'],['macro','动作误差 · 每集等权'],['first','块内首步'],['last','块内末步'],['banana','香蕉'],['apple','苹果'],['orange','橙子'],['wrong_text','换错文字'],['wrong_image','换错画面']];
   $('main').innerHTML=header('实验 04　/　表征学习','预测改善能传到动作吗？','先在 SO‑101 的双摄水果示范上，把 5 个种子并排放。再看 8 步后的视觉特征预测，是否优于复制当前帧。')+
@@ -333,6 +380,7 @@ function jepa(){
     $('forecast').innerHTML=list.map(([label,v],i)=>`<div class="scatter"><span>${label}</span><div class="meter"><i style="width:${100*v/hi}%;background:var(--${i===0?'orange':'teal'})"></i></div><strong>${v.toFixed(5)}</strong></div>`).join('');
   }
   $('camera').onchange=forecast;forecast();
+  if(db.extended)moreStarts();
   if(db.frozen){
     $('liberoJepa').innerHTML=`<section class="panel"><h3>换成 LIBERO，直接测任务完成</h3><p>同一冻结主干，另训练 3 个种子，每种子 200 局。横轴从 0 到 100%。</p>
     ${Object.entries(db.frozen).map(([k,v])=>`<div class="scatter"><span>${methods[k]}</span><div class="meter"><i style="width:${v.rate*100}%"></i></div><strong>${pct(v.rate,1,2)}</strong></div>`).join('')}

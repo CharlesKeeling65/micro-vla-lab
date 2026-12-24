@@ -1,4 +1,4 @@
-"""无需显卡，从公开的仿真快照复核 8,000 个回合和一次动作块。"""
+"""无需显卡，从公开的仿真快照复核每组 2,000 个仿真回合和一次动作块。"""
 import argparse
 import json
 import math
@@ -11,7 +11,9 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--arrays', action='store_true', help='用 NumPy 读取双摄仿真时间序列')
     args = p.parse_args()
-    for model in ('full', 'seq_nocrop', 'big', 'big_nocrop'):
+    tested = ['full', 'seq_nocrop', 'big', 'big_nocrop']
+    tested.extend(k for k in ('local25','local_final','local40') if (ROOT/k/'summary.json').exists())
+    for model in tested:
         summary = json.loads((ROOT / model / 'summary.json').read_text())
         tasks = summary['per_task']
         assert {(t['suite'], t['task_index']) for t in tasks} == {

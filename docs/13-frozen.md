@@ -95,7 +95,58 @@
 
 [扩展计划](../references/extended-plan.md)将三个主对照的每个任务从 5 个起点扩大到 50 个。每种方法每个训练种子复用上节 200 个编号，只新增 1,800 个。三种方法和三个种子合计复用 1,800 次，新增 16,200 次。相同起点在不同种子间依旧相关。扩展测试沿用跳过中间渲染的协议，使用训练的第 12,000 步权重。先看新增 45 个编号，再考虑和小样本合并。保留[复用检查程序](../scripts/extended.py)和[执行脚本](../scripts/extended.sh)。
 
-<!-- EXTENDED_RESULTS -->
+**扩到十倍起点，最直观的变化是排序反了。** 原先每个任务只看 5 个起点时 BC 比无动作条件的未来特征预测多成功 6 次。新增编号里，预测组多成功 67 次，合起来多了 61 次。先用[交互对照](../index.html#jepa)在原来、新增和全量之间切换。还可以下载[18,000 条记录](../examples/analysis/extended.csv)和[配对统计](../examples/analysis/extended.json)。
+
+| 冻结视觉策略 | 原来 5 个 / 600 | 新增 45 个 / 5,400 | 三种子分别 / 2,000 | 全部 / 6,000 | 全部成功率 |
+|---|---:|---:|---|---:|---:|
+| 行为克隆 BC | 483 | 4,289 | 1,622 / 1,540 / 1,610 | 4,772 | 79.53% |
+| 时间对比 | 460 | 4,342 | 1,613 / 1,573 / 1,616 | 4,802 | 80.03% |
+| 预测未来 | 477 | 4,356 | 1,654 / 1,561 / 1,618 | 4,833 | 80.55% |
+
+**不要平均两列百分数。** 原来的 5 个与新增的 45 个在全量里的权重分别是 10% 和 90%。例如无动作条件的预测组成功率是 (477 + 4,356) ÷ (600 + 5,400) = 80.55%。这组实验用固定的 Theia 产生未来目标，训练时额外预测。第 16 章用官方 V-JEPA 2.1 作为编码器，任务和指标不同。
+
+| 全量，右减左 | 仅左成功 | 仅右成功 | 差值，百分点 | 95% 描述区间 | 三类指纹相同 | 该子集差值 |
+|---|---:|---:|---:|---|---:|---:|
+| BC → 时间对比 | 618 | 648 | +0.50 | [−2.47, +3.88] | 5,801 对 | +0.59 |
+| BC → 预测未来 | 550 | 611 | +1.02 | [−1.13, +3.10] | 5,790 对 | +1.12 |
+| 时间对比 → 预测未来 | 610 | 641 | +0.52 | [−2.47, +3.55] | 5,811 对 | +0.59 |
+
+**差异来自哪里？** 对比最后两列之前，先看新增 45 个起点的独立统计。预测组相对 BC 仅在新编号上的差为 +1.24 个百分点，区间 [−0.98, +3.41]。合并后，三个训练种子都比对应 BC 多成功，分别多 32、21、8 次。按套件拆开，空间 −6、对象 +37、目标 −7、长程 +37，每个套件有 1,500 个记录。这些差加起来是 61，最明显的收益集中在两类任务。套件差为回合数，不能当成百分点。
+
+**证据如何更新？** 比起第 2 节，未来预测作为训练期辅助手段更值得继续试，但现在仍无法承诺普遍提升。按共同训练种子与各套件内任务重抽，配对区间都覆盖零。限制在三类指纹一致的 5,790 对后，预测减 BC 的区间仍为 [−1.04, +3.22] 个百分点。新增起点让每个任务的平均值更稳，并没有增加独立训练种子或引入新任务。这里也没有把加动作预测组扩到 50 个起点，不应补造它的排名。
+
+重跑时，第 53 号种子的时间对比评测有一个进程耗尽显存。其余进程的完整回合保留，随后降至三进程，按同一初始化顺序补齐缺失编号。程序检查了 9 个目录的权重、协议、每组 2,000 个唯一编号和已复用的 1,800 份原始记录。不同进程的渲染和状态仍可能不同，因而保留指纹子集对照。
+
+### 亲手复算扩展实验
+
+若已按本章训练并完成小评测，下面的第一组命令需要现有 9 份模型、它们的原始 200 回合记录和八组小评测的统计。输入路径为 `runs/frozen` 和 `runs/frozen_eval`，输出放在单独目录。缺少原来的 200 条记录时先完成第 6 节。与全主干训练共享一张卡时需根据剩余显存调小并发。
+
+```bash
+source env.sh
+sha256sum -c references/extended-plan.sha256
+WORKERS=3 EVAL_THREADS=2 bash scripts/extended.sh runs/frozen_extended
+python scripts/extended.py
+```
+
+在课程根目录运行 `python3 scripts/check_tables.py`，仅需 Python 标准库。它会从 CSV 独立核对本章与第 20 章的每个编号、各训练种子及套件计数和每组配对胜负。下面是只看导出的逐回合表，手算三个分母的最短练习。最后一列应该是 4,772、4,802 和 4,833。
+
+```python
+from pathlib import Path
+from collections import Counter
+import csv
+
+p = Path("runs/analysis/extended.csv")
+if not p.exists():
+    p = Path("examples/analysis/extended.csv")
+n, ok = Counter(), Counter()
+with p.open(encoding="utf-8", newline="") as f:
+    for row in csv.DictReader(f):
+        mode = row["mode"]
+        n[mode] += 1
+        ok[mode] += int(row["success"] == "True")
+for mode in ("bc", "temporal", "jepa"):
+    print(mode, n[mode], ok[mode])
+```
 
 ## 6　先复算，再自己跑一组
 
@@ -130,6 +181,12 @@ TRAIN_ROOT=runs/my_frozen SEEDS=7 MODES="bc jepa" WORKERS=3 bash scripts/frozen_
 THREADS=5 bash scripts/frozen_grid.sh runs/my_frozen
 TRAIN_ROOT=runs/my_frozen WORKERS=3 bash scripts/frozen_eval.sh runs/my_frozen_eval
 python scripts/frozen_report.py --train-root runs/my_frozen --eval-root runs/my_frozen_eval --out runs/analysis/my_all
+
+# 沿用上述自选目录，再执行第 5 节较耗时的 16,200 个新增回合
+TRAIN_ROOT=runs/my_frozen ORIGINAL_ROOT=runs/my_frozen_eval WORKERS=3 \
+  bash scripts/extended.sh runs/my_extension
+python scripts/extended.py --train runs/my_frozen --original runs/my_frozen_eval \
+  --root runs/my_extension --primary runs/analysis/my_all.json --out runs/analysis/my_extension
 ```
 
 阅读顺序建议从 [缓存](../scripts/libero_cache.py) 开始，接着看 [Inputs.loss](../scripts/frozen.py) 如何索引同一集的未来，再看[预测器](../microvla/predictive.py)如何处理 56 个动作槽，最后看[审计与重采样](../scripts/frozen_report.py)。`resume.pt` 负责恢复训练，`model.pt` 用于策略推理。对照原成绩时保留 CPU、5 线程、同一软件和硬件条件，其他配置可另做研究。
