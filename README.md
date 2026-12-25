@@ -20,12 +20,13 @@
 | 作者后续的 [seqGRU](https://huggingface.co/Ngseo/microvla-seqgru-libero) | 重建推理，每组 2,000 回合 | [外部相机裁剪 94.00%](examples/full/summary.json)，[全图 93.45%](examples/seq_nocrop/summary.json) |
 | 作者公开的 [Big BC](https://huggingface.co/Ngseo/microvla-bigmodel-400k) | 同一套评测器 | [裁剪 91.35%](examples/big/summary.json)，[全图 94.65%](examples/big_nocrop/summary.json) |
 | 课程独立实现的 8 查询策略 | 用 Theia 初始化，独立训练 | 第 25,000 步[1,816/2,000，90.80%](examples/local25/summary.json)。[实测与限制](docs/05-results.md)，未完成与原文等价的 400,000 步训练 |
+| 第 25,000 步受控延迟 | [CPU 仿真，每组 200 次，K=12](https://charleskeeling65.github.io/micro-vla-lab/#timing) | 新鲜输入 178，只有腕部图像晚 200 ms 时为 113，全部晚为 97，按时间跳行 173。不能作为真机操作依据 |
 | 冻结视觉的三种训练目标 | [三种子，每任务 50 个起点](docs/13-frozen.md)，每组 6,000 次 | [BC 79.53%、时间对比 80.03%、预测未来 80.55%](examples/analysis/extended.json)。区间仍含零 |
 | 语言、表征和控制实验 | 教学对照及迁移研究 | [物理仿真](docs/15-contact.md)、[指令顺序](docs/17-roles.md)与[真机数据离线评测](docs/11-jepa-results.md)分开解释 |
 
 ## 三分钟算一遍
 
-下载完整仓库后可直接打开 `index.html`，无需服务器。也能用 Python 3.11 的标准库逐项验证回放和成功率。第二条命令只需 NumPy。它从仿真记录复算动作索引和夹爪切换点，全程不下载模型。
+下载完整仓库后可直接打开 `index.html`，无需服务器。也能用 Python 3.11 的标准库逐项验证回放和成功率。前两条只用标准库。第三条通过 uv 准备 NumPy，从仿真记录复算动作索引和夹爪切换点。三条均无需模型权重。
 
 ```bash
 python3 scripts/first_steps.py

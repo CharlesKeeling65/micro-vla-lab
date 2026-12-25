@@ -13,6 +13,7 @@
 | 自己运行 seqGRU | 按 [README](README.md) 建立环境。`scripts/doctor.py` 只检查当前机器。软件模拟器仍需可用的 EGL。四个套件分别有 10 个任务。正式闭环完整评测见[第 04 章](docs/04-lab.md) |
 | 8 查询训练与 Big BC | `bash scripts/bootstrap.sh --all`，随后 `source env.sh`。下载示范用 `python scripts/fetch_data.py --shards 0`，再运行 `python scripts/index_data.py`。原始示范约 10.23 GB，另留缓存、索引、模型与结果空间 |
 | 想复核预先算好的统计 | [四套件汇总](examples/full/summary.json) · [裁剪配对](examples/analysis/seqcrop.csv) · [冻结实验](examples/analysis/frozen.csv) · [SO-101 比较](examples/analysis/fruit.csv) · [接触试验](examples/contact/summary.json) · [图块实验](examples/attention/scores.csv) |
+| 采集前的练习 | `python3 hardware/recording_audit.py --demo clean` 读虚构的离线时序，无需设备。见[设备课](docs/08-hardware.md)。个人数据只留在 `data/` 下，不要将录像、环境配置或采集日志提交到公开分支。 |
 | 零显卡练习 | [基础篇](notebooks/basics.ipynb)可在安装了 NumPy 和 Matplotlib 的 Python 内核中逐格执行。先下载整个仓库，仿真 NPZ 与两张 CSV 均随仓库提供。也可在根目录执行 `python notebooks/basics.py`。不需要模型下载。 |
 | 进阶练习册 | [分格版](notebooks/practice.ipynb)从源码生成，不含已保存输出。第 1 节读取公开仿真快照，其后依次需要 seqGRU、一个 Spatial 示范分片和[第 11 章](docs/11-jepa-results.md)的迁移实验结果。按标题从所需单元开始，先执行环境单元 |
 | 便携模型和 ONNX | 仓库不附带权重。按[第 09 章](docs/09-deployment.md)生成。本地生成的 `.onnx`、`.npz`、`.pt`、`.zip` 不应当作为源文件推送。复算 424 次规划需先生成 40 段 Big BC 仿真轨迹。少量尝试可用 `python scripts/export_edge.py --out runs/edge/demo --traces examples/pilot --samples 5` |

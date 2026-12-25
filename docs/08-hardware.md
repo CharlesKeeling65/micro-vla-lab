@@ -116,6 +116,27 @@ python hardware/fruit_train.py --out runs/fruit --replay 193
 
 每条记录至少含 `episode_id, session_id, frame_id, monotonic_time, front_time, wrist_time, state_time, command_time, state[6], action[6], instruction, calibration_id, success`。视频与数值保留原始时间，重采样脚本另存。若前置相机慢了 100 ms，在 30 Hz 下相当于三个标签错位。可以先看[把摄像头和关节读数分别延迟的回放](19-motion.md)。训练和执行要使用同一关节顺序、同一零位定义、同一开合语义和同一延迟补偿。训练时只使用控制时刻之前已到达的信息。
 
+### 动手检查一份采集日志
+
+电脑上用[记录检查器](../hardware/recording_audit.py)做一遍。只需 Python 标准库，无需相机、驱动或串口。两批样例是人为构造的数字，练习中的 50 ms 和 15 ms 只是用来区分样例的阈值，不能作为真实设备的运行限制。
+
+```bash
+python3 hardware/recording_audit.py --demo clean --age-ms 50 --skew-ms 15
+python3 hardware/recording_audit.py --demo faults --age-ms 50 --skew-ms 15
+```
+
+第二条故意返回退出码 1。12 行里应该识别到 4 行有问题，`sample_lines` 是从 1 开始的文件行号。第 3 行的前置图像拍得很早，却在决策之后才送到，离线训练偷用了当时还没有的数据。第 5 行的腕部图像向过去倒退，且两路相机不同步。第 10 行少了一个关节。第 12 行把同一采集批次的一行划进了训练集，数据会泄露到验证集。一行可能有多个问题。
+
+| 记录项目 | 如何提供 |
+|---|---|
+| 记录格式 | `--sample` 输出 12 行可复制的 JSONL 模板。每行对应一次决策，用 `--input data/private/session.jsonl` 读取自己的副本。原始视频和校准文件另存到本机忽略目录 |
+| 回合身份 | `session_id` 是一次采集，`episode_id` 是这次采集中的一次尝试，`frame_id` 在每次尝试从 0 连续编号。`split` 取 train、validation、test，整个采集批次只取一种 |
+| 任务标签 | `instruction`、`calibration_id`、`unit` 与最终成功标签 `success` 贯穿同一回合。用本地代号，避免人名与地理位置。成功标签只用来评估 |
+| 六关节 | `joints` 依次记录 shoulder_pan、shoulder_lift、elbow_flex、wrist_flex、wrist_roll、gripper。`state` 是实测，`action` 为示范目标。每项六个有限数，`unit` 写明实际数值约定，示例值请勿用于实物 |
+| 时间 | 统一到同一单调时基，用整数微秒。`front_us` 记录曝光，`front_arrived_us` 记录进程收到画面。腕部与关节对应 wrist、state 前缀。`decision_us` 为本次输入截点，`command_us` 为记录目标命令的时间。未知到达时间应保留缺项，不要复制采样时间冒充 |
+
+试着自己算。若曝光在 982,000 μs，取到画面在 993,000 μs，决策在 1,000,000 μs，传输与排队占 11 ms，决策时图像已经 18 ms 老。`timing` 分别报告二者的中位数、p95 和最大值，`repeats` 统计连续复用。没有配置阈值时仅记录年龄和机位差。存在错误时，报告中的时间摘要仍可能包含部分有问题的记录，应先逐行复查。脚本没有验证视频内容、标定精度、实际动作或设备保护。
+
 ### 决策建议
 
 若你还没有打印机和套件，**现在可以先不买**。先在已有电脑上打开两段视频、回放一条真实动作，量一次相机到动作的延迟。在确定准备采集自己的示范后，再买从臂或主从套件。若目标是让具身智能成为研究方向，控制工位变量和可重复记录比单纯追求更便宜的芯片更有价值。

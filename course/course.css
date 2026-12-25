@@ -388,3 +388,11 @@ input:invalid{border-color:var(--orange)}
 @media(max-width:1030px){.quizLayout{grid-template-columns:minmax(0,1fr)}#gridQ{grid-template-columns:repeat(7,minmax(0,1fr))}}
 @media(max-width:480px){#gridQ{grid-template-columns:repeat(5,minmax(0,1fr))}#choicesQ button{padding:10px;gap:6px;font-size:14px}}
 
+
+#actionCells{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:5px}
+#actionCells span{text-align:center;background:var(--paper);color:var(--muted);border:1px solid var(--rule);border-radius:7px;padding:9px 0 6px;font:600 15px/1.4 var(--mono)}
+#actionCells small{display:block;font-size:13px}
+#actionCells .used,.selectedRow{background:var(--mint);color:var(--teal)}
+#actionCells .used{border-color:var(--positive)}
+@media(max-width:1100px){#actionCells{grid-template-columns:repeat(8,minmax(0,1fr))}}
+

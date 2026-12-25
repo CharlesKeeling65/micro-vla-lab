@@ -143,6 +143,52 @@ def training(folder):
     return end,total
 
 
+def controls(folder,kind):
+    """Check optional CPU-delay and endpoint-experiment rows separately from training."""
+    path=folder/(kind+'.json')
+    if not path.is_file():
+        return
+    meta=json.loads(path.read_text(encoding='utf-8'))
+    delay=kind=='closed_delay'
+    groups=({'delay':('fresh','front','wrist','both','state','all','skip')} if delay else
+            {'graphs':('fp32','head','w8','dynamic'),'commands':('reference','next','reverse','k4','k8')})
+    cases=set(itertools.product(SUITES,range(10),range(5)))
+    table={family:{} for family in groups}
+    with path.with_suffix('.csv').open(encoding='utf-8',newline='') as f:
+        for r in csv.DictReader(f):
+            family='delay' if delay else r['family']
+            name=r['mode']
+            assert name in groups[family]
+            k=(name,r['suite'],int(r['task']),int(r['episode']))
+            actual=table[family]
+            assert k not in actual and r['success'] in ('0','1')
+            span=12 if delay else {'k4':4,'k8':8}.get(name,16)
+            n=int(r['steps'])
+            assert 0<n<=600 and (r['success']=='1' or n==600) and int(r['queries'])==(n+span-1)//span
+            sig=tuple(r[x] for x in FINGERPRINTS)
+            assert all(re.fullmatch('[a-f0-9]{64}',s) for s in sig)
+            if delay:
+                assert all(re.fullmatch('[a-f0-9]{64}',r[x]) for x in ('controls','first_chunk'))
+                assert bool(re.fullmatch('[a-f0-9]{64}',r['at_second_query']))==(n>12)
+            actual[k]=(int(r['success']),sig)
+    for family,items in table.items():
+        modes=groups[family]
+        assert set(items)=={(m,*k) for m in modes for k in cases}
+        for m in modes:
+            record=meta['groups' if delay else family][m]
+            counts=[sum(items[(m,s,t,i)][0] for i in range(5)) for s,t in itertools.product(SUITES,range(10))]
+            assert record['wins']==sum(counts) and record['n']==200
+            assert record['by_suite' if delay else 'suites']==[sum(counts[i:i+10]) for i in range(0,40,10)]
+            if delay:
+                assert record['by_task']==counts
+        pairs=[(modes[0],m) for m in modes[1:]]+([('all','skip')] if delay else [])
+        for a,b in pairs:
+            saved=meta['pairs'][b+'_minus_'+a] if delay else meta[family][b]['paired']
+            for target,count in zip(('by_id','identical_initial'),compare(items,a,b)):
+                assert all(saved[target][k]==v for k,v in count.items())
+        print(family,'核验记录',len(items))
+
+
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     default=ROOT/('examples' if (ROOT/'examples').is_dir() else 'runs')/'analysis'
@@ -152,6 +198,8 @@ if __name__=='__main__':
         p.error('Do not disable integrity checks')
     count=sum(audit(args.folder,kind) for kind in ('history','extended'))
     print('复算通过，记录条数',count,'含 1,800 条原冻结试验记录。')
+    for kind in ('closed_delay','deployment_040000'):
+        controls(args.folder,kind)
     result=training(args.folder)
     if result:
         print('8 查询独立训练到',result[0],'步的评测已核对，共',result[1],'条记录，含重复起点。')

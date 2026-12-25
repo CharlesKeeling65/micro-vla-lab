@@ -5,7 +5,7 @@ const pages=Object.keys(db.docs).sort();
 const interact=[
   ['home','开始学习','⌂'],['replay','拆解动作块','▶'],...(db.attention?[['attention','查询与遮挡','▧']]:[]),['results','40 个任务','▥'],
   ['train','训练与部署','↗'],['jepa','JEPA 对照','◈'],...(db.budget && db.motion?[['video','视频与关节历史','◫']]:[]),
-  ...(db.branches?[['branches','四种未来','⑷']]:[]),...(db.contact?[['contact','抓放与标定','◎']]:[]),...(db.roles?[['roles','两句换颜色','⇄']]:[]),['industry','工位测算','∑'],['papers','检索文献','⌕'],['quiz','逐章自测','?']
+  ...(db.closedDelay?[['timing','输入滞后实验','◷']]:[]),...(db.branches?[['branches','四种未来','⑷']]:[]),...(db.contact?[['contact','抓放与标定','◎']]:[]),...(db.roles?[['roles','两句换颜色','⇄']]:[]),['industry','工位测算','∑'],['papers','检索文献','⌕'],['quiz','逐章自测','?']
 ];
 const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pct=(a,b,d=1)=>(100*a/b).toFixed(d)+'%';
@@ -256,12 +256,14 @@ function train(){
   <input type="range" min="0" max="${data.length-1}" value="${data.length-1}" id="cursor">
   <div id="point" class="line"></div><p class="small">横轴是累计更新步数，滑块按实际日志点移动。重启后显存峰值和吞吐率按进程重新统计。这里使用全部示范，日志区间内的训练损失不能替代独立验证或任务成功率。</p>
   <a href="examples/atc_b128/metrics.jsonl">训练指标节选 ↗</a>　${chapter('04','训练方法')}</div>
+  <div id="sizing"></div>
   <div class="line"><h2>训练多久才会做任务？</h2>${chapter('05','核对测量口径')}</div>
   <p>每个检查点固定 40 个任务，每个任务前 5 个起点。跳过策略读不到的中间画面。点步数可打开对应汇总。每套件分母 50，合计分母 200。</p>
   <div class="table-scroll"><table id="history"><thead><tr><th>训练步数</th><th>空间</th><th>对象</th><th>目标</th><th>长程</th><th>合计</th><th>成功率</th></tr></thead>
   <tbody>${db.checkpoints.map(d=>`<tr><td><a href="${d.url}">${fmt(d.step)}</a></td>${d.suites.map(w=>`<td>${w}</td>`).join('')}<td>${d.wins}</td><td><strong>${pct(d.wins,200)}</strong></td></tr>`).join('')}</tbody></table></div>
   <div id="fullCurve"></div>
-  <h2>量化后仍能完成任务吗？</h2>
+  <div id="deploymentLab"></div>
+  <h2>作者后续的 seqGRU 量化后怎样？</h2>
   <p>同一个 seqGRU，先用 424 个观测检查动作符号，再让每个版本在仿真里独立走 200 局。图文件大小不含指令缓存和运行时。</p>
   <div class="table-scroll"><table><thead><tr><th>计算方式</th><th>ONNX · MB</th><th>相对 PyTorch 的夹爪翻转 / 6,784</th><th>成功 / 200</th></tr></thead>
   <tbody>${db.edge.map((d,i)=>`<tr><td>${['FP32','仅动作头 INT8','W8 存储，FP32 还原','全图动态 INT8¹'][i]}</td><td>${(d.size/1e6).toFixed(2)}</td><td>${d.flips}</td><td>${d.wins} · ${pct(d.wins,200)}</td></tr>`).join('')}</tbody></table></div>
@@ -272,7 +274,9 @@ function train(){
     <label>假设全链路 p95 · ms<input id="lat" type="number" min="0" max="60000" value="85"></label></div>
     <div id="budget" class="note compact"></div>
     <p class="small">每 K 步一组的匀速消费预算，假设流水线能并发取图和执行命令。同步停等、队列里的旧动作和最坏延迟另算。此处只做算术估计。</p>
-    ${chapter('09','端侧评测与时延边界')}　${chapter('05','改变 K 的闭环结果')}</div>`;
+    ${chapter('09','端侧评测与时延边界')}　${chapter('05','改变 K 的闭环结果')}　${db.closedDelay?'<a href="#timing">晚 200 ms 会怎样？ ↗</a>':''}</div>`;
+  if(db.deployment)deploymentLab();
+  if(db.sizing)trainingBudget();
   const completed=db.results.models.filter(v=>v.tag.startsWith('local'));
   if(completed.length){
     $('fullCurve').innerHTML=`<h3>换成每任务 50 个起点、每一步都渲染</h3>
@@ -589,7 +593,7 @@ function route(){
   let id=location.hash.slice(1)||'home';
   const quizId=id.startsWith('quiz-')?id.slice(5):'';
   if(pages.includes(quizId))id='quiz';
-  const screens={home,replay,results,train,jepa,industry,papers,quiz:()=>quiz(quizId),...(db.budget && db.motion?{video}:{}),...(db.branches?{branches}:{}),...(db.contact?{contact}:{}),...(db.roles?{roles}:{}),...(db.attention?{attention}:{})};
+  const screens={home,replay,results,train,jepa,industry,papers,...(db.closedDelay?{timing}:{}),quiz:()=>quiz(quizId),...(db.budget && db.motion?{video}:{}),...(db.branches?{branches}:{}),...(db.contact?{contact}:{}),...(db.roles?{roles}:{}),...(db.attention?{attention}:{})};
   let lessonId=id.startsWith('read-')?id.slice(5):'';
   if(!pages.includes(lessonId)&&!Object.hasOwn(screens,id)){id='home';lessonId=''}
   current=id;
@@ -833,7 +837,7 @@ function video(){
       <p class="small">示范记录为 30 Hz。以此作假设，扣掉双摄编码的 p95。尚未扣除视频读取、预处理、跨设备传输、动作头和执行通信。</p>
       <div class="table-scroll"><table><thead><tr><th>表征</th><th>编码 p95 / ms</th><th>剩余 / ms</th><th>够编码吗</th></tr></thead><tbody id="timesV"></tbody></table></div>
       <p id="clockV" class="small"></p>${chapter('09','部署前还需要测什么')}　<a href="#train">看策略计时 ↗</a></section>
-      <p class="small">同一批 40 条验证轨迹多次用于探索，包含三类目标。离线误差、特征预测与真正完成抓放是不同指标。</p><div id="delayV"></div><div id="historyV"></div>`;
+      <p class="small">同一批 40 条验证轨迹多次用于探索，包含三类目标。离线误差、特征预测与真正完成抓放是不同指标。</p>${db.closedDelay?'<a class="btn" href="#timing">打乱输入时间后，闭环会怎样？ ↗</a>':''}<div id="delayV"></div><div id="historyV"></div>`;
   function tableV(){
     const n=$('budgetV').value,q=b.groups[n],stats=q.methods;
     const [a,c]=$('pairV').value.split('_vs_'),compare=b.contrasts[n][$('pairV').value].action;
@@ -1033,4 +1037,129 @@ function delayLab(){
   }
   change();
   $('sensorV').onchange=$('lateV').onchange=change;
+}
+
+function deploymentLab(){
+  const m=db.deployment;
+  const graphs=[['fp32','FP32'],['head','仅动作头 INT8'],['w8','W8 存储'],['dynamic','全图动态 INT8']];
+  const tests=[['reference','原指令，K=16'],['next','换成下一任务'],['reverse','将单词倒序'],['k8','原指令，K=8'],['k4','原指令，K=4']];
+  const timing=(name,q)=>m.latency[name].pixels_to_chunk[q+'_ms'].toFixed(2);
+  const ci=interval=>'['+interval.map(x=>signed(100*x,2)).join(', ')+']';
+  const score=Object.fromEntries([...graphs,...tests].map(([k])=>[k,m.commands[k]||m.graphs[k]]));
+  $('deploymentLab').innerHTML=`<section class="panel">
+    <div class="overline">本机 8 查询　/　40,000 步</div>
+    <h3>同一份权重，换图之后还能做完吗？</h3>
+    <p>转换时固定 424 组双摄输入，检查全部 6,784 个夹爪符号。闭环时每张图重跑 200 回合，使用桌面 CPU 与软件渲染。计时使用另一批单独的请求。</p>
+    <div class="table-scroll"><table><thead><tr><th>CPU 图</th><th>MB</th><th>夹爪翻号</th><th>闭环成功</th><th>p50 · ms</th><th>p95 · ms</th></tr></thead>
+      <tbody id="ortD">${graphs.map(([k,title])=>{
+        const r=m.versions['40000'].methods[k];
+        return `<tr><th>${title}</th><td>${(r.bytes/1e6).toFixed(2)}</td><td>${r.grip_flips}</td><td>${score[k].wins} / 200</td><td>${timing(k,'p50')}</td><td>${timing(k,'p95')}</td></tr>`
+      }).join('')}</tbody></table></div>
+    <p class="small">均为从双摄像素与缓存指令表征到动作块。PyTorch 同口径 CPU 8 线程 p95 为 ${timing('paper_cpu','p95')} ms，显卡为 ${timing('paper_cuda','p95')} ms。未计相机采集和执行机构响应。W8 仅压缩存储。</p>
+    <div class="line">${controls('检查夹爪翻转','flipD',graphs,'w8')}
+    <span class="small">参考输出离零越近，夹爪越容易翻号</span></div>
+    <div id="marginsD" class="table-scroll"></div>
+    <h3>换任务词、换语序、换重规划间隔</h3>
+    <p>下表使用原生 CUDA 策略，取每个任务前 5 个起点。成功时记下第一次完成的时刻，否则走满 600 步。K 越小，通常越频繁看图。</p>
+    <div class="table-scroll"><table><thead><tr><th>条件</th><th>空间</th><th>对象</th><th>目标</th><th>长程</th><th>成功</th><th>调用数</th></tr></thead>
+      <tbody id="commandsD">${tests.map(([k,title])=>`<tr><th>${title}</th>${score[k].suites.map(v=>`<td>${v}</td>`).join('')}<td>${score[k].wins} / 200</td><td>${fmt(score[k].queries)}</td></tr>`).join('')}</tbody></table></div>
+    <div class="row toolbar">${controls('看配对分歧','effectD',[...graphs.slice(1),...tests.slice(1)],'next')}
+      ${controls('起点标准','strictD',[['by_id','相同起点编号'],['identical_initial','三类初始指纹一致']],'by_id')}</div>
+    <div class="note compact" id="detailD" aria-live="polite"></div>
+    ${chapter('05','语言与间隔')}　${chapter('09','部署与计时')}　<a href="examples/analysis/deployment_040000.csv">逐次结果 ↓</a></section>`;
+  function effect(){
+    const k=$('effectD').value;
+    const base=m.graphs[k]?'CPU FP32 图':'原指令，K=16';
+    const x=score[k].paired[$('strictD').value];
+    $('detailD').innerHTML=`<strong>对照组为${base}，共 ${x.n} 对</strong><p>只有对照组成功 ${x.a_only} 次，只有所选组成功 ${x.b_only} 次。净变化 ${signed(x.delta_b_minus_a*100,2)} 个百分点。套件内配对重抽任务的 95% 描述区间为 ${ci(x.descriptive_task_bootstrap95)} 个百分点。</p>`;
+  }
+  function flips(){
+    const g=$('flipD').value;
+    $('marginsD').innerHTML=`<table><thead><tr><th>训练步数</th><th>|输出| &lt; 0.05</th><th>0.05 至 &lt; 0.25</th><th>≥ 0.25</th></tr></thead>
+    <tbody>${[10000,35000,40000].map(n=>`<tr><th>${fmt(n)}</th>${m.versions[n].methods[g].margin.map(x=>`<td>${x.flips} / ${fmt(x.n)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  }
+  $('flipD').onchange=flips;
+  $('strictD').onchange=$('effectD').onchange=effect;
+  effect();flips();
+}
+
+function trainingBudget(){
+  const d=db.sizing;
+  $('sizing').innerHTML=`<details id="trainingBudget"><summary>小显卡能跑多大的批量？用实测日志估算时间</summary>
+    <p>本机主训练始终用 ${d.batch} 对样本算一次对比损失。分片重算或重算前 4 个视觉块，能在不缩小对比批次的情况下节省激活显存。填入可以分给 PyTorch 活动张量的空间，先扣掉其他进程、CUDA 上下文和预留。</p>
+    <div class="row toolbar"><label>可用于张量的空间 · MiB<input id="memoryS" type="number" step="1" min="1" max="1000000" value="12000"></label>
+      ${controls('计划更新次数','stepsS',[[500,'500 步'],[2000,'2,000 步'],[10000,'10,000 步'],[40000,'40,000 步'],[400000,'400,000 步']],'2000')}</div>
+    <div class="table-scroll"><table><thead><tr><th>日志范围</th><th>重算方式</th><th>峰值 MiB</th><th>锚点 / 秒</th><th>推算小时</th><th>超过输入吗</th></tr></thead><tbody id="trainingTable"></tbody></table></div>
+    <div class="note compact" id="answerS" aria-live="polite"></div>
+    <p class="small">基于本机前 ${fmt(d.steps)} 步各段实际分配峰值和平均吞吐。第一段只有 20 步，冷启动影响大。段间的数据进程数、缓存与并行负载不同。只是按原速外推，未含准备、评测和停机时间。其他显卡速度与所需余量请另行测量。</p>
+    ${chapter('04','比较两类重算的代码')}　${chapter('13','算力更少时冻结视觉训练')}</details>`;
+  function calculate(){
+    if(!valid(['memoryS'])){
+      $('answerS').textContent='请检查可用张量空间，填写正整数 MiB。';
+      $('trainingTable').innerHTML='';
+      return;
+    }
+    const room=+$('memoryS').value,N=+$('stepsS').value;
+    let count=0;
+    $('trainingTable').innerHTML=d.segments.map(r=>{
+      const hours=N*d.batch/r.anchors_per_second/3600, fits=r.peak_mib<=room;
+      count+=Number(fits);
+      return `<tr><th>${fmt(r.start)}–${fmt(r.stop)}</th><td>${r.slice?'分片 '+r.slice:'视觉前 '+r.blocks+' 块'}</td><td>${fmt(r.peak_mib,1)}</td><td>${r.anchors_per_second.toFixed(2)}</td><td>${hours.toFixed(2)}</td><td>${fits?'不超':'超出'}</td></tr>`;
+    }).join('');
+    $('answerS').innerHTML=`<strong>按批量 ${d.batch}，共 ${fmt(N*d.batch)} 个训练锚点</strong><p>${count?`有 ${count} 段记录的张量峰值没有超出输入。先用少量更新实测峰值、显存预留和吞吐。`:'所有记录的峰值都超出输入。先在 CPU 或用缓存特征跑动作头。'}同一帧可能重复抽到。耗时按训练步数乘批量，再除以每秒处理的锚点数。</p>`;
+  }
+  $('memoryS').oninput=$('stepsS').onchange=calculate;
+  calculate();
+}
+
+function timing(){
+  const d=db.closedDelay;
+  const titles={fresh:'新鲜输入',front:'固定相机旧',wrist:'腕部相机旧',both:'两路图像旧',state:'机器人状态旧',all:'全部旧',skip:'全部旧，跳行'};
+  const inputs={fresh:[],front:[0],wrist:[1],both:[0,1],state:[2],all:[0,1,2],skip:[0,1,2]};
+  const choices=Object.entries(titles);
+  $('main').innerHTML=header('时间对齐　/　1,400 次仿真','看的是哪一刻，执行的是哪一行？','每 12 步问一次模型。假设有一路观测晚 4 步，20 Hz 下就是 200 ms。试试把全部输入换旧，再看跳过动作块开头的 4 行能挽回多少。')+
+    `<section class="panel">
+       <div class="row toolbar">${controls('选择输入条件','shiftMode',choices,'all')}
+         ${controls('观察一次规划','shiftTime',[[0,'t = 0 · 起步'],[12,'t = 12 · 第二块'],[24,'t = 24 · 第三块'],[36,'t = 36 · 第四块']],12)}</div>
+       <div id="clockT" class="strip"></div>
+       <p class="small">每一格是预测的一个动作。绿色带勾的 12 行会依次使用，其他行丢弃。序号从 0 开始。</p>
+       <div id="actionCells"></div>
+       <div class="note compact" id="sliceT" aria-live="polite"></div>
+       <p class="small">这个时间示意表示尚未完成任务时的规划规则。每个条件都自己运行策略。首块都从当前输入起步，后续在每次请求前 4 步保存一份旧输入。</p>
+    </section>
+    <section class="panel"><div class="line"><h3>换成真实的仿真计数</h3>
+      ${controls('任务组','shiftSuite',[['all','40 个任务'],...tags.map((v,i)=>[i,v])],'all')}</div>
+      <p>使用课程独立实现第 25,000 步权重。7 组分别从每个任务的前 5 个编号开始。PyTorch CPU 推理，Mesa 软件渲染。没有增加训练。</p>
+      <div class="table-scroll"><table><thead><tr><th>条件</th><th>完成次数</th><th>成功率</th><th>相对新鲜输入</th></tr></thead><tbody id="delayRows"></tbody></table></div>
+      <div class="line"><h3>全部 40 个任务的成败配对</h3>
+      ${controls('比较范围','shiftView',[['by_id','所有相同编号'],['identical_initial','三类初值一致'],['same_inputs_before_intervention','干预前进一步核对']],'by_id')}</div>
+      <div id="pairT" aria-live="polite"></div>
+      <p class="small">区间在四套件内配对重抽任务 10,000 次，使用同一份模型，起点重复利用。模拟时间和计算实际耗时不同。跳行只在模拟器中研究，在实物上跳过夹紧或退出动作可能造成危险。</p>
+      <a href="examples/analysis/closed_delay.csv">逐回合 CSV ↓</a>　${chapter('09','看分析和复查命令')}　${chapter('19','比较 SO‑101 录像的误差')}</section>`;
+  function update(){
+    const mode=$('shiftMode').value,t=+$('shiftTime').value;
+    const row=t>0&&mode==='skip'?4:0;
+    const age=j=>t&&inputs[mode].includes(j)?4:0;
+    $('clockT').innerHTML=['固定相机','腕部相机','状态'].map((k,j)=>`<div><strong>t = ${t-age(j)}</strong>${k} · ${age(j)?'旧':'当前'}</div>`).join('')+`<div><strong>${t}–${t+11}</strong>执行步号</div>`;
+    $('actionCells').innerHTML=Array.from({length:16},(_,j)=>{
+      const used=j>=row&&j<row+12;
+      return `<span class="${used?'used':''}">${j}<small>${used?'✓':'—'}</small></span>`;
+    }).join('');
+    $('sliceT').innerHTML=`<strong>使用动作块内编号 ${row} 至 ${row+11}</strong>
+      <p>${!t?'所有条件都先发出相同规则下的第一块。此时没有旧输入。':mode==='skip'?`用 t = ${t-4} 的观测规划，从第 5 个动作开始读。按时间算，第一行恰好对应 t = ${t}。模型预测的后半段仍可能不准。`:mode==='all'?`在 t = ${t} 仍按 t = ${t-4} 的观测执行这块的第一个动作。改成“全部旧，跳行”试试。`:mode==='fresh'?'这次查询的两幅图像与状态全部来自当前时刻。':'模型仍将新旧输入合在一次前向计算中，不额外提供哪一路过期的标签。'}</p>`;
+    const suite=$('shiftSuite').value,total=suite==='all'?200:50;
+    const count=k=>suite==='all'?d.groups[k].wins:d.groups[k].by_suite[+suite];
+    $('delayRows').innerHTML=choices.map(([k,title])=>`<tr ${k===mode?'class="selectedRow"':''}><th>${title}</th><td>${count(k)} / ${total}</td><td>${pct(count(k),total,1)}</td><td>${signed(100*(count(k)-count('fresh'))/total,1)} 个百分点</td></tr>`).join('');
+    const view=$('shiftView').value;
+    const note={by_id:'只按任务和起点编号对应。',identical_initial:'同时要求三类初值指纹一致。',same_inputs_before_intervention:'三类初值、首个预测块以及第一次干预前的双摄与状态都须一致。'}[view];
+    const effect=k=>{
+      const [b,a]=k.split('_minus_'),x=d.pairs[k][view];
+      if(!x)return '<p>该口径没有可比较的回合。</p>';
+      return `<div class="note compact"><strong>${titles[b]} 减 ${titles[a]}　${signed(100*x.delta_b_minus_a,2)} 个百分点</strong>
+        <p>${x.n} 对中，只有“${titles[b]}”成功 ${x.b_only} 次，只有“${titles[a]}”成功 ${x.a_only} 次。95% 描述区间 [${x.descriptive_task_bootstrap95.map(v=>signed(v*100,2)).join(', ')}] 个百分点。</p></div>`;
+    };
+    $('pairT').innerHTML=`<p class="small">${note}</p>`+effect((mode==='fresh'?'all':mode)+'_minus_fresh')+effect('skip_minus_all');
+  }
+  ['shiftMode','shiftTime','shiftSuite','shiftView'].forEach(k=>$(k).onchange=update);
+  update();
 }

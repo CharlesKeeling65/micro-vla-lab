@@ -34,6 +34,7 @@ __pycache__/
 *credentials*
 /weights/
 /data/
+/recordings/
 /logs/
 /runs/
 /papers/
