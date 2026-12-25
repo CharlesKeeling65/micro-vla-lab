@@ -39,10 +39,11 @@ function menu(){
   if(now&&now.offsetTop+60>$('sidebar').clientHeight)$('sidebar').scrollTop=now.offsetTop-180;
 }
 function home(){
+  const final8=db.results.models.find(m=>m.tag==='local40');
   const next=pages.find(k=>!read.has(k))||'00';
   const topics=[
     ['01 / 第一个小时','从桌上的黑碗学控制','对齐语言、两路图像和 7 个控制量。把第 42 步的指令与夹爪动作对起来。','replay','打开动作回放'],
-    ['02 / 论文与复现','为什么 12.4M 能做抓取','沿着真实双摄输入，算一次视觉、语言和动作的前向过程。把同一帧交给两份权重。',db.forward?'forward':'results',db.forward?'动手算图 2':'比较任务结果'],
+    ['02 / 论文与复现','为什么 12.4M 能做抓取','沿着真实双摄输入，算一次视觉、语言和动作的前向过程。把同一帧交给不同训练步数的权重。',db.forward?'forward':'results',db.forward?'动手算图 2':'比较任务结果'],
     ['03 / 研究与实验','预测得准，动作会更好吗','看 5 个种子、8 组方法在真实机械臂示范上的误差，先尝试推翻自己的判断。','jepa','进入 JEPA 实验'],
     ['04 / 从仿真到桌面','把第一只小臂装起来','选择打印件、电机与相机，检查量规、供电和限位。动作头需要按真实关节重训。','read-08','查阅物料与装配']
   ];
@@ -59,7 +60,7 @@ function home(){
    </div>
    <div class="line"><h2>从哪里开始</h2>${chapter('02','八周路线与两周进阶')}</div>
    <div class="cards">${topics.filter(x=>!x[3].startsWith('read-')||db.docs[x[3].slice(5)]).map(([k,t,d,id,c])=>`<a class="card" href="#${id}"><span class="overline">${k}</span><h3>${t}</h3><p>${d}</p><b>${c} ↗</b></a>`).join('')}</div>
-   <aside class="note"><strong>先认清数字的归属</strong><p>四页原文给出 90.2%。本机使用作者后续发布的 seqGRU，在外部机位裁剪下完成 1,880 / 2,000。独立的 8 查询训练沿用 400,000 步的学习率计划，目前页面记录到 ${fmt(db.train.at(-1)[0])} 步。三个对象的权重、结构或协议有差异。</p>${chapter('03','核对原文')}　${chapter('05','查看实测口径')}　<a href="#train">看训练曲线 ↗</a></aside>
+   <aside class="note"><strong>先认清数字的归属</strong><p>四页原文给出 90.2%。本机使用作者后续发布的 seqGRU，在外部机位裁剪下完成 1,880 / 2,000。独立的 8 查询训练沿用 400,000 步的学习率计划，${final8?`本轮按预算停在 40,000 步，完整评测 ${fmt(final8.total)} / 2,000（${pct(final8.total,2000,2)}）。`:`目前页面记录到 ${fmt(db.train.at(-1)[0])} 步。`}三个对象的权重、结构或协议有差异。</p>${chapter('03','核对原文')}　${chapter('05','查看实测口径')}　<a href="#train">看训练曲线 ↗</a>${db.subgoals?'　<a href="#replay-mug">拆解一次长程失败 ↗</a>':''}</aside>
    <div class="line"><h2>课程目录</h2><a href="#papers">按主题读论文 ↗</a></div>
    <div class="chapterlist">${pages.map(k=>`<a href="#read-${k}"><span>${k}</span>${db.docs[k].title}<b>${read.has(k)?'✓':'›'}</b></a>`).join('')}</div>`;
 }
@@ -93,7 +94,7 @@ function lesson(id){
   }
 }
 
-function replay(){
+function replay(initial=0){
   $('main').innerHTML=header('实验 01　/　LIBERO 控制','拆解一个动作块','拖动时间轴，比较当前画面和最近一次策略观测。点击矩阵中已执行的行，可以回到动作发出前。')+
   `<div class="row toolbar">${controls('任务录像','clip',db.clips.map((c,i)=>[i,c.title]),0)}
   <div id="clipInfo"></div><button id="event">跳到 t = 42</button></div>
@@ -114,6 +115,12 @@ function replay(){
         <button id="replan">下一块 ›</button>
         <select aria-label="播放速度" id="speed">${options([[.25,'¼ 倍'],[.5,'½ 倍'],[1,'原速'],[1.5,'1.5 倍']],.5)}</select>
       </div>
+      <section id="goalsR" class="goalsR" hidden>
+        <div class="line"><strong id="statusR"></strong><span class="small">固定动作重放 · LIBERO</span></div>
+        <div id="flagsR" class="row"></div>
+        <div class="small">跳到条件变化的帧，观察它能否一直保持到结束。</div>
+        <div id="changesR" class="row"></div>
+      </section>
       <div class="note compact" id="sent"></div>
       <details class="fold" id="lastpic"><summary>最近一次规划时看到的原图</summary>
       <img id="still" alt="当前动作块第一步的未裁剪原始图像">
@@ -139,6 +146,13 @@ function replay(){
     let end=t===clip.n, q=Math.floor(Math.min(t,clip.n-1)/16),r=t%16, start=q*16;
     $('stamp').innerHTML=`<b>t = ${t} / ${clip.n}</b><span>${(t/20).toFixed(2)} s · ${usingStill?'静态观测':end?'终帧':'仿真时间'}</span>`;
     $('prev').disabled=t===0;$('next').disabled=end;$('replan').disabled=end;
+    const goals=db.subgoals?.[clip.name];
+    if(goals){
+      const point=goals.changes.filter(item=>item.t<=t).at(-1);
+      $('statusR').textContent=`当前满足 ${point.flags.filter(Boolean).length} / ${point.flags.length} 项`;
+      $('flagsR').innerHTML=goals.labels.map((label,i)=>`<span class="tag ${point.flags[i]?'':'warn'}">${point.flags[i]?'✓':'未满足 ·'} ${e(label)}</span>`).join('');
+      for(const b of $('changesR').querySelectorAll('button'))b.setAttribute('aria-pressed',Number(b.dataset.at)===t);
+    }
     if(chunk!==q){
       chunk=q;
       $('matrix').innerHTML=`<div class="heat head"><b>#</b>${labels.map(l=>'<b>'+l+'</b>').join('')}</div>`+
@@ -181,6 +195,9 @@ function replay(){
     $('prompt').textContent=clip.text;
     $('scrub').max=clip.n;
     $('hint').textContent=clip.hint;
+    const goals=db.subgoals?.[clip.name];
+    $('goalsR').hidden=!goals;
+    $('changesR').innerHTML=goals?[...new Set([...goals.changes.map(p=>p.t),clip.n])].map(t=>`<button data-at="${t}">${t===clip.n?'末帧 · ':''}t = ${t}</button>`).join(''):'';
     const same=db.clips.map((c,i)=>({...c,i})).filter(x=>x.name.split('/').at(-1)===clip.name.split('/').at(-1));
     $('clipMatch').innerHTML=`<span class="small">${e(clip.source)}</span>`;
     if(same.length>1 && (idx<4||idx>=6)){
@@ -205,6 +222,7 @@ function replay(){
   $('speed').onchange=()=>vid.playbackRate=Number($('speed').value);
   $('scrub').oninput=ev=>seek(Number(ev.target.value));
   $('clip').onchange=ev=>loadClip(ev.target.value);
+  $('changesR').onclick=ev=>{const t=ev.target.closest('button')?.dataset.at;if(t!==undefined)seek(+t)};
   $('matrix').onclick=ev=>{const t=ev.target.closest('button')?.dataset.t;if(t)seek(+t)};
   $('clipMatch').onclick=ev=>{
     const b=ev.target.closest('[data-clip]');
@@ -218,7 +236,7 @@ function replay(){
     if(![4,5].includes(idx))seek(clip.sent.findIndex((v,i)=>i>0&&v[6]!==clip.sent[i-1][6]));
     else{let t=frame;$('clip').value=idx===4?'5':'4';loadClip($('clip').value);seek(t);}
   };
-  loadClip(0);
+  $('clip').value=String(initial);loadClip(initial);
 }
 
 function results(){
@@ -250,7 +268,7 @@ function results(){
 }
 function train(){
   let data=db.train;
-  $('main').innerHTML=header('实验 03　/　训练与部署','快到能纠偏吗？','先看 8 查询策略的训练日志。再换到作者后续 seqGRU，检验更小的文件对实际动作有什么影响。')+
+  $('main').innerHTML=header('实验 03　/　训练与部署','快到能纠偏吗？','跟踪 8 查询策略的拟合和闭环成功率。再看压缩、换指令和提前重规划怎样影响动作，最后计算自己的时延预算。')+
   `<div class="panel"><div class="line"><h3>全主干训练 · 128 个锚点 / 步</h3>
   ${controls('纵轴','metric',[[1,'动作 L1'],[2,'时间对比 InfoNCE'],[3,'融合层学习率'],[4,'峰值显存 MiB'],[5,'平均锚点 / 秒']],1)}</div>
   <div id="curve"></div>
@@ -261,8 +279,9 @@ function train(){
   <div id="sizing"></div>
   <div class="line"><h2>训练多久才会做任务？</h2>${chapter('05','核对测量口径')}</div>
   <p>每个检查点固定 40 个任务，每个任务前 5 个起点。跳过策略读不到的中间画面。点步数可打开对应汇总。每套件分母 50，合计分母 200。</p>
-  <div class="table-scroll"><table id="history"><thead><tr><th>训练步数</th><th>空间</th><th>对象</th><th>目标</th><th>长程</th><th>合计</th><th>成功率</th></tr></thead>
-  <tbody>${db.checkpoints.map(d=>`<tr><td><a href="${d.url}">${fmt(d.step)}</a></td>${d.suites.map(w=>`<td>${w}</td>`).join('')}<td>${d.wins}</td><td><strong>${pct(d.wins,200)}</strong></td></tr>`).join('')}</tbody></table></div>
+  <div class="table-scroll"><table id="history"><thead><tr><th>训练步数</th><th>固定 L1 ↓</th><th>空间</th><th>对象</th><th>目标</th><th>长程</th><th>合计</th><th>成功率</th></tr></thead>
+  <tbody>${db.checkpoints.map(d=>`<tr><td><a href="${d.url}">${fmt(d.step)}</a></td><td>${d.in_sample_l1.toFixed(5)}</td>${d.suites.map(w=>`<td>${w}</td>`).join('')}<td>${d.wins}</td><td><strong>${pct(d.wins,200)}</strong></td></tr>`).join('')}</tbody></table></div>
+  <p class="small">固定 L1 在训练数据里重复检查同一批 512 个锚点。先找一个误差变低、成功次数也变少的相邻区间，再到下表检查覆盖更多起点后是否仍能观察到相同趋势。<a href="#results">看同一起点的变化 ↗</a></p>
   <div id="fullCurve"></div>
   <div id="deploymentLab"></div>
   <h2>作者后续的 seqGRU 量化后怎样？</h2>
@@ -593,9 +612,11 @@ function contact(){
 
 function route(){
   let id=location.hash.slice(1)||'home';
+  const startClip=id==='replay-mug'?db.clips.findIndex(c=>c.name==='local40/ten_06_00'):0;
+  if(startClip>0)id='replay';
   const quizId=id.startsWith('quiz-')?id.slice(5):'';
   if(pages.includes(quizId))id='quiz';
-  const screens={home,replay,results,train,jepa,industry,papers,...(db.forward?{forward}:{}),...(db.closedDelay?{timing}:{}),quiz:()=>quiz(quizId),...(db.budget && db.motion?{video}:{}),...(db.branches?{branches}:{}),...(db.contact?{contact}:{}),...(db.roles?{roles}:{}),...(db.attention?{attention}:{})};
+  const screens={home,replay:()=>replay(startClip),results,train,jepa,industry,papers,...(db.forward?{forward}:{}),...(db.closedDelay?{timing}:{}),quiz:()=>quiz(quizId),...(db.budget && db.motion?{video}:{}),...(db.branches?{branches}:{}),...(db.contact?{contact}:{}),...(db.roles?{roles}:{}),...(db.attention?{attention}:{})};
   let lessonId=id.startsWith('read-')?id.slice(5):'';
   if(!pages.includes(lessonId)&&!Object.hasOwn(screens,id)){id='home';lessonId=''}
   current=id;
@@ -1050,8 +1071,8 @@ function deploymentLab(){
   const score=Object.fromEntries([...graphs,...tests].map(([k])=>[k,m.commands[k]||m.graphs[k]]));
   $('deploymentLab').innerHTML=`<section class="panel">
     <div class="overline">本机 8 查询　/　40,000 步</div>
-    <h3>同一份权重，换图之后还能做完吗？</h3>
-    <p>转换时固定 424 组双摄输入，检查全部 6,784 个夹爪符号。闭环时每张图重跑 200 回合，使用桌面 CPU 与软件渲染。计时使用另一批单独的请求。</p>
+    <h3>同一份权重，导出 ONNX 后还能做完吗？</h3>
+    <p>转换时固定 424 组双摄输入，检查全部 6,784 个夹爪符号。闭环时每个 ONNX 版本重跑 200 回合，使用桌面 CPU 与软件渲染。计时使用另一批单独的请求。</p>
     <div class="table-scroll"><table><thead><tr><th>CPU 图</th><th>MB</th><th>夹爪翻号</th><th>闭环成功</th><th>p50 · ms</th><th>p95 · ms</th></tr></thead>
       <tbody id="ortD">${graphs.map(([k,title])=>{
         const r=m.versions['40000'].methods[k];

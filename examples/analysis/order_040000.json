@@ -1,0 +1,133 @@
+{
+ "source": "runs/big",
+ "checkpoint": "runs/atc_b128/step_040000.pt",
+ "sha256": "b81a486e218b3d16f37070a030d1a721aa7590559e5aca3445f93659f7701528",
+ "pairs": [
+  "spatial_00_00",
+  "spatial_01_00",
+  "spatial_02_00",
+  "spatial_03_00",
+  "spatial_04_00",
+  "spatial_05_00",
+  "spatial_06_00",
+  "spatial_07_00",
+  "spatial_08_00",
+  "spatial_09_00",
+  "object_00_00",
+  "object_01_00",
+  "object_02_00",
+  "object_03_00",
+  "object_04_00",
+  "object_05_00",
+  "object_06_00",
+  "object_07_00",
+  "object_08_00",
+  "object_09_00",
+  "goal_00_00",
+  "goal_01_00",
+  "goal_02_00",
+  "goal_03_00",
+  "goal_04_00",
+  "goal_05_00",
+  "goal_06_00",
+  "goal_07_00",
+  "goal_08_00",
+  "goal_09_00",
+  "ten_00_00",
+  "ten_01_00",
+  "ten_02_00",
+  "ten_03_00",
+  "ten_04_00",
+  "ten_05_00",
+  "ten_06_00",
+  "ten_07_00",
+  "ten_08_00",
+  "ten_09_00"
+ ],
+ "models": {
+  "seqgru": {
+   "reverse": {
+    "n": 40,
+    "same_token_multiset": 40,
+    "max_abs_text": 1.9353127479553223,
+    "median_max_abs_text": 1.5807366371154785,
+    "mean_abs_action": 0.11643924564123154,
+    "max_abs_action": 1.6047344207763672,
+    "gripper_flips": 28
+   },
+   "next": {
+    "n": 40,
+    "same_token_multiset": 0,
+    "max_abs_text": 1.9649990797042847,
+    "median_max_abs_text": 1.4923689365386963,
+    "mean_abs_action": 0.12297055125236511,
+    "max_abs_action": 1.2764415740966797,
+    "gripper_flips": 0
+   },
+   "role_pair": {
+    "text": [
+     "put the black bowl on the white plate",
+     "put the white plate on the black bowl"
+    ],
+    "same_token_multiset": true,
+    "max_abs_text": 1.8945090770721436
+   }
+  },
+  "big": {
+   "reverse": {
+    "n": 40,
+    "same_token_multiset": 40,
+    "max_abs_text": 7.450580596923828e-08,
+    "median_max_abs_text": 4.470348358154297e-08,
+    "mean_abs_action": 4.745762183233637e-08,
+    "max_abs_action": 4.76837158203125e-07,
+    "gripper_flips": 0
+   },
+   "next": {
+    "n": 40,
+    "same_token_multiset": 0,
+    "max_abs_text": 0.508420467376709,
+    "median_max_abs_text": 0.3089696168899536,
+    "mean_abs_action": 0.07858983427286148,
+    "max_abs_action": 1.0872544050216675,
+    "gripper_flips": 0
+   },
+   "role_pair": {
+    "text": [
+     "put the black bowl on the white plate",
+     "put the white plate on the black bowl"
+    ],
+    "same_token_multiset": true,
+    "max_abs_text": 2.9802322387695312e-08
+   }
+  },
+  "local8": {
+   "reverse": {
+    "n": 40,
+    "same_token_multiset": 40,
+    "max_abs_text": 7.450580596923828e-08,
+    "median_max_abs_text": 4.470348358154297e-08,
+    "mean_abs_action": 7.108008048817283e-08,
+    "max_abs_action": 7.152557373046875e-07,
+    "gripper_flips": 0
+   },
+   "next": {
+    "n": 40,
+    "same_token_multiset": 0,
+    "max_abs_text": 0.508420467376709,
+    "median_max_abs_text": 0.3089696168899536,
+    "mean_abs_action": 0.11924359202384949,
+    "max_abs_action": 1.6873801946640015,
+    "gripper_flips": 11
+   },
+   "role_pair": {
+    "text": [
+     "put the black bowl on the white plate",
+     "put the white plate on the black bowl"
+    ],
+    "same_token_multiset": true,
+    "max_abs_text": 2.9802322387695312e-08
+   }
+  }
+ }
+}

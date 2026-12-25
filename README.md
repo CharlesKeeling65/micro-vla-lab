@@ -6,6 +6,8 @@
 
 [![一次重规划时的外部与腕部相机画面](docs/assets/trace/00-02.png)](https://charleskeeling65.github.io/micro-vla-lab/#replay)
 
+**40,000 步实测**　独立实现已完成 [40 个任务 × 50 个起点](examples/local40/summary.json)，成功 1,801 次。可以从[长程失败回放](https://charleskeeling65.github.io/micro-vla-lab/#replay-mug)开始，点第 107、115、121 帧，分辨一个子目标何时失效。再看[三次完整评测](https://charleskeeling65.github.io/micro-vla-lab/#results)和[逐行数据](examples/analysis/training.csv)。
+
 ## 三种起点
 
 1. **只想看懂 VLA**　打开[回放](https://charleskeeling65.github.io/micro-vla-lab/#replay)，跳到第 42 步，看模型在第 32 步就规划好的第 11 个动作。能运行 NumPy 的读者可下载整个仓库，做[零显卡练习](notebooks/basics.ipynb)，只需 NumPy 和 Matplotlib 就可以重建控制序列并核查成功次数。再用[算一次前向](https://charleskeeling65.github.io/micro-vla-lab/#forward)把同一份观测交给不同权重，算出夹爪指令。在[图块遮挡](https://charleskeeling65.github.io/micro-vla-lab/#attention)里点一次腕部画面。
@@ -19,7 +21,9 @@
 | 原论文的 8 查询静态文本版本 | 论文报告的 LIBERO 四套件 | 90.2%，未核实同版主权重和完整训练细节 |
 | 作者后续的 [seqGRU](https://huggingface.co/Ngseo/microvla-seqgru-libero) | 重建推理，每组 2,000 回合 | [外部相机裁剪 94.00%](examples/full/summary.json)，[全图 93.45%](examples/seq_nocrop/summary.json) |
 | 作者公开的 [Big BC](https://huggingface.co/Ngseo/microvla-bigmodel-400k) | 同一套评测器 | [裁剪 91.35%](examples/big/summary.json)，[全图 94.65%](examples/big_nocrop/summary.json) |
-| 课程独立实现的 8 查询策略 | 用 Theia 初始化，独立训练 | 第 25,000 步[1,816/2,000，90.80%](examples/local25/summary.json)，第 35,000 步[1,802/2,000，90.10%](examples/local_final/summary.json)。[实测与限制](docs/05-results.md)，未完成与原文等价的 400,000 步训练 |
+| 课程独立实现的 8 查询策略 | 用 Theia 初始化，独立训练 | 第 25,000 步[1,816/2,000，90.80%](examples/local25/summary.json)，第 35,000 步[1,802/2,000，90.10%](examples/local_final/summary.json)，第 40,000 步[1,801/2,000，90.05%](examples/local40/summary.json)。[实测与限制](docs/05-results.md)，未完成与原文等价的 400,000 步训练 |
+| 第 40,000 步语言检查 | [每组 200 次，K=16](https://charleskeeling65.github.io/micro-vla-lab/#train) | 原指令 187，换任务指令 17，单词倒序 181。静态词均值难以区分主客体 |
+| 第 40,000 步部署检查 | [CPU 上的四种图](docs/09-deployment.md)，每组 200 次 | FP32 187，只量化动作头 175，W8 存储 182，动态量化 132。文件体积、时延与成功率需分别测量 |
 | 第 25,000 步受控延迟 | [CPU 仿真，每组 200 次，K=12](https://charleskeeling65.github.io/micro-vla-lab/#timing) | 新鲜输入 178，只有腕部图像晚 200 ms 时为 113，全部晚为 97，按时间跳行 173。不能作为真机操作依据 |
 | 冻结视觉的三种训练目标 | [三种子，每任务 50 个起点](docs/13-frozen.md)，每组 6,000 次 | [BC 79.53%、时间对比 80.03%、预测未来 80.55%](examples/analysis/extended.json)。区间仍含零 |
 | 语言、表征和控制实验 | 教学对照及迁移研究 | [物理仿真](docs/15-contact.md)、[指令顺序](docs/17-roles.md)与[真机数据离线评测](docs/11-jepa-results.md)分开解释 |

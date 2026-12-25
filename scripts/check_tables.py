@@ -130,6 +130,8 @@ def training(folder):
             pairs.append((f'{kind}{older:06d}_to_{kind}{ck}',groups[(older,kind)]))
         if kind=='full':
             pairs.append((f'sparse_to_full_{ck}',groups[(step,'sparse')]))
+            if step==40000:
+                pairs.append(('full025000_to_full040000',groups[(25000,'full')]))
         for label,other in pairs:
             paired=meta['pairs'][label]
             union={('a',*i):v[:2] for i,v in other.items()}
@@ -187,6 +189,48 @@ def controls(folder,kind):
             for target,count in zip(('by_id','identical_initial'),compare(items,a,b)):
                 assert all(saved[target][k]==v for k,v in count.items())
         print(family,'核验记录',len(items))
+
+
+def backend_pairs(folder):
+    """Recount the two native-vs-ONNX tables and check the overlapping endpoints."""
+    if not (folder/'deployment_040000.csv').exists():
+        return
+    cases=set(itertools.product(SUITES,range(10),range(5)))
+    ref={}
+    with (folder/'deployment_040000.csv').open(encoding='utf-8',newline='') as f:
+        for row in csv.DictReader(f):
+            if row['mode'] in ('reference','fp32'):
+                k=(row['mode'],row['suite'],int(row['task']),int(row['episode']))
+                assert k not in ref
+                ref[k]=(int(row['success']),int(row['steps']))
+    assert len(ref)==len(cases)*2
+    for stem in ('native40_vs_ort','cpu40_vs_ort'):
+        path=folder/(stem+'.json')
+        meta=json.loads(path.read_text(encoding='utf-8'))
+        saved={}
+        with path.with_suffix('.csv').open(encoding='utf-8',newline='') as f:
+            for r in csv.DictReader(f):
+                k=(r['suite'],int(r['task']),int(r['episode']))
+                assert k in cases and r['same_initial'] in ('True','False')
+                same=r['same_initial']=='True'
+                for side in ('a','b'):
+                    assert (side,*k) not in saved and r['success_'+side] in ('0','1')
+                    win,n=int(r['success_'+side]),int(r['steps_'+side])
+                    assert 1<=n<=600 and (win or n==600)
+                    if side=='b' or stem.startswith('native'):
+                        assert ref[('fp32' if side=='b' else 'reference',*k)]==(win,n)
+                    saved[(side,*k)]=(win,side=='a' or same)
+        assert len(saved)==2*len(cases)==meta['n_all_a']+meta['n_all_b']
+        for key,counts in zip(('overall','identical_initial'),compare(saved,'a','b')):
+            if not counts['n']:
+                assert key not in meta
+                continue
+            assert all(meta[key][k]==v for k,v in counts.items())
+            assert meta[key]['delta_b_minus_a']==(counts['b_only']-counts['a_only'])/counts['n']
+        for suite in SUITES:
+            by_suite=compare({k:v for k,v in saved.items() if k[1]==suite},'a','b')[0]
+            assert all(meta['per_suite'][suite][k]==v for k,v in by_suite.items())
+        print(stem,'核验配对',len(cases),'初始指纹相同',counts['n'])
 
 
 def forward(folder):
@@ -248,6 +292,7 @@ if __name__=='__main__':
     print('复算通过，记录条数',count,'含 1,800 条原冻结试验记录。')
     for kind in ('closed_delay','deployment_040000'):
         controls(args.folder,kind)
+    backend_pairs(args.folder)
     forward(args.folder)
     result=training(args.folder)
     if result:

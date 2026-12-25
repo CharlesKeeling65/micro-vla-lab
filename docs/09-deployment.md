@@ -12,8 +12,8 @@
 
 ```bash
 source env.sh
-python microvla/edge.py runs/edge/compare/fp32.onnx runs/pilot/spatial_00_00.npz
-python microvla/edge.py runs/edge/compare/w8.onnx   runs/pilot/spatial_00_00.npz
+python microvla/edge.py runs/edge/compare/fp32.onnx examples/pilot/spatial_00_00.npz
+python microvla/edge.py runs/edge/compare/w8.onnx   examples/pilot/spatial_00_00.npz
 python scripts/edge_bundle.py --check
 ```
 
@@ -131,7 +131,7 @@ GRAPH_DIR=runs/my_edge WORKERS=5 EVAL_THREADS=3 EPISODES=5 bash scripts/test_por
 ```bash
 source env.sh
 python scripts/paper_bundle.py --check --step 10000
-python microvla/edge.py runs/edge/paper_010000/fp32.onnx runs/pilot/spatial_00_00.npz
+python microvla/edge.py runs/edge/paper_010000/fp32.onnx examples/pilot/spatial_00_00.npz
 # 对其他不可变快照也可使用同一导出程序，在新目录生成四张图
 python scripts/export_edge.py --checkpoint runs/atc_b128/step_010000.pt --out runs/my_8q_export --threads 3
 ```
@@ -196,3 +196,101 @@ python scripts/closed_delay_report.py --root runs/my_delay --out runs/analysis/m
 ```
 
 [评测器](../scripts/closed_delay.py)保存各次请求使用的输入时刻、动作首行和首次干预前的指纹。[统计程序](../scripts/closed_delay_report.py)用第二套索引检查每一行，再计数。公开快照只保留聚合和各回合数字。完整重跑需要先准备第 25,000 步的独立实现权重和 LIBERO。
+
+## 8　40,000 步的端侧检查
+
+从本机独立实现的[固定推理快照（需本地生成）](../RESOURCES.md)生成四种图。只想亲自跑一遍时，解压[约 50.18 MB 的 CPU 回放包（需本地生成）](../RESOURCES.md)，在解压后的目录里按照包内说明执行 `check.py`。不需要电机、模拟器或 PyTorch。包里含两张 ONNX 图、固定指令的编码结果和双摄输入，文件大小不能当作推理时的内存需求。
+
+### 固定输入下，哪些开合指令发生变化
+
+按[事先的检查方案](../references/edge-40k.md)，用 CPU PyTorch 原生前向作参考。固定输入来自 Big 策略录下的 424 个规划时刻，每次产生 16 行，含有可能根本不会执行的动作。取反标准化、限幅前的 7 列连续输出计算误差。最后一列用零作阈值判断方向。见[转换检查](../examples/edge/paper_040000/audit.json)。
+
+| 图 | 文件 MB | 动作平均绝对差 | 翻号 / 6,784 | 首行动作翻号 / 424 |
+|---|---:|---:|---:|---:|
+| FP32 | 41.99 | 0.00000039 | 0 | 0 |
+| 只量化动作头 | 31.61 | 0.003886 | 8 | 3 |
+| W8 存储 | 11.55 | 0.004928 | 23 | 3 |
+| 动态量化 | 11.71 | 0.064649 | 350 | 23 |
+
+**为什么两个约 12 MB 的文件表现不同？** W8 把部分权重存成低精度，计算时还原。动态量化改变运行时参与矩阵运算的数值。为了定位变化，按原始夹爪值距零的距离分组。小于 0.05 的有 19 个，0.05 至不足 0.25 的有 81 个，至少 0.25 的有 6,684 个。W8 分别翻转 10、13、0 个，动态量化翻转 10、31、309 个。在这组数据里，动态量化的偏差已经越过了许多原来离阈值较远的样本。这里没有把绝对值解释成校准概率。
+
+**自己做一次核验。** 包中只检查黑碗录像的 5 个输入。独立环境中的 FP32 与 W8 都是 0/80 个夹爪决定翻号，W8 连续动作最大绝对差约 0.0522。这个结果和 23/6,784 可以同时成立，因为输入的来源与覆盖不同。第 6 节对照过 10k 与 35k，换权重也会改变误差分布。
+
+### 单独导出自己的策略
+
+先从四个输入开始，不需要重新跑 2,000 次。以下命令使用第 4 章的 8 查询推理文件、四段试验录像和新的输出目录。第一条导出四种计算图，逐个任务只取第一个输入，第二条用其中一张图在 CPU 推理一次。如果使用第 4 章的独立目录，权重路径改为 `runs/my_study/atc_b128/step_040000.pt`。没有训练过的读者可以整个移除 `--checkpoint` 及其后的文件名，先练习导出作者后续 seqGRU，读数会随模型改变。
+
+```bash
+source env.sh
+python scripts/export_edge.py --checkpoint runs/atc_b128/step_040000.pt \
+  --traces examples/pilot --samples 1 --threads 2 --out runs/my_four
+python microvla/edge.py runs/my_four/fp32.onnx examples/pilot/spatial_00_00.npz
+```
+
+在本机 40k 模型上，四次重规划的 FP32 图没有改变 64 个夹爪指令的符号。对试验录像的黑碗首帧，输出首行约为 `[0.315, 0.167, 0.182, −0.013, 0.003, −0.002, −0.985]`，执行前第七维会取成 −1。这个例子有一个容易忽略的细节。FP32 图与 40 个任务版本的文件摘要完全相同，独立文本表的摘要却不同。导出程序从录像目录的 `summary.json` 收集指令，这里只有 4 条。要跑全套任务，必须换用含全部 40 条指令的目录重新导出。
+
+```bash
+# 先按第 4 章独立跑完自己的 40k 闭环，生成 local40 目录
+python scripts/export_edge.py --checkpoint runs/my_study/atc_b128/step_040000.pt \
+  --traces runs/my_study/local40 --threads 3 --out runs/my_full_graphs
+GRAPH_DIR=runs/my_full_graphs WORKERS=2 EVAL_THREADS=2 EPISODES=5 \
+  bash scripts/test_portable.sh runs/my_study/edge_eval
+```
+
+这时用自己模型的 40 段首例作为固定输入，重规划帧数取决于实际轨迹长短。它和本章 424 帧的来源不同。读取自己的 `audit.json`、`fp32/summary.json` 和 `changes/`。本章的 `scripts/deployment_report.py` 是对已经完成的整套课堂数据做严格检查，包含具体的步数、录像来源、输入计数和运行协议。独立复跑不要手工凑成 424 帧。
+
+### 两次都是 187/200，能说保真吗
+
+在看到相同的总分后，追加了一次[按编号配对的检查](../examples/analysis/native40_vs_ort.json)。比较原生 CUDA 抽查和 CPU 的 FP32 ONNX，二者都是 187/200。逐个编号复算，两边都成功 177、都失败 3、仅原生成功 10、仅 ONNX 成功 10。总分相同却有 20 个起点改变成败。按任务分层重抽的差值区间为 [−4, +4] 个百分点。
+
+这两轮还更换了渲染环境。最初的环境配置与控制器关节指纹均为 200/200 相同，静置后的状态和双摄图像联合指纹却是 **0/200 相同**。联合指纹只要一个字节不同就会变化，无法据此判断分歧有多大或哪一项不同。因此不能把 20 个分歧都算成 ONNX 误差。检查图转换本身，请先固定输入看前面的数值检查。比较压缩方式，请看下方同一 CPU 与软件渲染条件的配对。
+
+### 把渲染也固定下来
+
+依据[补充对照计划](../references/backend-40k.md)，增加一组 CPU PyTorch + Mesa，和原来的 CPU ONNX FP32 比。两端推理都用 2 线程。此时 **200 对初始指纹全部一致**。原生 181/200，ONNX 187/200。两边都成功 175、都失败 7，仅原生成功 6、仅 ONNX 成功 12。差值 +3 个百分点，95% 描述区间 [−1, +7]。见[成对计数](../examples/analysis/cpu40_vs_ort.json)和[200 行结果](../examples/analysis/cpu40_vs_ort.csv)。这支持继续在这份图上做功能检查，统计上仍无从证明二者等价或其中一个普遍更好。
+
+这里有三个不同层次。先确认导出后在完全相同输入上给出近似动作，再确认在相同起点上能否做完任务，最后检查时限和失败代价。即使第一层精度足够高，微小的动作差也会改变未来相机画面。把实机电机接进来还会增加新的误差源。
+
+### 每种图都跑 200 次闭环，再单独测速
+
+选同一 40k 权重。四种 ONNX 图各跑 40 个任务的前 5 个起点，初态三项指纹各 200 对相同。参照为第一行，区间按套件内任务配对重抽。每行空间、对象、目标和长程各 50 次。对照[完整记录](../examples/analysis/deployment_040000.csv)与[实测汇总](../examples/analysis/deployment_040000.json)。
+
+| ONNX 图 | 空间 / 对象 / 目标 / 长程 | 成功 / 200 | 仅 FP32 / 仅此组 | 净变化及 95% 描述区间，百分点 |
+|---|---|---:|---:|---|
+| FP32 | 50 / 49 / 47 / 41 | 187 | — | 参照 |
+| 只量化动作头 | 47 / 49 / 43 / 36 | 175 | 19 / 7 | −6 [−11, −1] |
+| W8 存储 | 49 / 49 / 46 / 38 | 182 | 10 / 5 | −2.5 [−6.5, +1] |
+| 动态量化 | 32 / 48 / 37 / 15 | 132 | 60 / 5 | −27.5 [−35, −20.5] |
+
+**单独计时。** 训练和并行仿真结束后，批量 1，每种情形预热 20 次、测 150 次，CPU 推理用 8 线程，CUDA 等待同步。单位均为 ms，数值为 p50 / p95。最后一列从内存中的双摄像素和状态开始，到 16×7 块完成限幅和夹爪取符号为止。
+
+| 环境 | 合成张量、已有文字向量 | 合成张量、每次编码原文 | 已解码双摄像素至动作 |
+|---|---:|---:|---:|
+| PyTorch FP32，Quadro P5000 | 8.36 / 8.55 | 8.94 / 9.09 | **13.02 / 13.32** |
+| PyTorch FP32，Xeon | 21.06 / 22.06 | 21.46 / 22.51 | **25.56 / 25.96** |
+| ONNX FP32，Xeon | 38.75 / 42.99 | 固定任务表 | 42.33 / 44.18 |
+| 只量化动作头，Xeon | 37.27 / 38.05 | 固定任务表 | 42.04 / 47.91 |
+| W8 存储，Xeon | 75.75 / 83.38 | 固定任务表 | 80.15 / 81.88 |
+| 动态量化，Xeon | 33.38 / 34.60 | 固定任务表 | 39.73 / 40.25 |
+
+**先选哪个？** 在这台电脑上优先用 PyTorch FP32，跨环境验证先用 ONNX FP32。从后者换成动态量化，像素到动作的 p95 只减少 3.93 ms，200 次里却少成功 55 次。W8 有利于缩小存储占用，这里实际延迟反而上升。若部署设备换成 ARM 或 NPU，先检查算子支持，再重新测内存、时延分布和任务完成率。
+
+**13.32 ms 能算整机实时吗？** 同期测到的 8.36 ms 是缓存文本的合成前向中位数，13.32 ms 是另一条管线的 p95。不要相减来推算某个算子的耗时。两者都没有计入传感器曝光、解码、消息排队、现场总线和电机。论文的测试硬件与边界也不同。20 Hz 下每步名义上 50 ms，连续执行 16 步意味着可有约 0.8 秒没有用新图修正动作。对照第 7 节和[延迟实验](../index.html#timing)，看清“第一次返回很快”和“持续跟上变化”的区别。
+
+### 重建这组检查
+
+若只想复算表格，在课程根目录运行 `python3 scripts/check_tables.py`。以下需要实验室的环境、权重和输入，其中 `rollouts` 与 `compare-cpu` 在缺少现成记录时会真的执行仿真，`timing-` 两项在没有对应文件时才会计时。CPU 仿真使用 Linux Mesa 软件渲染。记录齐全时可单独运行最后一条。
+
+```bash
+source env.sh
+bash scripts/edge_checks.sh export
+python scripts/deployment_report.py --export-only 40000
+bash scripts/edge_checks.sh rollouts
+bash scripts/edge_checks.sh compare-cpu
+bash scripts/edge_checks.sh timing-cpu
+bash scripts/edge_checks.sh timing-cuda
+bash scripts/student_compare.sh
+python scripts/deployment_report.py
+```
+
+[检查脚本](../scripts/deployment_report.py)默认按本课的 10k、35k、40k 转换记录、完整时延样本和[语言干预](05-results.md)联合核验。附加 CPU 原生与 ONNX 的比较另由 [compare.py](../scripts/compare.py)生成，[check_tables.py](../scripts/check_tables.py)用标准库再计数。首次从空目录学习时请先做前面的四输入小练习，再决定是否准备这批完整实验。

@@ -1,0 +1,123 @@
+{
+ "a": "runs/edge_eval_040000/torch_cpu",
+ "b": "runs/edge_eval_040000/fp32",
+ "n_all_a": 200,
+ "n_all_b": 200,
+ "protocol_differences": {
+  "graph_sha256": [
+   null,
+   "47e4c838e279274096201751ceb6d5c26202b6aa2a279dff19d2c6069d1d3879"
+  ],
+  "intra_op_threads": [
+   null,
+   2
+  ],
+  "onnxruntime": [
+   null,
+   "1.24.4"
+  ],
+  "text_sha256": [
+   null,
+   "2ab1bbc378933e69105a0788c1711c5902a86618019f3340f017862223ed1736"
+  ]
+ },
+ "matching_initial_hashes": {
+  "init_file_state": 200,
+  "nullspace": 200,
+  "settled_observation": 200,
+  "comparable": 200,
+  "missing": 0
+ },
+ "overall": {
+  "n": 200,
+  "a_wins": 181,
+  "b_wins": 187,
+  "both_fail": 7,
+  "both_win": 175,
+  "a_only": 6,
+  "b_only": 12,
+  "delta_b_minus_a": 0.03,
+  "descriptive_task_bootstrap95": [
+   -0.01,
+   0.07
+  ],
+  "exploratory_p_mcnemar_exact": 0.237884521484375
+ },
+ "per_suite": {
+  "spatial": {
+   "n": 50,
+   "a_wins": 47,
+   "b_wins": 50,
+   "both_fail": 0,
+   "both_win": 47,
+   "a_only": 0,
+   "b_only": 3,
+   "delta_b_minus_a": 0.06,
+   "descriptive_task_bootstrap95": [
+    0.0,
+    0.12
+   ],
+   "exploratory_p_mcnemar_exact": 0.25
+  },
+  "object": {
+   "n": 50,
+   "a_wins": 50,
+   "b_wins": 49,
+   "both_fail": 0,
+   "both_win": 49,
+   "a_only": 1,
+   "b_only": 0,
+   "delta_b_minus_a": -0.02,
+   "descriptive_task_bootstrap95": [
+    -0.06,
+    0.0
+   ],
+   "exploratory_p_mcnemar_exact": 1.0
+  },
+  "goal": {
+   "n": 50,
+   "a_wins": 47,
+   "b_wins": 47,
+   "both_fail": 2,
+   "both_win": 46,
+   "a_only": 1,
+   "b_only": 1,
+   "delta_b_minus_a": 0.0,
+   "descriptive_task_bootstrap95": [
+    0.0,
+    0.0
+   ],
+   "exploratory_p_mcnemar_exact": 1.0
+  },
+  "ten": {
+   "n": 50,
+   "a_wins": 37,
+   "b_wins": 41,
+   "both_fail": 5,
+   "both_win": 33,
+   "a_only": 4,
+   "b_only": 8,
+   "delta_b_minus_a": 0.08,
+   "descriptive_task_bootstrap95": [
+    -0.06,
+    0.22
+   ],
+   "exploratory_p_mcnemar_exact": 0.3876953125
+  }
+ },
+ "identical_initial": {
+  "n": 200,
+  "a_wins": 181,
+  "b_wins": 187,
+  "both_fail": 7,
+  "both_win": 175,
+  "a_only": 6,
+  "b_only": 12,
+  "delta_b_minus_a": 0.03,
+  "descriptive_task_bootstrap95": [
+   -0.01,
+   0.07
+  ],
+  "exploratory_p_mcnemar_exact": 0.237884521484375
+ }
+}

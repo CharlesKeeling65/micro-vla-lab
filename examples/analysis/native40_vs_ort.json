@@ -1,0 +1,112 @@
+{
+ "a": "runs/checkpoints/s040000",
+ "b": "runs/edge_eval_040000/fp32",
+ "n_all_a": 200,
+ "n_all_b": 200,
+ "protocol_differences": {
+  "device": [
+   "cuda",
+   "cpu"
+  ],
+  "graph_sha256": [
+   null,
+   "47e4c838e279274096201751ceb6d5c26202b6aa2a279dff19d2c6069d1d3879"
+  ],
+  "intra_op_threads": [
+   null,
+   2
+  ],
+  "onnxruntime": [
+   null,
+   "1.24.4"
+  ],
+  "text_sha256": [
+   null,
+   "2ab1bbc378933e69105a0788c1711c5902a86618019f3340f017862223ed1736"
+  ]
+ },
+ "matching_initial_hashes": {
+  "init_file_state": 200,
+  "nullspace": 200,
+  "settled_observation": 0,
+  "comparable": 200,
+  "missing": 0
+ },
+ "overall": {
+  "n": 200,
+  "a_wins": 187,
+  "b_wins": 187,
+  "both_fail": 3,
+  "both_win": 177,
+  "a_only": 10,
+  "b_only": 10,
+  "delta_b_minus_a": 0.0,
+  "descriptive_task_bootstrap95": [
+   -0.04,
+   0.04
+  ],
+  "exploratory_p_mcnemar_exact": 1.0
+ },
+ "per_suite": {
+  "spatial": {
+   "n": 50,
+   "a_wins": 49,
+   "b_wins": 50,
+   "both_fail": 0,
+   "both_win": 49,
+   "a_only": 0,
+   "b_only": 1,
+   "delta_b_minus_a": 0.02,
+   "descriptive_task_bootstrap95": [
+    0.0,
+    0.06
+   ],
+   "exploratory_p_mcnemar_exact": 1.0
+  },
+  "object": {
+   "n": 50,
+   "a_wins": 50,
+   "b_wins": 49,
+   "both_fail": 0,
+   "both_win": 49,
+   "a_only": 1,
+   "b_only": 0,
+   "delta_b_minus_a": -0.02,
+   "descriptive_task_bootstrap95": [
+    -0.06,
+    0.0
+   ],
+   "exploratory_p_mcnemar_exact": 1.0
+  },
+  "goal": {
+   "n": 50,
+   "a_wins": 46,
+   "b_wins": 47,
+   "both_fail": 1,
+   "both_win": 44,
+   "a_only": 2,
+   "b_only": 3,
+   "delta_b_minus_a": 0.02,
+   "descriptive_task_bootstrap95": [
+    -0.06,
+    0.12
+   ],
+   "exploratory_p_mcnemar_exact": 1.0
+  },
+  "ten": {
+   "n": 50,
+   "a_wins": 42,
+   "b_wins": 41,
+   "both_fail": 2,
+   "both_win": 35,
+   "a_only": 7,
+   "b_only": 6,
+   "delta_b_minus_a": -0.02,
+   "descriptive_task_bootstrap95": [
+    -0.14,
+    0.1
+   ],
+   "exploratory_p_mcnemar_exact": 1.0
+  }
+ }
+}

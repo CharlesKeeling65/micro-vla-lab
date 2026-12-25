@@ -1,0 +1,286 @@
+{
+ "local25/ten_08_00": {
+  "n": 597,
+  "max_abs_state": 0.0,
+  "predicates": [
+   "on moka_pot_1 flat_stove_1_cook_region",
+   "on moka_pot_2 flat_stove_1_cook_region",
+   "turnon flat_stove_1"
+  ],
+  "labels": [
+   "摩卡壶 1 在炉上",
+   "摩卡壶 2 在炉上",
+   "炉子已打开"
+  ],
+  "changes": [
+   {
+    "t": 0,
+    "flags": [
+     false,
+     false,
+     true
+    ]
+   },
+   {
+    "t": 176,
+    "flags": [
+     false,
+     true,
+     true
+    ]
+   },
+   {
+    "t": 188,
+    "flags": [
+     false,
+     false,
+     true
+    ]
+   },
+   {
+    "t": 190,
+    "flags": [
+     false,
+     true,
+     true
+    ]
+   },
+   {
+    "t": 191,
+    "flags": [
+     false,
+     false,
+     true
+    ]
+   },
+   {
+    "t": 192,
+    "flags": [
+     false,
+     true,
+     true
+    ]
+   },
+   {
+    "t": 200,
+    "flags": [
+     false,
+     false,
+     true
+    ]
+   },
+   {
+    "t": 202,
+    "flags": [
+     false,
+     true,
+     true
+    ]
+   },
+   {
+    "t": 597,
+    "flags": [
+     true,
+     true,
+     true
+    ]
+   }
+  ]
+ },
+ "local25/ten_09_00": {
+  "n": 600,
+  "max_abs_state": 0.0,
+  "predicates": [
+   "in white_yellow_mug_1 microwave_1_heating_region",
+   "close microwave_1"
+  ],
+  "labels": [
+   "黄白杯在炉内",
+   "微波炉门已关"
+  ],
+  "changes": [
+   {
+    "t": 0,
+    "flags": [
+     false,
+     false
+    ]
+   },
+   {
+    "t": 317,
+    "flags": [
+     true,
+     false
+    ]
+   }
+  ]
+ },
+ "local40/ten_00_00": {
+  "n": 315,
+  "max_abs_state": 0.0,
+  "predicates": [
+   "in alphabet_soup_1 basket_1_contain_region",
+   "in tomato_sauce_1 basket_1_contain_region"
+  ],
+  "labels": [
+   "字母汤罐头在篮内",
+   "番茄酱在篮内"
+  ],
+  "changes": [
+   {
+    "t": 0,
+    "flags": [
+     false,
+     false
+    ]
+   },
+   {
+    "t": 136,
+    "flags": [
+     true,
+     false
+    ]
+   },
+   {
+    "t": 315,
+    "flags": [
+     true,
+     true
+    ]
+   }
+  ]
+ },
+ "local40/ten_06_00": {
+  "n": 600,
+  "max_abs_state": 0.0,
+  "predicates": [
+   "on porcelain_mug_1 plate_1",
+   "on chocolate_pudding_1 living_room_table_plate_right_region"
+  ],
+  "labels": [
+   "白杯在盘上",
+   "布丁在盘右的指定区域"
+  ],
+  "changes": [
+   {
+    "t": 0,
+    "flags": [
+     false,
+     false
+    ]
+   },
+   {
+    "t": 107,
+    "flags": [
+     true,
+     false
+    ]
+   },
+   {
+    "t": 115,
+    "flags": [
+     false,
+     false
+    ]
+   },
+   {
+    "t": 121,
+    "flags": [
+     true,
+     false
+    ]
+   }
+  ]
+ },
+ "local40/ten_08_00": {
+  "n": 389,
+  "max_abs_state": 0.0,
+  "predicates": [
+   "on moka_pot_1 flat_stove_1_cook_region",
+   "on moka_pot_2 flat_stove_1_cook_region",
+   "turnon flat_stove_1"
+  ],
+  "labels": [
+   "摩卡壶 1 在炉上",
+   "摩卡壶 2 在炉上",
+   "炉子已打开"
+  ],
+  "changes": [
+   {
+    "t": 0,
+    "flags": [
+     false,
+     false,
+     true
+    ]
+   },
+   {
+    "t": 174,
+    "flags": [
+     false,
+     true,
+     true
+    ]
+   },
+   {
+    "t": 179,
+    "flags": [
+     false,
+     false,
+     true
+    ]
+   },
+   {
+    "t": 184,
+    "flags": [
+     false,
+     true,
+     true
+    ]
+   },
+   {
+    "t": 389,
+    "flags": [
+     true,
+     true,
+     true
+    ]
+   }
+  ]
+ },
+ "local40/ten_09_00": {
+  "n": 291,
+  "max_abs_state": 0.0,
+  "predicates": [
+   "in white_yellow_mug_1 microwave_1_heating_region",
+   "close microwave_1"
+  ],
+  "labels": [
+   "黄白杯在炉内",
+   "微波炉门已关"
+  ],
+  "changes": [
+   {
+    "t": 0,
+    "flags": [
+     false,
+     false
+    ]
+   },
+   {
+    "t": 288,
+    "flags": [
+     true,
+     false
+    ]
+   },
+   {
+    "t": 291,
+    "flags": [
+     true,
+     true
+    ]
+   }
+  ]
+ }
+}

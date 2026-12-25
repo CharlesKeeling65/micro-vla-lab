@@ -1,0 +1,201 @@
+suite,task,episode,language,success_a,success_b,steps_a,steps_b,same_initial
+goal,0,0,open the middle drawer of the cabinet,1,1,119,121,True
+goal,0,1,open the middle drawer of the cabinet,1,1,115,113,True
+goal,0,2,open the middle drawer of the cabinet,1,1,104,103,True
+goal,0,3,open the middle drawer of the cabinet,1,1,142,132,True
+goal,0,4,open the middle drawer of the cabinet,1,1,120,127,True
+goal,1,0,put the bowl on the stove,1,1,89,90,True
+goal,1,1,put the bowl on the stove,1,1,90,91,True
+goal,1,2,put the bowl on the stove,1,1,82,80,True
+goal,1,3,put the bowl on the stove,1,1,84,84,True
+goal,1,4,put the bowl on the stove,1,1,90,89,True
+goal,2,0,put the wine bottle on top of the cabinet,1,1,84,84,True
+goal,2,1,put the wine bottle on top of the cabinet,1,1,90,90,True
+goal,2,2,put the wine bottle on top of the cabinet,1,1,104,102,True
+goal,2,3,put the wine bottle on top of the cabinet,1,1,92,90,True
+goal,2,4,put the wine bottle on top of the cabinet,1,1,99,97,True
+goal,3,0,open the top drawer and put the bowl inside,1,0,260,600,True
+goal,3,1,open the top drawer and put the bowl inside,1,1,173,175,True
+goal,3,2,open the top drawer and put the bowl inside,0,1,600,177,True
+goal,3,3,open the top drawer and put the bowl inside,1,1,174,191,True
+goal,3,4,open the top drawer and put the bowl inside,1,1,194,203,True
+goal,4,0,put the bowl on top of the cabinet,1,1,84,84,True
+goal,4,1,put the bowl on top of the cabinet,1,1,85,84,True
+goal,4,2,put the bowl on top of the cabinet,0,0,600,600,True
+goal,4,3,put the bowl on top of the cabinet,1,1,88,87,True
+goal,4,4,put the bowl on top of the cabinet,1,1,84,84,True
+goal,5,0,push the plate to the front of the stove,1,1,132,152,True
+goal,5,1,push the plate to the front of the stove,1,1,131,138,True
+goal,5,2,push the plate to the front of the stove,1,1,148,149,True
+goal,5,3,push the plate to the front of the stove,1,1,144,137,True
+goal,5,4,push the plate to the front of the stove,1,1,137,138,True
+goal,6,0,put the cream cheese in the bowl,0,0,600,600,True
+goal,6,1,put the cream cheese in the bowl,1,1,99,96,True
+goal,6,2,put the cream cheese in the bowl,1,1,106,98,True
+goal,6,3,put the cream cheese in the bowl,1,1,87,86,True
+goal,6,4,put the cream cheese in the bowl,1,1,96,91,True
+goal,7,0,turn on the stove,1,1,74,79,True
+goal,7,1,turn on the stove,1,1,79,79,True
+goal,7,2,turn on the stove,1,1,90,88,True
+goal,7,3,turn on the stove,1,1,70,70,True
+goal,7,4,turn on the stove,1,1,74,75,True
+goal,8,0,put the bowl on the plate,1,1,72,70,True
+goal,8,1,put the bowl on the plate,1,1,74,74,True
+goal,8,2,put the bowl on the plate,1,1,73,74,True
+goal,8,3,put the bowl on the plate,1,1,414,70,True
+goal,8,4,put the bowl on the plate,1,1,72,73,True
+goal,9,0,put the wine bottle on the rack,1,1,143,122,True
+goal,9,1,put the wine bottle on the rack,1,1,122,123,True
+goal,9,2,put the wine bottle on the rack,1,1,136,133,True
+goal,9,3,put the wine bottle on the rack,1,1,121,119,True
+goal,9,4,put the wine bottle on the rack,1,1,149,157,True
+object,0,0,pick up the alphabet soup and place it in the basket,1,1,154,135,True
+object,0,1,pick up the alphabet soup and place it in the basket,1,1,164,168,True
+object,0,2,pick up the alphabet soup and place it in the basket,1,1,146,147,True
+object,0,3,pick up the alphabet soup and place it in the basket,1,1,131,141,True
+object,0,4,pick up the alphabet soup and place it in the basket,1,1,146,128,True
+object,1,0,pick up the cream cheese and place it in the basket,1,1,125,127,True
+object,1,1,pick up the cream cheese and place it in the basket,1,1,123,122,True
+object,1,2,pick up the cream cheese and place it in the basket,1,1,120,119,True
+object,1,3,pick up the cream cheese and place it in the basket,1,1,124,125,True
+object,1,4,pick up the cream cheese and place it in the basket,1,1,123,123,True
+object,2,0,pick up the salad dressing and place it in the basket,1,1,118,118,True
+object,2,1,pick up the salad dressing and place it in the basket,1,1,117,117,True
+object,2,2,pick up the salad dressing and place it in the basket,1,1,105,105,True
+object,2,3,pick up the salad dressing and place it in the basket,1,1,120,120,True
+object,2,4,pick up the salad dressing and place it in the basket,1,1,108,108,True
+object,3,0,pick up the bbq sauce and place it in the basket,1,1,124,124,True
+object,3,1,pick up the bbq sauce and place it in the basket,1,1,127,127,True
+object,3,2,pick up the bbq sauce and place it in the basket,1,1,121,118,True
+object,3,3,pick up the bbq sauce and place it in the basket,1,1,128,125,True
+object,3,4,pick up the bbq sauce and place it in the basket,1,1,177,174,True
+object,4,0,pick up the ketchup and place it in the basket,1,1,138,134,True
+object,4,1,pick up the ketchup and place it in the basket,1,1,134,134,True
+object,4,2,pick up the ketchup and place it in the basket,1,1,133,138,True
+object,4,3,pick up the ketchup and place it in the basket,1,1,147,145,True
+object,4,4,pick up the ketchup and place it in the basket,1,1,132,132,True
+object,5,0,pick up the tomato sauce and place it in the basket,1,1,120,120,True
+object,5,1,pick up the tomato sauce and place it in the basket,1,1,157,147,True
+object,5,2,pick up the tomato sauce and place it in the basket,1,1,129,129,True
+object,5,3,pick up the tomato sauce and place it in the basket,1,1,126,126,True
+object,5,4,pick up the tomato sauce and place it in the basket,1,1,117,117,True
+object,6,0,pick up the butter and place it in the basket,1,1,148,150,True
+object,6,1,pick up the butter and place it in the basket,1,1,150,144,True
+object,6,2,pick up the butter and place it in the basket,1,1,144,143,True
+object,6,3,pick up the butter and place it in the basket,1,1,134,129,True
+object,6,4,pick up the butter and place it in the basket,1,1,144,143,True
+object,7,0,pick up the milk and place it in the basket,1,1,129,127,True
+object,7,1,pick up the milk and place it in the basket,1,1,135,177,True
+object,7,2,pick up the milk and place it in the basket,1,0,184,600,True
+object,7,3,pick up the milk and place it in the basket,1,1,141,135,True
+object,7,4,pick up the milk and place it in the basket,1,1,127,126,True
+object,8,0,pick up the chocolate pudding and place it in the basket,1,1,142,145,True
+object,8,1,pick up the chocolate pudding and place it in the basket,1,1,145,145,True
+object,8,2,pick up the chocolate pudding and place it in the basket,1,1,136,142,True
+object,8,3,pick up the chocolate pudding and place it in the basket,1,1,136,136,True
+object,8,4,pick up the chocolate pudding and place it in the basket,1,1,174,160,True
+object,9,0,pick up the orange juice and place it in the basket,1,1,114,114,True
+object,9,1,pick up the orange juice and place it in the basket,1,1,125,123,True
+object,9,2,pick up the orange juice and place it in the basket,1,1,120,125,True
+object,9,3,pick up the orange juice and place it in the basket,1,1,115,115,True
+object,9,4,pick up the orange juice and place it in the basket,1,1,128,127,True
+spatial,0,0,pick up the black bowl between the plate and the ramekin and place it on the plate,1,1,77,77,True
+spatial,0,1,pick up the black bowl between the plate and the ramekin and place it on the plate,1,1,78,79,True
+spatial,0,2,pick up the black bowl between the plate and the ramekin and place it on the plate,1,1,101,100,True
+spatial,0,3,pick up the black bowl between the plate and the ramekin and place it on the plate,1,1,75,74,True
+spatial,0,4,pick up the black bowl between the plate and the ramekin and place it on the plate,1,1,65,63,True
+spatial,1,0,pick up the black bowl next to the ramekin and place it on the plate,1,1,108,113,True
+spatial,1,1,pick up the black bowl next to the ramekin and place it on the plate,1,1,101,101,True
+spatial,1,2,pick up the black bowl next to the ramekin and place it on the plate,1,1,104,100,True
+spatial,1,3,pick up the black bowl next to the ramekin and place it on the plate,0,1,600,98,True
+spatial,1,4,pick up the black bowl next to the ramekin and place it on the plate,1,1,113,107,True
+spatial,2,0,pick up the black bowl from table center and place it on the plate,1,1,97,97,True
+spatial,2,1,pick up the black bowl from table center and place it on the plate,1,1,92,91,True
+spatial,2,2,pick up the black bowl from table center and place it on the plate,1,1,89,91,True
+spatial,2,3,pick up the black bowl from table center and place it on the plate,1,1,89,85,True
+spatial,2,4,pick up the black bowl from table center and place it on the plate,1,1,87,88,True
+spatial,3,0,pick up the black bowl on the cookie box and place it on the plate,1,1,77,76,True
+spatial,3,1,pick up the black bowl on the cookie box and place it on the plate,1,1,82,82,True
+spatial,3,2,pick up the black bowl on the cookie box and place it on the plate,1,1,81,185,True
+spatial,3,3,pick up the black bowl on the cookie box and place it on the plate,1,1,304,81,True
+spatial,3,4,pick up the black bowl on the cookie box and place it on the plate,1,1,76,77,True
+spatial,4,0,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,1,1,124,125,True
+spatial,4,1,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,1,1,121,121,True
+spatial,4,2,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,1,1,123,118,True
+spatial,4,3,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,1,1,222,130,True
+spatial,4,4,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,1,1,126,128,True
+spatial,5,0,pick up the black bowl on the ramekin and place it on the plate,1,1,97,82,True
+spatial,5,1,pick up the black bowl on the ramekin and place it on the plate,1,1,104,84,True
+spatial,5,2,pick up the black bowl on the ramekin and place it on the plate,1,1,83,73,True
+spatial,5,3,pick up the black bowl on the ramekin and place it on the plate,1,1,85,84,True
+spatial,5,4,pick up the black bowl on the ramekin and place it on the plate,0,1,600,117,True
+spatial,6,0,pick up the black bowl next to the cookie box and place it on the plate,1,1,105,105,True
+spatial,6,1,pick up the black bowl next to the cookie box and place it on the plate,1,1,107,105,True
+spatial,6,2,pick up the black bowl next to the cookie box and place it on the plate,1,1,94,94,True
+spatial,6,3,pick up the black bowl next to the cookie box and place it on the plate,1,1,103,105,True
+spatial,6,4,pick up the black bowl next to the cookie box and place it on the plate,1,1,105,103,True
+spatial,7,0,pick up the black bowl on the stove and place it on the plate,1,1,105,109,True
+spatial,7,1,pick up the black bowl on the stove and place it on the plate,1,1,111,110,True
+spatial,7,2,pick up the black bowl on the stove and place it on the plate,1,1,116,113,True
+spatial,7,3,pick up the black bowl on the stove and place it on the plate,1,1,118,119,True
+spatial,7,4,pick up the black bowl on the stove and place it on the plate,1,1,118,119,True
+spatial,8,0,pick up the black bowl next to the plate and place it on the plate,1,1,100,89,True
+spatial,8,1,pick up the black bowl next to the plate and place it on the plate,0,1,600,103,True
+spatial,8,2,pick up the black bowl next to the plate and place it on the plate,1,1,137,126,True
+spatial,8,3,pick up the black bowl next to the plate and place it on the plate,1,1,95,96,True
+spatial,8,4,pick up the black bowl next to the plate and place it on the plate,1,1,89,88,True
+spatial,9,0,pick up the black bowl on the wooden cabinet and place it on the plate,1,1,115,110,True
+spatial,9,1,pick up the black bowl on the wooden cabinet and place it on the plate,1,1,110,112,True
+spatial,9,2,pick up the black bowl on the wooden cabinet and place it on the plate,1,1,116,117,True
+spatial,9,3,pick up the black bowl on the wooden cabinet and place it on the plate,1,1,116,116,True
+spatial,9,4,pick up the black bowl on the wooden cabinet and place it on the plate,1,1,117,115,True
+ten,0,0,put both the alphabet soup and the tomato sauce in the basket,0,0,600,600,True
+ten,0,1,put both the alphabet soup and the tomato sauce in the basket,1,1,249,263,True
+ten,0,2,put both the alphabet soup and the tomato sauce in the basket,1,0,261,600,True
+ten,0,3,put both the alphabet soup and the tomato sauce in the basket,1,1,280,307,True
+ten,0,4,put both the alphabet soup and the tomato sauce in the basket,0,1,600,293,True
+ten,1,0,put both the cream cheese box and the butter in the basket,0,1,600,262,True
+ten,1,1,put both the cream cheese box and the butter in the basket,0,1,600,264,True
+ten,1,2,put both the cream cheese box and the butter in the basket,1,1,269,334,True
+ten,1,3,put both the cream cheese box and the butter in the basket,1,1,281,541,True
+ten,1,4,put both the cream cheese box and the butter in the basket,1,1,235,249,True
+ten,2,0,turn on the stove and put the moka pot on it,0,0,600,600,True
+ten,2,1,turn on the stove and put the moka pot on it,1,1,245,254,True
+ten,2,2,turn on the stove and put the moka pot on it,1,1,252,263,True
+ten,2,3,turn on the stove and put the moka pot on it,1,1,237,245,True
+ten,2,4,turn on the stove and put the moka pot on it,1,1,253,233,True
+ten,3,0,put the black bowl in the bottom drawer of the cabinet and close it,1,1,231,374,True
+ten,3,1,put the black bowl in the bottom drawer of the cabinet and close it,1,1,220,215,True
+ten,3,2,put the black bowl in the bottom drawer of the cabinet and close it,0,1,600,500,True
+ten,3,3,put the black bowl in the bottom drawer of the cabinet and close it,1,1,220,217,True
+ten,3,4,put the black bowl in the bottom drawer of the cabinet and close it,1,1,229,263,True
+ten,4,0,put the white mug on the left plate and put the yellow and white mug on the right plate,0,0,600,600,True
+ten,4,1,put the white mug on the left plate and put the yellow and white mug on the right plate,1,1,221,206,True
+ten,4,2,put the white mug on the left plate and put the yellow and white mug on the right plate,0,0,600,600,True
+ten,4,3,put the white mug on the left plate and put the yellow and white mug on the right plate,1,1,262,226,True
+ten,4,4,put the white mug on the left plate and put the yellow and white mug on the right plate,1,1,236,233,True
+ten,5,0,pick up the book and place it in the back compartment of the caddy,1,1,183,160,True
+ten,5,1,pick up the book and place it in the back compartment of the caddy,1,1,165,169,True
+ten,5,2,pick up the book and place it in the back compartment of the caddy,1,1,176,185,True
+ten,5,3,pick up the book and place it in the back compartment of the caddy,1,1,163,155,True
+ten,5,4,pick up the book and place it in the back compartment of the caddy,1,1,170,170,True
+ten,6,0,put the white mug on the plate and put the chocolate pudding to the right of the plate,1,1,248,293,True
+ten,6,1,put the white mug on the plate and put the chocolate pudding to the right of the plate,1,1,234,316,True
+ten,6,2,put the white mug on the plate and put the chocolate pudding to the right of the plate,0,1,600,207,True
+ten,6,3,put the white mug on the plate and put the chocolate pudding to the right of the plate,1,1,332,207,True
+ten,6,4,put the white mug on the plate and put the chocolate pudding to the right of the plate,0,1,600,321,True
+ten,7,0,put both the alphabet soup and the cream cheese box in the basket,1,1,247,252,True
+ten,7,1,put both the alphabet soup and the cream cheese box in the basket,1,1,247,250,True
+ten,7,2,put both the alphabet soup and the cream cheese box in the basket,1,1,269,259,True
+ten,7,3,put both the alphabet soup and the cream cheese box in the basket,1,1,232,261,True
+ten,7,4,put both the alphabet soup and the cream cheese box in the basket,1,1,257,257,True
+ten,8,0,put both moka pots on the stove,1,1,383,376,True
+ten,8,1,put both moka pots on the stove,1,1,369,373,True
+ten,8,2,put both moka pots on the stove,1,1,428,404,True
+ten,8,3,put both moka pots on the stove,1,0,382,600,True
+ten,8,4,put both moka pots on the stove,1,0,408,600,True
+ten,9,0,put the yellow and white mug in the microwave and close it,0,1,600,286,True
+ten,9,1,put the yellow and white mug in the microwave and close it,1,1,252,257,True
+ten,9,2,put the yellow and white mug in the microwave and close it,0,0,600,600,True
+ten,9,3,put the yellow and white mug in the microwave and close it,1,0,255,600,True
+ten,9,4,put the yellow and white mug in the microwave and close it,0,1,600,295,True

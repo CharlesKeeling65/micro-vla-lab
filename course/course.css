@@ -449,3 +449,9 @@ input:invalid{border-color:var(--orange)}
 @media(max-width:800px){.forwardCard{grid-template-columns:1fr;gap:8px}.forwardCard>div:first-child{max-width:512px}#stepsF{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:520px){#stepsF button{font-size:13px}#stepsF small{display:block}.mathF{padding:11px;font-size:14px}.crossF{gap:5px;font-size:13px;grid-template-columns:45px repeat(var(--cols),minmax(0,1fr))}.crossF button{font-size:13px;padding:9px 1px}.crossF small{font-size:11px}}
 @media(max-width:355px){.crossF{font-size:12px;gap:3px}.crossF button{font-size:12px}.crossF small{font-size:10px}#stepsF button{padding:6px 1px}.ticksF{font-size:11px;gap:6px}}
+
+.goalsR{border:1px solid var(--rule);border-radius:14px;padding:14px 16px;margin-top:16px}
+.goalsR .line{margin:0 0 9px;flex-wrap:wrap}
+.goalsR .row{gap:6px;margin:8px 0}
+.goalsR button{font-size:13px;padding:6px 10px;min-height:34px}
+.goalsR button[aria-pressed=true],.goalsR button[aria-pressed=true]:hover{color:var(--panel);background:var(--teal)}

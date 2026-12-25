@@ -18,9 +18,13 @@ if [ -e "$out/config.json" ] && [ ! -e "$out/resume.pt" ]; then
   exit 2
 fi
 mkdir -p "$out"
-python -u scripts/train.py --mode atc --out "$out" --device cuda --steps 400000 --batch 128 --accum 1 \
-  --cache-slice "${CACHE_SLICE:-32}" --checkpoint-blocks "${CHECKPOINT_BLOCKS:-0}" \
-  --workers "${DATA_WORKERS:-6}" --warmup 4000 --split all \
-  --lr 0.0001 --vision-lr 0.00001 --ssl-weight 0.2 --temperature 0.1 --window 8 --seed 0 \
-  --log-every 100 --val-every 2500 --val-size 512 --save-every 500 --keep-every 5000 --keep-at 1500 \
-  --stop-at "$stop" "${opts[@]}" 2>&1 | tee -a "$out/train.log"
+# Read the whole pipeline and exit as one Bash command before starting the long job.
+{
+  python -u scripts/train.py --mode atc --out "$out" --device cuda --steps 400000 --batch 128 --accum 1 \
+    --cache-slice "${CACHE_SLICE:-32}" --checkpoint-blocks "${CHECKPOINT_BLOCKS:-0}" \
+    --workers "${DATA_WORKERS:-6}" --warmup 4000 --split all \
+    --lr 0.0001 --vision-lr 0.00001 --ssl-weight 0.2 --temperature 0.1 --window 8 --seed 0 \
+    --log-every 100 --val-every 2500 --val-size 512 --save-every 500 --keep-every 5000 --keep-at 1500 \
+    --stop-at "$stop" "${opts[@]}" 2>&1 | tee -a "$out/train.log"
+  exit "$?"
+}
