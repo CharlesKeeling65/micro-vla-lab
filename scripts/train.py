@@ -23,6 +23,8 @@ def parse_args():
     p.add_argument('--checkpoint-blocks',type=int,default=0,choices=range(13),
                    help='Recompute the first N ViT blocks in backward. Does not change the training batch.')
     p.add_argument('--keep-every',type=int,default=0,help='Keep an extra inference-only snapshot every N updates.')
+    p.add_argument('--keep-at',type=int,action='append',default=[],
+                   help='Also validate and keep this specific update. May be specified more than once.')
     p.add_argument('--steps',type=int,default=100)
     p.add_argument('--workers',type=int,default=2)
     p.add_argument('--lr',type=float,default=1e-4)
@@ -49,6 +51,8 @@ def parse_args():
         p.error('All counts except warmup and workers must be positive.')
     if not 0<=args.cache_slice<=args.batch or min(args.keep_every,args.warmup,args.memorize,args.workers)<0:
         p.error('Cache slice must fit the batch, and counts cannot be negative.')
+    if any(step<1 or step>args.steps for step in args.keep_at):
+        p.error('Each --keep-at step must be within the training schedule.')
     if args.stop_at is not None and args.stop_at<1:
         p.error('stop-at must be positive.')
     if args.temperature<=0 or args.ssl_weight<0 or min(args.lr,args.vision_lr)<0:
@@ -58,6 +62,10 @@ def parse_args():
     if args.resume and args.init:
         p.error('Choose one of resume and init')
     return args
+
+
+def keep_snapshot(a,step):
+    return step in a.keep_at or (a.keep_every>0 and step%a.keep_every==0)
 
 
 def run(a):
@@ -71,7 +79,7 @@ def run(a):
     torch.manual_seed(seed)
     idx=Index()
     val_seed=1171
-    config={k:v for k,v in vars(a).items() if k not in ('resume','stop_at','out','workers','device','keep_every','cache_slice','checkpoint_blocks')}
+    config={k:v for k,v in vars(a).items() if k not in ('resume','stop_at','out','workers','device','keep_every','keep_at','cache_slice','checkpoint_blocks')}
     start=0
     if a.resume:
         prev=torch.load(out/'resume.pt',map_location='cpu',weights_only=True)
@@ -145,7 +153,7 @@ def run(a):
     def save(step):
         obj=policy_dict(model,step,config)
         save_atomic(out/'model.pt',obj)
-        if a.keep_every and step%a.keep_every==0:
+        if keep_snapshot(a,step):
             save_atomic(out/f'step_{step:06}.pt',obj)
         obj.update(aux=aux.state_dict(),optim=optim.state_dict())
         save_atomic(out/'resume.pt',obj)
@@ -174,7 +182,8 @@ def run(a):
             losses.append(torch.stack([action.detach(),ssl.detach()]))
         norm=torch.nn.utils.clip_grad_norm_(params,1.,error_if_nonfinite=True)
         optim.step()
-        if step==start+1 or step%a.log_every==0 or step==limit or step%a.val_every==0:
+        validate_now=step%a.val_every==0 or step==limit or step in a.keep_at
+        if step==start+1 or step%a.log_every==0 or validate_now:
             action,ssl=torch.stack(losses).mean(0).tolist()
             losses.clear()
             elapsed=time.monotonic()-begin
@@ -182,10 +191,10 @@ def run(a):
                      'elapsed':elapsed,'anchors_per_second':(step-start)*effective/elapsed}
             if dev.type=='cuda':
                 metrics['peak_mib']=torch.cuda.max_memory_allocated()/2**20
-            if step%a.val_every==0 or step==limit:
+            if validate_now:
                 metrics[valname]=validate()
             log(metrics)
-        if step%a.save_every==0 or step==limit or (a.keep_every and step%a.keep_every==0):
+        if step%a.save_every==0 or step==limit or keep_snapshot(a,step):
             save(step)
     if limit==a.steps:
         log(dict(complete=True,step=limit,wall_training_seconds=time.monotonic()-begin))

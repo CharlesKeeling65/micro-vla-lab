@@ -134,7 +134,22 @@ def group(path,sha,recipe,full,reference):
                           for s in SUITES for t in range(10)]),rows)
 
 
-def check(through,run):
+def task_labels():
+    """Use the pinned LIBERO task list without needing a second policy or its rollouts."""
+    from libero.libero import benchmark
+    suite_defs=benchmark.get_benchmark_dict()
+    labels={}
+    for suite in SUITES:
+        bench=suite_defs['libero_'+('10' if suite=='ten' else suite)]()
+        for task in range(10):
+            text=bench.get_task(task).language
+            assert isinstance(text,str) and text.strip()
+            for i in range(50):
+                labels[suite,task,i]=dict(language=text)
+    return labels
+
+
+def check(through,run,student_only=False):
     train=run/'atc_b128'
     assert digest(PLAN)==PLAN.with_suffix('.sha256').read_text().split()[0]
     cfg=file(train/'config.json')
@@ -143,9 +158,12 @@ def check(through,run):
                 memorize=0,init=None,freeze_vision=False,val_every=2500,val_size=512,log_every=100).items())
     logs=[json.loads(line) for line in (train/'metrics.jsonl').read_text().splitlines()]
     chunks,data=segments(logs,cfg,through)
-    base=read(run/'full')
-    assert len(base)==2000 and sum(x['success'] for x in base.values())==1880
-    assert report(run/'full')==file(run/'full/summary.json')
+    if student_only:
+        base=task_labels()
+    else:
+        base=read(run/'full')
+        assert len(base)==2000 and sum(x['success'] for x in base.values())==1880
+        assert report(run/'full')==file(run/'full/summary.json')
     checks={}
     episodes=[]
     diffs={}
@@ -166,7 +184,8 @@ def check(through,run):
             item[label],rows=group(run/folder,item['sha256'],pack['recipe'],label=='full',base)
             if label=='full':
                 diffs['sparse_to_full_'+key]=pair(checks['sparse'+key],rows,True)
-                diffs['seqgru_to_'+key]=pair(base,rows)
+                if not student_only:
+                    diffs['seqgru_to_'+key]=pair(base,rows)
             earlier=[t for t in checks if t.startswith(label)]
             if earlier:
                 diffs[earlier[-1]+'_to_'+name]=pair(checks[earlier[-1]],rows)
@@ -185,6 +204,8 @@ def check(through,run):
                  segments=chunks,elapsed=sum(c['seconds'] for c in chunks),plan_sha256=digest(PLAN),
                  fit=[(k,v['in_sample_l1']) for k,v in data.items() if 'in_sample_l1' in v],
                  curve=curve,pairs=diffs,record_count=len(episodes),resume_checked=through==40000)
+    if student_only:
+        summary['reference']='libero-tasks-only'
     return summary,episodes
 
 
@@ -193,14 +214,20 @@ if __name__=='__main__':
     p.add_argument('--through',type=int,choices=STEPS,default=40000)
     p.add_argument('--runs',type=Path,default=ROOT/'runs')
     p.add_argument('--out',type=Path)
+    p.add_argument('--student-only',action='store_true',
+                   help='Audit a new run against the task list, without the original seqGRU experiment.')
     a=p.parse_args()
     if not __debug__:
         p.error('Do not disable assertions')
     torch.set_num_threads(3)
     out=a.out or a.runs/'analysis'/('training' if a.through==40000 else f'training_{a.through:06}')
+    if a.student_only:
+        out=a.out or a.runs/'analysis'/f'replication_{a.through:06}'
+        if out.stem=='training' or out.stem.startswith('training_'):
+            p.error('Choose a separate output for a new simulation series')
     if a.through!=40000 and out.stem=='training':
         p.error('Use a separate name for interim results')
-    stats,rows=check(a.through,a.runs)
+    stats,rows=check(a.through,a.runs,a.student_only)
     out.parent.mkdir(parents=True,exist_ok=True)
     with out.with_suffix('.csv').open('w',newline='') as f:
         table=csv.DictWriter(f,fieldnames=rows[0].keys())

@@ -131,14 +131,47 @@ def inspect(folder,step,save=False,full=True):
     return data
 
 
+def restore_snapshot(folder, dest, data):
+    """Create a fresh working directory from verified immutable files, never update the old run."""
+    label=f"{data['step']:06}"
+    snapshot=folder/f'resume_{label}.pt'
+    policy=folder/f'step_{label}.pt'
+    meta=snapshot.with_suffix('.json')
+    cfg=folder/'config.json'
+    sources=(snapshot,policy,meta,cfg)
+    if any(x.is_symlink() or not x.is_file() for x in sources):
+        raise ValueError('First save an independent snapshot and its JSON audit')
+    if (json.loads(meta.read_text())!=data or digest(snapshot)!=data['resume_sha256']
+            or digest(policy)!=data['policy_sha256'] or not data['next_examples']):
+        raise ValueError('Snapshot and audit disagree, or next examples are unavailable')
+    if dest.exists() or dest.is_symlink():
+        raise FileExistsError('Choose a new, empty destination path')
+    dest.mkdir(parents=True,mode=0o700,exist_ok=False)
+    freeze(cfg,dest/'config.json',digest(cfg))
+    freeze(policy,dest/policy.name,data['policy_sha256'])
+    freeze(meta,dest/'restored_from.json',digest(meta))
+    # Install resume.pt last. The normal launcher refuses to start with only a config.
+    freeze(snapshot,dest/'resume.pt',data['resume_sha256'])
+    if any((dest/name).samefile(src) for name,src in [('resume.pt',snapshot),(policy.name,policy)]):
+        raise RuntimeError('Unexpected shared file')
+    if inspect(dest,data['step'])!=data:
+        raise ValueError('Recovered run did not pass the independent audit')
+
+
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--folder',type=Path,default=ROOT/'runs/atc_b128')
     p.add_argument('--step',type=int,default=40000)
     p.add_argument('--save',action='store_true',help='Keep an additional verified file at resume_NNNNNN.pt')
     p.add_argument('--no-examples',action='store_true',help='Skip the data check, cannot be combined with --save')
+    p.add_argument('--copy-to',type=Path,help='Recover a verified snapshot into a new run, without training.')
     a=p.parse_args()
     if not __debug__:
         p.error('Do not disable assertions')
     torch.set_num_threads(3)
-    print(json.dumps(inspect(a.folder,a.step,a.save,not a.no_examples),indent=2))
+    if a.copy_to and a.no_examples:
+        p.error('Recovery requires checking the next two samples')
+    data=inspect(a.folder,a.step,a.save,not a.no_examples)
+    if a.copy_to:
+        restore_snapshot(a.folder,a.copy_to,data)
+    print(json.dumps(data,indent=2))

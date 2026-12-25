@@ -8,7 +8,7 @@
 
 ## 三种起点
 
-1. **只想看懂 VLA**　打开[回放](https://charleskeeling65.github.io/micro-vla-lab/#replay)，跳到第 42 步，看模型在第 32 步就规划好的第 11 个动作。能运行 NumPy 的读者可下载整个仓库，做[零显卡练习](notebooks/basics.ipynb)，只需 NumPy 和 Matplotlib 就可以重建控制序列并核查成功次数。再在[图块遮挡](https://charleskeeling65.github.io/micro-vla-lab/#attention)里点一次腕部画面。
+1. **只想看懂 VLA**　打开[回放](https://charleskeeling65.github.io/micro-vla-lab/#replay)，跳到第 42 步，看模型在第 32 步就规划好的第 11 个动作。能运行 NumPy 的读者可下载整个仓库，做[零显卡练习](notebooks/basics.ipynb)，只需 NumPy 和 Matplotlib 就可以重建控制序列并核查成功次数。再用[算一次前向](https://charleskeeling65.github.io/micro-vla-lab/#forward)把同一份观测交给不同权重，算出夹爪指令。在[图块遮挡](https://charleskeeling65.github.io/micro-vla-lab/#attention)里点一次腕部画面。
 2. **想用小显卡做研究**　先读[单卡对照](docs/13-frozen.md)、[JEPA](docs/10-jepa.md)、[视频教师](docs/16-video.md)与[四种未来](docs/14-branches.md)。比较预测误差和真正完成任务的次数。可以在[视频与历史实验](https://charleskeeling65.github.io/micro-vla-lab/#video)中切换训练示范数和任务，复算[真实录像的误差](docs/19-motion.md)与[2,400 回合仿真结果](docs/20-history.md)。
 3. **想搭实体系统**　先体验[相机移动 15 毫米](https://charleskeeling65.github.io/micro-vla-lab/#contact)的后果。再读[成本与标定](docs/08-hardware.md)、[端侧推理](docs/09-deployment.md)、[无电机的 ESP32 练习](docs/15-contact.md)和[工业验收](docs/12-industry.md)。没有在物理机械臂上验证本项目的控制策略。切勿将仿真指令直接发往实体。
 
@@ -19,7 +19,7 @@
 | 原论文的 8 查询静态文本版本 | 论文报告的 LIBERO 四套件 | 90.2%，未核实同版主权重和完整训练细节 |
 | 作者后续的 [seqGRU](https://huggingface.co/Ngseo/microvla-seqgru-libero) | 重建推理，每组 2,000 回合 | [外部相机裁剪 94.00%](examples/full/summary.json)，[全图 93.45%](examples/seq_nocrop/summary.json) |
 | 作者公开的 [Big BC](https://huggingface.co/Ngseo/microvla-bigmodel-400k) | 同一套评测器 | [裁剪 91.35%](examples/big/summary.json)，[全图 94.65%](examples/big_nocrop/summary.json) |
-| 课程独立实现的 8 查询策略 | 用 Theia 初始化，独立训练 | 第 25,000 步[1,816/2,000，90.80%](examples/local25/summary.json)。[实测与限制](docs/05-results.md)，未完成与原文等价的 400,000 步训练 |
+| 课程独立实现的 8 查询策略 | 用 Theia 初始化，独立训练 | 第 25,000 步[1,816/2,000，90.80%](examples/local25/summary.json)，第 35,000 步[1,802/2,000，90.10%](examples/local_final/summary.json)。[实测与限制](docs/05-results.md)，未完成与原文等价的 400,000 步训练 |
 | 第 25,000 步受控延迟 | [CPU 仿真，每组 200 次，K=12](https://charleskeeling65.github.io/micro-vla-lab/#timing) | 新鲜输入 178，只有腕部图像晚 200 ms 时为 113，全部晚为 97，按时间跳行 173。不能作为真机操作依据 |
 | 冻结视觉的三种训练目标 | [三种子，每任务 50 个起点](docs/13-frozen.md)，每组 6,000 次 | [BC 79.53%、时间对比 80.03%、预测未来 80.55%](examples/analysis/extended.json)。区间仍含零 |
 | 语言、表征和控制实验 | 教学对照及迁移研究 | [物理仿真](docs/15-contact.md)、[指令顺序](docs/17-roles.md)与[真机数据离线评测](docs/11-jepa-results.md)分开解释 |

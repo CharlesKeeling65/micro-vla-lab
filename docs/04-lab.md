@@ -187,7 +187,7 @@ for m in bc bc_aug same simclr tcn atc; do
 done
 ```
 
-主训练采用四套件全部示范，batch=128，余弦总计划 400,000 步、预热 4,000。每 500 步原子写入最近的训练断点，每 5,000 步多留一份推理文件。精确进度用日志和检查点里的 step 核验。以下命令分为**从头练习**和**接着现有训练**。避免在已有进程写入的目录再开一个训练进程。
+主训练采用四套件全部示范，batch=128，余弦总计划 400,000 步、预热 4,000。每 500 步原子写入最近的训练断点，另外保留第 1,500 步和每 5,000 步的推理文件。精确进度用日志和检查点里的 step 核验。以下命令分为**从头练习**和**接着现有训练**。避免在已有进程写入的目录再开一个训练进程。
 
 ```bash
 # 在新目录先学 100 步，仍然保留原 400k 的学习率日程
@@ -215,7 +215,15 @@ python scripts/preserve.py --step 40000 --save
 python scripts/preserve.py --step 40000
 ```
 
-**如何理解文件**　`step_040000.pt` 用于评测与导出。`resume.pt` 还包含 AdamW 的矩与投影头，是训练脚本默认读取的文件。额外快照防止继续训练时被新步数替换。保留一份独立介质备份更稳妥。将来如果决定续训，在确定写入目录后显式设置新的累计目标，例如 `STOP_AT=40500` 表示另外 500 步。直接省略 `STOP_AT` 时脚本的原始默认上限是 400,000。此处没有要求继续到这个上限。
+**如何理解文件**　`step_040000.pt` 用于评测与导出。`resume.pt` 还包含 AdamW 的矩与投影头，是训练脚本默认读取的文件。额外快照防止继续训练时被新步数替换。保留一份独立介质备份更稳妥。将来如果决定续训，在确定写入目录后显式设置新的累计目标，例如 `STOP_AT=40500` 表示另外 500 步。省略 `STOP_AT` 时，课程脚本默认上限为 40,000 步。学习率日程仍用 400,000。对已达上限且完好的恢复文件重复运行时，程序只加载模型和优化器，提示没有剩余更新。
+
+**在新目录验证恢复。** 有了上述额外快照后，可以把默认工作文件 `resume.pt` 换成冻结的那一版，并在独立目录重新核验。下面的命令不训练，也不覆盖任何已有目录。该位置需要约 180 MB 可用空间。
+
+```bash
+python scripts/preserve.py --step 40000 --copy-to runs/atc_from_40000
+```
+
+新目录只有同一步推理文件、工作用的 `resume.pt`、超参数与来源校验记录。历史日志、旧检查点和评测仍留在原目录，数据与预训练资源沿用本项目的共享路径。日后如果确实决定再训练，把训练命令的输出目录设为这个新目录，并显式指定新目标。只需要核对原来结果时不需要创建新目录。
 
 原作缺失的参数和模型差异见[论文精读](03-paper.md)。评测必须指向一份不会被训练进程替换的文件。取 `step_005000.pt` 可以有意观察早期策略。
 
@@ -224,6 +232,32 @@ WORKERS=5 bash scripts/full_eval.sh runs/my_trained_eval --device cuda \
   --checkpoint runs/atc_b128/step_005000.pt --episodes 2 --video 0
 python scripts/summarize.py runs/my_trained_eval --peek
 ```
+
+### 从空目录独立复核自己的训练曲线
+
+在下面 H 节的环境、数据与检查通过后，再按本节做第二次实验。`runs/my_study` 是一个新的实验根目录，放在原来的项目里面。主模型保存在它的 `atc_b128` 子目录。这里只练习保留一个早期检查点。已有课程结果时，无需开第二次训练。
+
+```bash
+source env.sh
+STOP_AT=1500 CACHE_SLICE=16 DATA_WORKERS=4 bash scripts/paper_train.sh runs/my_study/atc_b128
+WORKERS=2 bash scripts/study_eval.sh runs/my_study 1500
+```
+
+第一行训练命令仍用 400,000 步学习率日程，停在第 1,500 步。第二条读取固定的 `step_001500.pt`，用 CUDA 跑 40 个任务各 5 次，再对照 LIBERO 的指令逐行检查。读 `runs/my_study/analysis/replication_001500.json`，在 `curve → 001500` 看 `in_sample_l1` 和 `sparse → wins`。CSV 每行有步数、查询次数与三种初态指纹。无需为此额外跑作者的模型。
+
+**若想重建整条曲线。** 仍在同一个独立目录运行。下列命令需要长期占用显卡。只想看现成结果的读者直接转到[第 5 章](05-results.md)。
+
+```bash
+STOP_AT=40000 CACHE_SLICE=16 DATA_WORKERS=4 bash scripts/paper_train.sh runs/my_study/atc_b128
+python scripts/preserve.py --folder runs/my_study/atc_b128 --step 40000 --save
+WORKERS=2 bash scripts/study_eval.sh runs/my_study 40000
+```
+
+`study_eval.sh` 只做评测。它会补齐截至给定步数的 200 回合抽查，并在第 25,000、35,000、40,000 步各做一次 2,000 回合的逐步渲染。全部是 9×200 + 3×2,000 = 7,800 条记录。重用起点不能增加独立样本数。可以在已有检查点处中断，按原命令复查。输出目录分别是 `checkpoints`、`local25`、`local_final`（35,000 步）和 `local40`。辅助的语言、压缩和时延实验另计。
+
+本机第 1,500 步是一次分段训练的终点，因而当时保留了固定样本评测和推理快照。启动脚本后来增加 `--keep-at 1500`，确保从第 0 步直接运行到终点也能保存这两项。如果旧实验只剩第 5,000 步的快照，无法由它反推出第 1,500 步的权重。此时可以单独评测现有快照，并注明早期结果缺失。
+
+只想复查已经生成的原始回合，可以运行 `python scripts/training_report.py --student-only --runs runs/my_study --through 40000`。它重新计算自己的曲线，不要求作者后续模型在另一台设备上得到与本机相同的分数。网站的 `scripts/check_tables.py` 使用整理后的 CSV 与汇总文件，可以完全离线运行。
 
 ## H　在新目录或另一台机器重建
 

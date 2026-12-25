@@ -3,7 +3,7 @@ const $=id=>document.getElementById(id);
 const db=JSON.parse($('data').textContent);
 const pages=Object.keys(db.docs).sort();
 const interact=[
-  ['home','开始学习','⌂'],['replay','拆解动作块','▶'],...(db.attention?[['attention','查询与遮挡','▧']]:[]),['results','40 个任务','▥'],
+  ['home','开始学习','⌂'],['replay','拆解动作块','▶'],...(db.forward?[['forward','算一次前向','Σ']]:[]),...(db.attention?[['attention','查询与遮挡','▧']]:[]),['results','40 个任务','▥'],
   ['train','训练与部署','↗'],['jepa','JEPA 对照','◈'],...(db.budget && db.motion?[['video','视频与关节历史','◫']]:[]),
   ...(db.closedDelay?[['timing','输入滞后实验','◷']]:[]),...(db.branches?[['branches','四种未来','⑷']]:[]),...(db.contact?[['contact','抓放与标定','◎']]:[]),...(db.roles?[['roles','两句换颜色','⇄']]:[]),['industry','工位测算','∑'],['papers','检索文献','⌕'],['quiz','逐章自测','?']
 ];
@@ -42,7 +42,7 @@ function home(){
   const next=pages.find(k=>!read.has(k))||'00';
   const topics=[
     ['01 / 第一个小时','从桌上的黑碗学控制','对齐语言、两路图像和 7 个控制量。把第 42 步的指令与夹爪动作对起来。','replay','打开动作回放'],
-    ['02 / 论文与复现','为什么 12.4M 能做抓取','读图 2，拆解共享视觉、FiLM 与动作块。用同一批任务比较两套公开权重。','results','比较任务结果'],
+    ['02 / 论文与复现','为什么 12.4M 能做抓取','沿着真实双摄输入，算一次视觉、语言和动作的前向过程。把同一帧交给两份权重。',db.forward?'forward':'results',db.forward?'动手算图 2':'比较任务结果'],
     ['03 / 研究与实验','预测得准，动作会更好吗','看 5 个种子、8 组方法在真实机械臂示范上的误差，先尝试推翻自己的判断。','jepa','进入 JEPA 实验'],
     ['04 / 从仿真到桌面','把第一只小臂装起来','选择打印件、电机与相机，检查量规、供电和限位。动作头需要按真实关节重训。','read-08','查阅物料与装配']
   ];
@@ -188,17 +188,17 @@ function replay(){
     }
     $('event').textContent=idx===0?'跳到 t = 42':[4,5].includes(idx)?'切换成功与失败':'第一次夹爪切换';
     $('event').disabled=![4,5].includes(idx)&&!clip.sent.some((v,i)=>i>0&&v[6]!==clip.sent[i-1][6]);
-    $('sources').innerHTML=`<a href="${clip.video}">录像 ↗</a>　<a href="examples/${clip.name}.npz" download>数值 NPZ ↓</a>　${chapter('00','跟着算一次')}　${chapter('05','抽屉案例')}`;
+    $('sources').innerHTML=`<a href="${clip.video}">录像 ↗</a>　<a href="examples/${clip.name}.npz" download>数值 NPZ ↓</a>　${db.forward?'<a href="#forward">8 查询前向 ↗</a>　':''}${chapter('00','跟着算一次')}　${chapter('05','抽屉案例')}`;
     vid.hidden=false;$('fallback').hidden=true;$('play').disabled=false;
     vid.poster=clip.frames[0];vid.src=clip.video;vid.defaultPlaybackRate=Number($('speed').value);vid.load();render(0);
   }
-  vid.onerror=()=>{usingStill=true;vid.hidden=true;$('fallback').hidden=false;$('play').disabled=true;
+  vid.onerror=()=>{if(!vid.isConnected)return;usingStill=true;vid.hidden=true;$('fallback').hidden=false;$('play').disabled=true;
     $('hint').textContent='本浏览器无法解码 H.264。当前画面仅在重规划时更新，逐行动作仍可阅读。 '+clip.hint;let t=frame;frame=-1;render(t);};
-  vid.onloadedmetadata=()=>{vid.playbackRate=Number($('speed').value);if(frame>0)vid.currentTime=(frame+.1)/20};
+  vid.onloadedmetadata=()=>{if(!vid.isConnected)return;vid.playbackRate=Number($('speed').value);if(frame>0)vid.currentTime=(frame+.1)/20};
   vid.onplaying=begin;
-  vid.onended=()=>{pause();render(clip.n)};
-  vid.onpause=()=>{$('play').textContent='▶ 播放'};
-  $('play').onclick=()=>{if(!vid.paused)pause();else{if(frame===clip.n)seek(0);vid.play().catch(err=>{if(err.name!=='AbortError')$('hint').textContent=err.message})}};
+  vid.onended=()=>{if(!vid.isConnected)return;pause();render(clip.n)};
+  vid.onpause=()=>{if(vid.isConnected)$('play').textContent='▶ 播放'};
+  $('play').onclick=()=>{if(!vid.paused)pause();else{if(frame===clip.n)seek(0);vid.play().catch(err=>{if(vid.isConnected&&err.name!=='AbortError')$('hint').textContent=err.message})}};
   vid.onclick=()=>$('play').click();
   $('prev').onclick=()=>seek(frame-1);$('next').onclick=()=>seek(frame+1);
   $('replan').onclick=()=>seek((chunk+1)*16);
@@ -227,6 +227,7 @@ function results(){
   `<div class="row toolbar">${controls('参照 A','modelA',mopts,0)}${controls('比较 B','modelB',mopts,1)}${controls('按任务查看','suite',[['all','全部 40 项'],...tags.map((t,i)=>[i,t])],'all')}</div>
    <div class="strip" id="totals"></div><div class="line"><div class="key"><i></i>A　<i></i>B</div>
    <span class="small">条长为成功数，满格 50 次 · 差值 B − A</span></div>
+   <div id="pairsPanel"></div>
    <div id="tasks"></div>
    <aside class="note">相同编号有助于比较，两个仿真过程仍可能因为重置或数值细节不同而分叉。切换不同权重时，模型规模、训练步数、融合结构等也会变化。不能把得分差额归因于某一个因素。<p>${chapter('05','检查配对差异和初始状态')}　${chapter('03','核对论文原表')}</p></aside>`;
   function update(){
@@ -245,6 +246,7 @@ function results(){
     }).join('');
   }
   ['modelA','modelB','suite'].forEach(k=>$(k).onchange=update);update();
+  if(db.pairedBoard)pairedStarts();
 }
 function train(){
   let data=db.train;
@@ -571,7 +573,7 @@ function contact(){
       <a href="examples/contact/${clip.file}">原录像 ↗</a>　<a href="examples/contact/${key}.npz">逐帧关节与物体记录 ↗</a>`;
     display(0);
   }
-  video.ontimeupdate=()=>display(Math.floor(video.currentTime*25+1.e-6));
+  video.ontimeupdate=()=>{if(video.isConnected)display(Math.floor(video.currentTime*25+1.e-6))};
   video.onloadedmetadata=()=>{if(video.isConnected&&+bar.value)seek(+bar.value)};
   let request=0;
   function tick(){
@@ -593,7 +595,7 @@ function route(){
   let id=location.hash.slice(1)||'home';
   const quizId=id.startsWith('quiz-')?id.slice(5):'';
   if(pages.includes(quizId))id='quiz';
-  const screens={home,replay,results,train,jepa,industry,papers,...(db.closedDelay?{timing}:{}),quiz:()=>quiz(quizId),...(db.budget && db.motion?{video}:{}),...(db.branches?{branches}:{}),...(db.contact?{contact}:{}),...(db.roles?{roles}:{}),...(db.attention?{attention}:{})};
+  const screens={home,replay,results,train,jepa,industry,papers,...(db.forward?{forward}:{}),...(db.closedDelay?{timing}:{}),quiz:()=>quiz(quizId),...(db.budget && db.motion?{video}:{}),...(db.branches?{branches}:{}),...(db.contact?{contact}:{}),...(db.roles?{roles}:{}),...(db.attention?{attention}:{})};
   let lessonId=id.startsWith('read-')?id.slice(5):'';
   if(!pages.includes(lessonId)&&!Object.hasOwn(screens,id)){id='home';lessonId=''}
   current=id;
@@ -1162,4 +1164,216 @@ function timing(){
   }
   ['shiftMode','shiftTime','shiftSuite','shiftView'].forEach(k=>$(k).onchange=update);
   update();
+}
+
+function pairedStarts(){
+  const d=db.pairedBoard, ids=Array.from({length:2000},(_,i)=>i);
+  const stages=d.pairs.map(({early,late},i)=>[i,fmt(early)+' → '+fmt(late)+' 步']);
+  const newest=d.pairs.findIndex(v=>v.early===25000&&v.late===40000);
+  const optionsT=db.results.names.map((t,i)=>[i,tags[Math.floor(i/10)].split(' ')[0]+' '+String(i%10).padStart(2,'0')+' · '+t.slice(0,10)+'…']);
+  $('pairsPanel').innerHTML=`<details id="pairedPanel"><summary>拆开 2,000 个起点 · 总成功率会掩盖哪些变化？</summary>
+    <p>这里单独比较本机 8 查询模型的两个训练时刻。先在黑碗任务的第 00 个起点对齐两段录像，再找一对成败改变的起点。此处的选择独立于上方柱形图。</p>
+    <div class="row toolbar">${controls('早期 A → 后期 B','stagesP',stages,newest<0?0:newest)}
+    ${controls('保留哪些回合','matchP',[[0,'全部相同编号'],[1,'三项初值指纹都相同']],0)}</div>
+    <div class="strip" id="diffP"></div><p id="intervalP"></p>
+    <div class="line"><h3>每个格子是一个起点</h3>${controls('查看一个任务','oneP',optionsT,0)}</div>
+    <p lang="en" id="taskP"></p>
+    <p class="small">✓ 两次都成功　+ 只有后期成功　− 只有早期成功　× 都失败　· 不计入</p>
+    <div id="casesP"></div>
+    <p id="localP"></p>
+    <div class="note compact" aria-live="polite" id="detailP"></div>
+    <div id="moviesP"></div>
+    <p class="small">点击编号查看结束步。最多 600 步。指纹分别来自原始初态、控制器初始关节和静置后的状态与双路图像。相同也不保证之后每一步完全确定。两次评测复用了相同任务与起点，不能当成两个训练种子。</p>
+    ${chapter('05','总表与失败案例')}</details>`;
+  const text=['都未完成','仅早期完成','仅后期完成','都完成'],mark=['×','−','+','✓'];
+  let chosen=0;
+  function draw(reset=true){
+    const p=d.pairs[+$('stagesP').value], strict=+$('matchP').value, task=+$('oneP').value;
+    const left=d.steps[p.early],right=d.steps[p.late];
+    const state=i=>Number(left[i]>0)+2*Number(right[i]>0), ok=i=>!strict||p.same[i]==='1';
+    const chosenIds=ids.filter(ok);
+    const count=arr=>[0,1,2,3].map(x=>arr.filter(i=>state(i)===x).length);
+    const totals=count(chosenIds),n=chosenIds.length;
+    $('diffP').innerHTML=[3,2,1,0].map(j=>`<div><strong>${fmt(totals[j])}</strong>${text[j]}</div>`).join('');
+    $('intervalP').textContent=`共 ${fmt(n)} 对，${fmt(totals[1]+totals[2])} 对改变成败，净变化 ${signed(100*(totals[2]-totals[1])/n,2)} 个百分点。按任务配对重抽的 95% 描述区间 [${p.ci[strict].map(v=>signed(v*100,2)).join(', ')}] 个百分点。`;
+    const base=task*50,part=ids.slice(base,base+50),active=part.filter(ok),c=count(active);
+    const hasVideo=t=>d.replays[p.early][t]&&d.replays[p.late][t];
+    if(reset)chosen=hasVideo(task)&&ok(base)?0:(active.find(i=>state(i)===1||state(i)===2)??active[0]??base)-base;
+    $('moviesP').replaceChildren();
+    $('taskP').textContent=db.results.names[task];
+    $('casesP').innerHTML=part.map((i,j)=>`<button class="pairBox c${ok(i)?state(i):4}" data-case="${j}" aria-label="起点 ${j}，${ok(i)?text[state(i)]:'不计入'}" aria-pressed="${j===chosen}" ${ok(i)?'':'disabled'}>${String(j).padStart(2,'0')}<span>${ok(i)?mark[state(i)]:'·'}</span></button>`).join('');
+    $('localP').textContent=`本任务共 ${active.length} 对，A 成功 ${c[1]+c[3]} 次，B 成功 ${c[2]+c[3]} 次。只在 B 中成功的有 ${c[2]} 个，只在 A 中成功的有 ${c[1]} 个。`;
+    if(!active.length){$('detailP').textContent='本任务没有同时满足选择条件的起点。';return}
+    const i=base+chosen;
+    if(chosen===0&&hasVideo(task)){
+      pairedMovies([p.early,p.late].map(k=>({...d.replays[k][task],step:k,n:Math.abs(d.steps[k][i])})));
+    }else{
+      const alternatives=ids.slice(0,40).filter(t=>hasVideo(t)&&ok(t*50));
+      const next=alternatives.includes(task)?task:alternatives[0];
+      if(next!==undefined){
+        $('moviesP').innerHTML=`<button id="jumpP">查看${next===task?'本任务':'有录像的任务'}的 00 号起点 ↗</button>`;
+        $('jumpP').onclick=()=>{$('oneP').value=String(next);draw();$('watchP').open=true;$('watchP').scrollIntoView()};
+      }
+    }
+    const result=v=>v>0?'第 '+v+' 步成功':Math.abs(v)+' 步未达标';
+    $('detailP').innerHTML=`<strong>起点 ${String(chosen).padStart(2,'0')} · ${text[state(i)]}</strong>
+      <p>A · ${fmt(p.early)} 步权重，${result(left[i])}。B · ${fmt(p.late)} 步权重，${result(right[i])}。</p>
+      <p>${p.same[i]==='1'?'三类初始指纹均相同。':'三类初始指纹有差异，不能把结果变化全部归因于权重。'}</p>`;
+  }
+  $('casesP').onclick=ev=>{
+    const b=ev.target.closest('button[data-case]');
+    if(!b||b.disabled)return;
+    chosen=+b.dataset.case;draw(false);
+    $('casesP').querySelector('[aria-pressed=true]').focus({preventScroll:true});
+  };
+  ['oneP','matchP','stagesP'].forEach(k=>$(k).onchange=()=>draw());
+  draw();
+}
+
+function pairedMovies(tracks){
+  const max=Math.max(...tracks.map(t=>t.n));
+  const host=$('moviesP');
+  host.innerHTML=`<details id="watchP"><summary>逐帧并排看 · 同一任务的 00 号起点</summary>
+    <p class="small">每幅画面的左半是外部相机，右半是腕部。拖动时间，或选一次夹爪切换。相同时间不代表相同动作阶段。较早结束的一侧停在末帧。</p>
+    <div class="framesP">${tracks.map((r,i)=>`<section>
+      <div class="line"><strong>${i?'B':'A'} · ${fmt(r.step)} 步</strong>
+        <a class="small" href="examples/${r.name}.mp4">单看录像 ↗</a></div>
+      <video muted playsinline preload="none" id="sideP${i}" aria-label="${fmt(r.step)} 步仿真回放"></video>
+      <div id="sideNoteP${i}" class="small"></div></section>`).join('')}</div>
+    <label class="line" for="scrubP"><strong id="whenP"></strong><span class="small">每步 50 毫秒</span></label>
+    <input id="scrubP" type="range" min="0" max="${max}" step="1" value="0" aria-label="两段录像的共同时间">
+    <div class="row">
+      <button id="backP">前一帧</button><button id="forwardP">后一帧</button>
+      ${tracks.map((r,i)=>`<button data-flip="${r.flips[0]??0}" ${r.flips.length?'':'disabled'}>${i?'B':'A'} · ${r.flips.length?'首次切换 t='+r.flips[0]:'全程未切换'}</button>`).join('')}
+    </div>
+    <p class="small" id="compareGripP"></p>
+    <p class="small">符号描述发送到模拟器的指令。闭合指令无法证明物体已被夹稳。画面取自实际运行，末帧只显示结果。每段独立录像可另行打开。</p></details>`;
+  const videos=tracks.map((_,i)=>$('sideP'+i)),bar=$('scrubP');
+  function go(t){
+    t=Math.max(0,Math.min(max,t));
+    bar.value=String(t);
+    $('whenP').textContent=`t = ${t}　${(t/20).toFixed(2)} 秒`;
+    $('backP').disabled=!t;
+    $('forwardP').disabled=t===max;
+    const grip=tracks.map((r,i)=>{
+      const q=Math.min(t,r.n),v=videos[i],g=r.g*(-1)**r.flips.filter(k=>k<=q).length;
+      if(v.readyState>=1)v.currentTime=(q+.1)/20;
+      $('sideNoteP'+i).textContent=t>=r.n?`末帧 t=${r.n} · 无新动作`:
+        `第 ${Math.floor(q/16)+1} 块 · 第 ${q%16+1} 行 · ${g>0?'闭合 +1':'张开 −1'}`;
+      return q===r.n?0:g;
+    });
+    $('compareGripP').textContent=grip.includes(0)?'至少一侧任务已结束，停止比较指令。':grip[0]===grip[1]?'两侧开合指令同号。继续看物体与夹爪的相对位置。':'开合指令不同。回到上一次重规划，比较两侧手腕的位置。';
+  }
+  $('watchP').ontoggle=ev=>{
+    if(!ev.target.isConnected||!ev.target.open||videos[0].getAttribute('src'))return;
+    videos.forEach((v,i)=>{
+      v.onloadedmetadata=()=>{if(!v.isConnected)return;v.currentTime=(Math.min(+bar.value,tracks[i].n)+.1)/20};
+      v.onerror=()=>{if(v.isConnected&&host.contains(v))$('sideNoteP'+i).textContent='浏览器未能解码，请另行打开录像。'};
+      v.preload='auto';v.src='examples/'+tracks[i].name+'.mp4';
+    });
+    go(0);
+  };
+  bar.oninput=()=>go(+bar.value);
+  $('backP').onclick=()=>go(+bar.value-1);
+  $('forwardP').onclick=()=>go(+bar.value+1);
+  host.querySelectorAll('[data-flip]').forEach(b=>b.onclick=()=>go(+b.dataset.flip));
+  go(0);
+}
+
+function forward(){
+  const d=db.forward, labels=['双摄图像','文字与调制','八个查询','动作输出','交换输入'];
+  const marks=d.steps.map(n=>[n,fmt(n)+' 步']);
+  const f=(v,n=4)=>Number(v).toFixed(n),vec=(x,n=4)=>'['+x.map(v=>f(v,n)).join(', ')+']';
+  const token=d.language,axes=['X','Y','Z','Rx','Ry','Rz','夹爪'];
+  let unit=0,view=0,col=0,dim=6,query=0;
+  $('main').innerHTML=header('图 2　/　实测张量','一句话怎样变成夹爪指令？','同一个黑碗任务，取独立训练的 8 查询模型在 t=32 看到的画面。先跟着算出 t=37 的指令，再把相同画面和状态交给另一份权重。')+
+    `<div class="row toolbar">${controls('A　观测来自哪次运行','sourceF',marks,25000)}
+      ${controls('B　由哪份权重读图','modelF',marks,25000)}
+      <button id="resetF">从头看</button></div>
+    <div class="forwardCard"><div><img id="frameF" alt="规划时的外部与腕部原始画面">
+        <div class="line small"><span>外部 · 256 × 256</span><span>腕部 · 256 × 256</span></div></div>
+      <div><div class="overline">t = 32　/　1.60 秒</div><p lang="en">${e(token.text)}</p><p class="small">把盘子和小烤盅之间的黑碗放到盘子上。</p><strong id="typeF"></strong></div></div>
+    <div id="stepsF">${labels.map((v,i)=>`<button data-unit="${i}"><small>0${i+1}　</small>${v}</button>`).join('')}</div>
+    <section class="panel" id="showF"></section>
+    <div class="line"><button id="prevF">← 上一步</button><button class="prime" id="nextF"></button></div>
+    <details><summary>这些数怎样核对？训练时还学什么？</summary>
+      <p>从 NPZ 读两张原始 RGB、英文和 8 维状态，在 CPU 逐次执行每一组组合。读数已存入网页，切换时浏览器只查表。对角线可以和 GPU 原始动作比较。其余格子是在已发生的观测上重新提问，没有让模拟器执行。</p>
+      <p>动作监督把标准化的 16×7 与示范对齐。ATC 从 1,600 维条件向量另接投影头，训练时拉近同一示范的两帧。课程的 JEPA 式实验用预测器拟合未来的表征。辅助目标各自需要自己的训练过程，部署这里的动作头不需要预测未来帧。</p>
+      <p>${chapter('03','论文精读')}　${chapter('10','理解 JEPA')}　<a href="#attention">遮挡与注意力 ↗</a>　<a href="scripts/forward_demo.py">复算脚本 ↗</a>　<a href="examples/analysis/forward_0${d.steps.at(-1)}.json">计算记录 ↗</a></p></details>`;
+  function draw(){
+    const a=+$('sourceF').value,b=+$('modelF').value,row=d.observations.find(v=>v.step===a);
+    const c=row.outputs[b],img=db.clips.find(v=>v.name===row.name),k=+$('timeF')?.value;
+    if(Number.isFinite(k))draw.tick=k;
+    const i=draw.tick??5,t=32+i;
+    $('frameF').src=img.frames[2];
+    $('typeF').textContent=a===b?'对角线 · 同一策略采集和重算':'交叉对照 · 仅在固定输入上重算';
+    $('stepsF').querySelectorAll('button').forEach((btn,j)=>btn.setAttribute('aria-pressed',String(j===unit)));
+    const title=['把像素放到同一尺度','让文字改变视觉通道','把 394 个向量读成 8 个','从第 '+(i+1)+' 行读出控制量','只变一个条件，看看符号'][unit];
+    let body='';
+    const cameras=controls('选一个视角','viewF',[[0,'外部相机'],[1,'腕部相机']],view);
+    if(unit===0){
+      const v=c.center[view],x=c.normalized[view];
+      body=`<p>桌面图中心保留 90% 边长，取 230×230。腕部图保留全幅。两张图各自缩放为 224×224，使用同一套视觉权重。</p>
+        <div class="row toolbar">${cameras}${controls('第 112 行、112 列，编号从 0 开始','rgbF',[[0,'红 R'],[1,'绿 G'],[2,'蓝 B']],col)}</div>
+        <div class="mathF">(${v[col]} / 255 − ${d.pixel_mean[col]}) / ${d.pixel_std[col]} ≈ <b>${f(x[col],5)}</b></div>
+        <p>该像素的三个通道从 ${vec(v,0)} 变成 ${vec(x)}。每 16×16 个像素组成一个图块。每张图有 14×14 = 196 块，再加一个汇总整图的 CLS 位置，共 197 个向量。</p>
+        <p class="small">代码入口　resize → transform → images。张量形状 [1, 2, 197, 192] 分别指一个样本、两台相机、每台 197 个位置、每个位置 192 个通道。双摄共享权重，仍需要编码两张图。</p>`;
+    }else if(unit===1){
+      body=`<p>分词器产生 ${token.ids.length} 个词元。ram、##eki、##n 一起表示 ramekin。每个编号查出 64 个数，重复词也计入均值。</p>
+        <div class="wordF">${token.tokens.map((v,j)=>`<span>${e(v)}<small>${token.ids[j]}</small></span>`).join('')}</div>
+        <p>均值向量的前三项为 ${vec(token.first)}，除以整条向量的长度 ${f(token.norm)} 后为 ${vec(token.unit)}。保留同一批词元并调换次序，均值在数学上不变。</p>
+        <div class="line">${cameras}<span class="small">位置 ${c.token}，通道 0</span></div>
+        <div class="mathF">${f(c.gamma)} × (${f(c.marked[view])}) + (${f(c.beta)}) ≈ <b>${f(c.film[view])}</b></div>
+        <p>这就是一次 FiLM。第 112 行、112 列所在图块编号是 7×14+7=105。前面有一个 CLS，所以读取位置 106。输入的是经过视觉网络、加过相机标记的特征。文字产生的缩放 γ 和偏置 β 对这个通道的所有位置共享。</p>`;
+    }else if(unit===2){
+      const m=c.attention[query];
+      body=`<p>学习到的查询向量受文字调制。每个查询和 394 个视觉向量做点积、除以 √192，再经过 softmax 得到总和为 1 的权重。下图是初次汇聚时每类位置的权重和。</p>
+        <div class="row toolbar">${controls('选一个查询','queryF',c.attention.map((_,j)=>[j,'查询 '+(j+1)]),query)}</div>
+        <div class="massF" aria-hidden="true">${m.map(v=>`<i style="width:${100*v}%"></i>`).join('')}</div>
+        <div class="keyF">${['桌面图块','腕部图块','两枚 CLS'].map((v,j)=>`<span><i></i>${v}　<b>${pct(m[j],1,2)}</b></span>`).join('')}</div>
+        <p>汇聚之后还有两层细化。8 组输出共 8 × 192 = 1,536 个数。前 3 个是 ${vec(c.queries)}。权重高表示本次读入占比高，对动作的实际影响要靠<a href="#attention">遮挡实验</a>另测。</p>
+        <div class="mathF">1,536 + 64 = <b>1,600</b></div>
+        <p>最后 64 个来自本体感觉。原始 8 维是 ${vec(c.state,3)}，两层网络输出的前 3 个数是 ${vec(c.state_features)}。这里是拼接，两路向量无需一样长。</p>`;
+    }else{
+      const z=c.standardized[i][dim],u=c.prediction[i][dim],sent=c.controls[i][dim];
+      body=`<label for="timeF" class="line">选择动作块中的一行<strong id="tickF">第 ${i+1} 行 · t=${t} · ${f(t/20,2)} 秒</strong></label>
+        <input id="timeF" type="range" min="0" max="15" step="1" value="${i}">
+        <div class="ticksF"><span>t=32，观察</span><button id="pick37">回到 t=37</button><span>t=47</span></div>`;
+      if(unit===3)body+=`<p>1,600 个数进入宽度为 512 的动作头。经过五个残差块，最后一层同时产生 112 个标准化数值，按 16 行、7 列排好。拖动上方滑块不会读到之后的新图。</p>
+        <div class="row toolbar">${controls('查看哪一列','axisF',axes.map((s,j)=>[j,(j+1)+' · '+s]),dim)}</div>
+        <div class="mathF">${f(z,6)} × ${f(d.std[dim],6)} + (${f(d.mean[dim],6)}) ≈ <b>${f(u,6)}</b></div>
+        <p>标准化预测乘训练动作标准差，再加均值。${dim===6?'夹爪列看符号，大于等于零发送 +1 闭合，小于零发送 −1 张开。':'这列限幅到 [−1, +1]，由仿真控制器解释，不能直接读成米或弧度。'}</p>
+        <p id="decisionF"><strong>${axes[dim]}　${signed(sent,dim===6?0:5)} ${dim===6?(sent>0?'闭合':'张开'):''}</strong> · ${a===b?'同策略原记录 '+signed(row.actual[i][dim],dim===6?0:5):'交叉组合，没有实际执行'}</p>
+        <p class="small">重算的完整指令　${vec(c.controls[i],4)}</p>`;
+      else body+=`<p>下表只看夹爪的反标准化数值。每一行固定一份双摄与机器人状态，每一列固定一份权重。25k 表示训练了 25,000 步。先横着看，再竖着看。点击数值可以切换上方的 A 和 B。</p>
+        <div class="crossF" style="--cols:${d.steps.length}"><span>A＼B</span>${d.steps.map(n=>`<b>${n/1000}k</b>`).join('')}
+        ${d.observations.map(r=>`<b>${r.step/1000}k</b>`+d.steps.map(n=>{const val=r.outputs[n].prediction[i][6];return `<button data-src="${r.step}" data-net="${n}" aria-pressed="${r.step===a&&n===b}">${signed(val,3)}<small>${val>=0?'闭合':'张开'}${r.step===n?' · 原':''}</small></button>`}).join('')).join('')}</div>
+        <p>“原”表示本来由同一份权重采集，表中均为 CPU 重算值。这一行在原始 16×7 预测块上，CPU 和 GPU 最大绝对差为 ${row.max_difference.toExponential(2)}。${row.same_as_first?'这一轨迹与 25k 轨迹的初始指纹一致。':'这一轨迹与 25k 轨迹的初始指纹有差异。'}</p>
+        <p>即使最初场景一致，前 32 个动作也能让两份观测产生差异。一条指令的正负不能代表整段任务是否成功。到<a href="#results">起点配对</a>看实际执行。</p>`;
+    }
+    const bar=$('timeF'),focus=bar&&bar===document.activeElement;
+    $('showF').innerHTML=`<h2>${title}</h2>`+body;
+    $('prevF').disabled=unit===0;
+    $('nextF').textContent=unit===4?'重新看双摄 ↺':'下一步 · '+labels[unit+1]+' →';
+    for(const id of ['viewF','rgbF','axisF','queryF'])if($(id))$(id).onchange=ev=>{
+      const v=+ev.target.value;
+      if(id==='viewF')view=v;if(id==='rgbF')col=v;if(id==='queryF')query=v;if(id==='axisF')dim=v;
+      draw();$(id).focus({preventScroll:true});
+    };
+    if($('timeF')){
+      $('timeF').oninput=ev=>{const j=+ev.target.value;$('tickF').textContent=`第 ${j+1} 行 · t=${32+j} · ${f((32+j)/20,2)} 秒`};
+      $('timeF').onchange=()=>draw();
+      if(focus)$('timeF').focus({preventScroll:true});
+      $('pick37').onclick=()=>{$('timeF').value='5';draw()};
+    }
+    $('showF').querySelectorAll('[data-net]').forEach(btn=>btn.onclick=()=>{
+      $('sourceF').value=btn.dataset.src;$('modelF').value=btn.dataset.net;draw();
+      $('showF').querySelector('[data-net][aria-pressed=true]').focus({preventScroll:true});
+    });
+  }
+  $('stepsF').onclick=ev=>{const b=ev.target.closest('[data-unit]');if(b){unit=+b.dataset.unit;draw()}};
+  $('prevF').onclick=()=>{unit=Math.max(0,unit-1);draw()};
+  $('nextF').onclick=()=>{unit=(unit+1)%5;draw()};
+  $('resetF').onclick=()=>{unit=view=col=query=0;dim=6;draw.tick=5;if($('timeF'))$('timeF').value='5';$('sourceF').value=$('modelF').value='25000';draw()};
+  $('sourceF').onchange=$('modelF').onchange=draw;draw();
 }

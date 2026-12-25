@@ -396,3 +396,56 @@ input:invalid{border-color:var(--orange)}
 #actionCells .used{border-color:var(--positive)}
 @media(max-width:1100px){#actionCells{grid-template-columns:repeat(8,minmax(0,1fr))}}
 
+
+#casesP{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:7px;padding:4px}
+.pairBox{display:flex;align-items:center;justify-content:center;gap:6px;font:600 14px/1.4 var(--mono);padding:10px 0;border-radius:7px}
+.pairBox span{font-size:16px}
+.pairBox.c3{color:var(--teal);background:var(--mint)}
+.pairBox.c2{color:#fff;background:#076252;border-color:#076252}
+.pairBox.c1{color:var(--orange);background:var(--peach);border-color:var(--orange)}
+.pairBox.c4{opacity:.45}
+.pairBox[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:2px}
+@media(max-width:1030px){#casesP{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:420px){.pairBox{font-size:12px;gap:3px}}
+
+
+.framesP{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:10px 0 17px}
+.framesP video{display:block;width:100%;aspect-ratio:2;border-radius:8px;background:var(--mint);margin:6px 0}
+#scrubP{width:100%;margin:10px 0 16px}
+#moviesP .row{gap:7px}
+#moviesP .row button{padding:8px 10px}
+@media(max-width:780px){.framesP{grid-template-columns:1fr}.framesP .small{margin:0;font-size:13px}.framesP .line{gap:4px}}
+
+.forwardCard{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:25px;align-items:center;margin:10px 0 22px}
+.forwardCard img{display:block;width:100%;height:auto;aspect-ratio:2;border-radius:10px;margin-bottom:4px}
+.forwardCard p{margin:.4em 0}
+#typeF{font-size:14px;color:var(--teal)}
+#stepsF{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+#stepsF button{padding:10px 4px}
+#stepsF small{font:12px var(--mono);color:inherit}
+#stepsF [aria-pressed=true]{background:var(--teal);color:var(--panel);border-color:var(--teal)}
+#showF h2{margin:0 0 12px}
+#showF p{margin:12px 0}
+#showF p:last-child{margin-bottom:0}
+#showF .toolbar{margin:15px 0}
+.mathF{font:500 17px/1.65 var(--mono);padding:15px 19px;background:var(--mint);border-left:4px solid var(--teal);margin:15px 0}
+.mathF b,#decisionF strong{color:var(--teal)}
+.wordF,.keyF,.ticksF{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.wordF span{padding:4px 8px;font:600 14px/1.6 var(--mono);text-align:center;border:1px solid var(--rule);border-radius:6px}
+.wordF small,.crossF small{display:block;color:var(--muted);font-size:12px;font-weight:400}
+.massF{display:flex;overflow:hidden;border-radius:5px;height:18px}
+.massF i,.keyF i{background:var(--teal)}
+.keyF i{display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:2px}
+.massF i:nth-child(2),.keyF span:nth-child(2) i{background:var(--orange)}
+.massF i:nth-child(3),.keyF span:nth-child(3) i{background:var(--muted)}
+.keyF{gap:8px 24px;font-size:14px}
+#timeF{width:100%;margin-top:10px}
+.ticksF{justify-content:space-between;font:13px var(--mono);color:var(--muted)}
+.ticksF button{padding:5px 9px;font:13px var(--font)}
+.crossF{display:grid;grid-template-columns:minmax(52px,110px) repeat(var(--cols),minmax(0,1fr));gap:7px;align-items:center;text-align:center;font:15px var(--mono);margin:18px 0}
+.crossF button{display:block;padding:11px 4px;font:bold 15px var(--mono)}
+.crossF small{font:13px var(--font);margin-top:3px}
+.crossF [aria-pressed=true]{background:var(--mint);border-color:var(--teal);color:var(--teal)}
+@media(max-width:800px){.forwardCard{grid-template-columns:1fr;gap:8px}.forwardCard>div:first-child{max-width:512px}#stepsF{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){#stepsF button{font-size:13px}#stepsF small{display:block}.mathF{padding:11px;font-size:14px}.crossF{gap:5px;font-size:13px;grid-template-columns:45px repeat(var(--cols),minmax(0,1fr))}.crossF button{font-size:13px;padding:9px 1px}.crossF small{font-size:11px}}
+@media(max-width:355px){.crossF{font-size:12px;gap:3px}.crossF button{font-size:12px}.crossF small{font-size:10px}#stepsF button{padding:6px 1px}.ticksF{font-size:11px;gap:6px}}

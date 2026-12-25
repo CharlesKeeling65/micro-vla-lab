@@ -189,6 +189,54 @@ def controls(folder,kind):
         print(family,'核验记录',len(items))
 
 
+def forward(folder):
+    """Recompute the didactic arithmetic independently with Python's standard library."""
+    def equal(a,b,tol=2.e-6):
+        assert abs(a-b)<tol,(a,b)
+    for path in sorted(folder.glob('forward_??????.json')):
+        data=json.loads(path.read_text())
+        lang=data['language']
+        assert data['steps'] in ([25000,35000],[25000,35000,40000]) and data['start']==32
+        assert len(lang['tokens'])==len(lang['ids'])==19
+        for x,y in zip(lang['first'],lang['unit'],strict=True):
+            equal(x/lang['norm'],y)
+        assert [o['step'] for o in data['observations']]==data['steps']
+        for row in data['observations']:
+            parent=folder.parent/row['name'].split('/')[0]
+            # A single-clip exercise can be generated while the other jobs are still evaluating.
+            if (parent/'summary.json').is_file():
+                protocol=json.loads((parent/'summary.json').read_text())['protocol']
+            else:
+                protocol=json.loads((parent/'protocol.json').read_text())
+            assert row['policy_sha256']==protocol['checkpoint_sha256']
+            assert set(row['outputs'])==set(map(str,data['steps']))
+            for label,c in row['outputs'].items():
+                assert c['token']==1+7*14+7 and len(c['attention'])==8
+                assert len(c['state'])==8 and len(c['prediction'])==16
+                for view in range(2):
+                    for i,pixel in enumerate(c['center'][view]):
+                        x=(pixel/255-data['pixel_mean'][i])/data['pixel_std'][i]
+                        equal(x,c['normalized'][view][i])
+                    equal(c['gamma']*c['marked'][view]+c['beta'],c['film'][view])
+                for q in c['attention']:
+                    assert len(q)==3 and min(q)>=0
+                    equal(sum(q),1)
+                diffs=[]
+                for t,chunk in enumerate(c['prediction']):
+                    assert len(chunk)==7
+                    for j,x in enumerate(chunk):
+                        equal(c['standardized'][t][j]*data['std'][j]+data['mean'][j],x)
+                        actual=max(-1.,min(1.,x)) if j<6 else (1 if x>=0 else -1)
+                        equal(c['controls'][t][j],actual)
+                        if int(label)==row['step']:
+                            diffs.append(abs(x-row['reference'][t][j]))
+                            equal(row['actual'][t][j],actual,.001 if j<6 else 1.e-6)
+                if diffs:
+                    assert max(diffs)<.001
+                    equal(max(diffs),row['max_difference'])
+        print(path.stem,'重算通过，固定输入与权重的组合',len(data['steps'])**2)
+
+
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     default=ROOT/('examples' if (ROOT/'examples').is_dir() else 'runs')/'analysis'
@@ -200,6 +248,7 @@ if __name__=='__main__':
     print('复算通过，记录条数',count,'含 1,800 条原冻结试验记录。')
     for kind in ('closed_delay','deployment_040000'):
         controls(args.folder,kind)
+    forward(args.folder)
     result=training(args.folder)
     if result:
         print('8 查询独立训练到',result[0],'步的评测已核对，共',result[1],'条记录，含重复起点。')

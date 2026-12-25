@@ -138,6 +138,8 @@ python scripts/export_edge.py --checkpoint runs/atc_b128/step_010000.pt --out ru
 
 黑碗录像的动作来自公开 seqGRU，本包的 8 查询模型只在相同观测上计算自己的动作。不能据此声称黑碗录像由这份权重执行。
 
+**再换到第 35,000 步。** [相同输入审计](../examples/edge/paper_035000/audit.json)仍比较 6,784 个夹爪值。FP32、只量化动作头、W8 存储、动态量化分别改变 0、7、21、354 个开合决定。W8 的反标准化动作平均绝对变化从 0.003904 升到 0.004730，翻号数却从 36 降到 21。连续误差和开合判决衡量的现象不同。只拿黑碗五个输入做[独立回放（需本地生成）](../RESOURCES.md)，W8 在 80 个判决中也有 1 个翻号。这一组只检查转换。后续要从相同起点让策略自己操作，评估一次变化能否被后续规划纠正。
+
 ## 7　当输入晚 200 ms，动作还对得上吗
 
 [交互时间轴](../index.html#timing) · [比较计划](../references/closed-delay.md) · [逐回合数据](../examples/analysis/closed_delay.csv) · [配对统计](../examples/analysis/closed_delay.json)
